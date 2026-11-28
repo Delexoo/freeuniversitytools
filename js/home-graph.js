@@ -105,7 +105,7 @@
   /** @type {Set<string>} */
   const iconQueued = new Set();
   let iconInFlight = 0;
-  let ICON_MAX_INFLIGHT = 14;
+  let ICON_MAX_INFLIGHT = 4;
   const ICON_LOAD_TIMEOUT_LOCAL_MS = 900;
   const ICON_LOAD_TIMEOUT_REMOTE_MS = 1400;
   const ICON_CACHE_MAX = 360;
@@ -120,10 +120,6 @@
   let atlasCell = 24;
   let atlasCols = 1;
   let atlasReady = false;
-  /** Circle-cut copy of the atlas at its original cell size. */
-  let roundAtlas = null;
-  let roundCell = 24;
-  let roundAtlasBuilding = false;
   // Prefer atlas for everything; remotes only if atlas missed
   let allowRemoteIcons = false;
   /** @type {string[]} */
@@ -751,21 +747,21 @@
   }
 
   function requestSharpIcon(node) {
-    if (!showIcons || !node || node.type !== "tool" || !hasLocalIconFlag(node)) return;
+    if (!showIcons || !node || node.type !== "tool" || !hasLocalIconFlag(node)) return false;
     const existing = iconCache.get(node.id);
-    if (existing && (existing.status === "loading" || existing.status === "pending")) return;
+    if (existing && (existing.status === "loading" || existing.status === "pending")) return false;
     if (
       existing &&
       existing.status === "ready" &&
       existing.img &&
       (existing.img.naturalWidth || 0) >= 32
     ) {
-      return;
+      return false;
     }
-    if (existing && existing.failed) return;
-    if (iconQueued.has(node.id)) return;
+    if (existing && existing.failed) return false;
+    if (iconQueued.has(node.id)) return false;
     const candidates = iconCandidatesFor(node, { localOnly: true });
-    if (!candidates.length) return;
+    if (!candidates.length) return false;
     iconCache.set(node.id, {
       status: "pending",
       img: null,
@@ -776,49 +772,44 @@
     });
     queueIconId(node.id, true, true);
     pumpIconQueue();
+    return true;
   }
 
-  function drawSharpIcon(img, x, y, radius, alpha) {
+  function drawClippedIcon(img, sx, sy, sw, sh, x, y, radius, alpha) {
     const size = radius * 2;
     ctx.save();
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
     ctx.globalAlpha = alpha;
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.clip();
-    ctx.drawImage(img, x - radius, y - radius, size, size);
+    if (sw) ctx.drawImage(img, sx, sy, sw, sh, x - radius, y - radius, size, size);
+    else ctx.drawImage(img, x - radius, y - radius, size, size);
     ctx.restore();
     strokeIcon(x, y, radius, alpha);
   }
 
   function drawToolIcon(node, x, y, radius, alpha) {
-    const size = radius * 2;
     const cell = atlasHit(node);
-    if (iconScreenPx(radius) >= 12) {
+    // Individual files only once an icon is large. The overview stays on the atlas.
+    if (iconScreenPx(radius) >= 40) {
       const sharp = sharpReadyImage(node);
       if (sharp) {
-        drawSharpIcon(sharp, x, y, radius, alpha);
+        drawClippedIcon(sharp, 0, 0, 0, 0, x, y, radius, alpha);
         return true;
       }
-      requestSharpIcon(node);
     }
-    if (cell && roundAtlas) {
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.globalAlpha = alpha;
-      ctx.drawImage(
-        roundAtlas,
+    if (cell && atlasImg) {
+      drawClippedIcon(
+        atlasImg,
         cell.x,
         cell.y,
         atlasCell,
         atlasCell,
-        x - radius,
-        y - radius,
-        size,
-        size
+        x,
+        y,
+        radius,
+        alpha
       );
-      strokeIcon(x, y, radius, alpha);
       return true;
     }
     const entry = getReadyIcon(node);
@@ -828,88 +819,12 @@
     if (img.naturalWidth != null && img.naturalWidth < 1 && !img.width) {
       return false;
     }
-    ctx.save();
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
-    ctx.globalAlpha = alpha;
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.clip();
     if (cell) {
-      ctx.drawImage(
-        img,
-        cell.x,
-        cell.y,
-        atlasCell,
-        atlasCell,
-        x - radius,
-        y - radius,
-        size,
-        size
-      );
+      drawClippedIcon(img, cell.x, cell.y, atlasCell, atlasCell, x, y, radius, alpha);
     } else {
-      ctx.drawImage(img, x - radius, y - radius, size, size);
+      drawClippedIcon(img, 0, 0, 0, 0, x, y, radius, alpha);
     }
-    ctx.restore();
-    strokeIcon(x, y, radius, alpha);
     return true;
-  }
-
-  // Circle-cut the atlas at its real cell size. No downscale, so the
-  // overview icons stay as sharp as the source artwork.
-  function startRoundAtlas() {
-    if (!atlasImg || roundAtlas || roundAtlasBuilding) return;
-    const srcW = atlasImg.naturalWidth || atlasImg.width;
-    const srcH = atlasImg.naturalHeight || atlasImg.height;
-    if (!srcW || !srcH || !atlasCell) return;
-    roundAtlasBuilding = true;
-    roundCell = atlasCell;
-    const sc = atlasCell;
-    const cols = atlasCols;
-    const rows = Math.max(1, Math.ceil(srcH / sc));
-    const canvas = document.createElement("canvas");
-    canvas.width = srcW;
-    canvas.height = srcH;
-    const c = canvas.getContext("2d", { alpha: true });
-    if (!c) {
-      roundAtlasBuilding = false;
-      return;
-    }
-    c.imageSmoothingEnabled = false;
-    c.drawImage(atlasImg, 0, 0);
-    const mask = document.createElement("canvas");
-    mask.width = srcW;
-    mask.height = srcH;
-    const m = mask.getContext("2d");
-    if (!m) {
-      roundAtlasBuilding = false;
-      return;
-    }
-    let row = 0;
-    const rowsPerFrame = 8;
-    const step = () => {
-      const end = Math.min(rows, row + rowsPerFrame);
-      const rad = sc * 0.5 - 0.5;
-      for (; row < end; row += 1) {
-        const cy = row * sc + sc * 0.5;
-        for (let col = 0; col < cols; col += 1) {
-          m.beginPath();
-          m.arc(col * sc + sc * 0.5, cy, rad, 0, Math.PI * 2);
-          m.fill();
-        }
-      }
-      if (row < rows) {
-        requestAnimationFrame(step);
-        return;
-      }
-      c.globalCompositeOperation = "destination-in";
-      c.drawImage(mask, 0, 0);
-      c.globalCompositeOperation = "source-over";
-      roundAtlas = canvas;
-      roundAtlasBuilding = false;
-      scheduleRender();
-    };
-    requestAnimationFrame(step);
   }
 
   function needsIconUpgrade(node) {
@@ -926,7 +841,17 @@
 
   function prefetchVisibleIcons() {
     if (!showIcons) return;
-    let budget = ICON_MAX_INFLIGHT * 8;
+    if (focusedSlug || transform.k >= 1.8) {
+      let sharpBudget = 3;
+      for (let i = 0; i < nodes.length && sharpBudget > 0; i += 1) {
+        const n = nodes[i];
+        if (n.type !== "tool" || n.visible === false) continue;
+        if (!worldInViewport(n.x, n.y, 48 / transform.k)) continue;
+        if (iconScreenPx(visualRadius(n)) < 40) continue;
+        if (requestSharpIcon(n)) sharpBudget -= 1;
+      }
+    }
+    let budget = ICON_MAX_INFLIGHT * 4;
     const urgent =
       hovered && hovered.type === "tool"
         ? hovered
@@ -1015,7 +940,6 @@
           atlasImg = img;
           atlasReady = true;
           stampAllAtlasIcons();
-          startRoundAtlas();
           resolve();
         };
         img.onerror = () => resolve();
@@ -2332,6 +2256,8 @@
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "medium";
 
     for (const node of vNodes) {
       const pop = nodeAppear(node);
