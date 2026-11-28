@@ -1,11 +1,11 @@
-/* Mobile graphics — accurate colors and cleaner icon rendering */
+/* Mobile graphics, accurate colors and cleaner icon rendering */
 
 html {
   color-scheme: light only;
 }
 
 @media (max-width: 768px) {
-  /* Backdrop + saturate() shifts colors on iOS/Android — use solid surfaces */
+  /* Backdrop + saturate() shifts colors on iOS/Android, use solid surfaces */
   .header,
   .header.scrolled {
     background: #ffffff !important;
@@ -85,7 +85,7 @@ html {
     print-color-adjust: exact;
   }
 
-  /* Tool favicons — same list layout as desktop, accurate colors */
+  /* Tool favicons, same list layout as desktop, accurate colors */
   .tool-link-icon,
   img.tool-link-icon {
     object-fit: contain !important;

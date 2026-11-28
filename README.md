@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Delexoo/freeuniversitytools/main/doc/FreeUniversityTools.png" alt="Free University Tools" width="120">
+  <img src="https://raw.githubusercontent.com/Delexoo/freeuniversitytools/main/doc/FreeUniversityTools.webp" alt="Free University Tools" width="120">
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://freeuniversitytools.com">freeuniversitytools.com</a> ·
-  <a href="https://freeuniversitytools.com/student.html">Browse tools</a>
+  <a href="https://freeuniversitytools.com/tools/">Browse tools</a>
 </p>
 
 <p align="center">
@@ -43,10 +43,9 @@ No account needed. Just open the site and browse.
 | Page | Link |
 |------|------|
 | Home | [freeuniversitytools.com](https://freeuniversitytools.com) |
-| Student tools | [student.html](https://freeuniversitytools.com/student.html) |
-| About | [about.html](https://freeuniversitytools.com/about.html) |
-| Contact | [contact.html](https://freeuniversitytools.com/contact.html) |
-| Report / suggest | [report.html](https://freeuniversitytools.com/report.html) |
+| Tools | [tools](https://freeuniversitytools.com/tools/) |
+| About | [about](https://freeuniversitytools.com/about/) |
+| Legal | [policy](https://freeuniversitytools.com/policy/) |
 
 ---
 
@@ -63,7 +62,7 @@ No account needed. Just open the site and browse.
 
 ## Contributing
 
-Found a useful tool or a broken link? Use the [report form](https://freeuniversitytools.com/report.html) or open an issue on GitHub.
+Found a useful tool or a broken link? Open an issue on GitHub.
 
 ---
 

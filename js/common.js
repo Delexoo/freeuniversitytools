@@ -1,32 +1,34 @@
-// Anonymous site visit counter (hits.sh) — no cookies, no personal data
-(function () {
-  try {
-    const host = window.location.hostname || "";
-    if (
-      !host ||
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host.endsWith(".local")
-    ) {
-      return;
-    }
+// Visit total for the menu. The image request is also the hits.sh count.
+function mountViewCount() {
+  const host = window.location.hostname || "";
+  const local =
+    !host ||
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host.endsWith(".local");
 
-    const img = new Image();
-    img.alt = "";
-    img.width = 1;
-    img.height = 1;
-    img.decoding = "async";
-    img.referrerPolicy = "no-referrer-when-downgrade";
-    img.style.cssText =
-      "position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px";
-    img.src =
-      "https://hits.sh/freeuniversitytools.com.svg?view=today-total&style=flat-square&label=visits&color=2563eb&labelColor=09090b&" +
-      Date.now();
-    document.documentElement.appendChild(img);
-  } catch {
-    /* ignore tracking failures */
-  }
-})();
+  document.querySelectorAll("[data-updated]").forEach((btn) => {
+    const parent = btn.parentElement;
+    if (!parent || parent.querySelector("[data-view-count]")) return;
+    const line = document.createElement("p");
+    line.className = "nav-view-count";
+    line.setAttribute("data-view-count", "");
+    if (local) {
+      line.textContent = "View: -";
+    } else {
+      const img = document.createElement("img");
+      img.alt = "View";
+      img.height = 20;
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer-when-downgrade";
+      img.src =
+        "https://hits.sh/freeuniversitytools.com.svg?view=total&style=flat-square&label=View&color=a1a1aa&labelColor=a1a1aa&" +
+        Date.now();
+      line.appendChild(img);
+    }
+    btn.insertAdjacentElement("afterend", line);
+  });
+}
 
 // Fixed legal / install dock (bottom on every page)
 (function () {
@@ -43,7 +45,7 @@
   const root = inSubfolder ? "../" : "";
   const policyHref = root + "policy.html";
   const manifestHref = root + "manifest.webmanifest";
-  const iconHref = root + "doc/FreeUniversityTools.png";
+  const iconHref = root + "doc/FreeUniversityTools.webp";
   const swHref = root + "sw.js";
 
   const onPolicyPage = /policy\.html$/i.test(window.location.pathname);
@@ -94,8 +96,8 @@
   badge.id = "legalBadge";
   badge.className = "legal-badge";
   badge.href = policyHref;
-  badge.setAttribute("aria-label", "Terms and Disclaimer");
-  badge.textContent = "Terms & Disclaimer";
+  badge.setAttribute("aria-label", "Legal");
+  badge.textContent = "Legal";
 
   const installBtn = document.createElement("button");
   installBtn.id = "installAppBtn";
@@ -108,29 +110,49 @@
   dock.appendChild(installBtn);
   document.body.appendChild(dock);
 
+  const isHomeGraph = document.body.classList.contains("page-home-body");
+  const menuInstallBtn = document.getElementById("menuInstallAppBtn");
+
   let deferredPrompt = null;
   const isStandalone =
     window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
 
+  function setInstallLabel(text) {
+    installBtn.textContent = text;
+    if (menuInstallBtn) menuInstallBtn.textContent = text;
+  }
+
+  function setInstallHidden(hidden) {
+    installBtn.hidden = hidden;
+    if (menuInstallBtn) menuInstallBtn.hidden = hidden;
+  }
+
   if (isStandalone) {
-    installBtn.hidden = true;
+    setInstallHidden(true);
   }
 
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    installBtn.hidden = false;
-    installBtn.textContent = "Install app";
+    setInstallHidden(false);
+    setInstallLabel("Install app");
   });
 
   window.addEventListener("appinstalled", () => {
     deferredPrompt = null;
-    installBtn.textContent = "Installed";
+    setInstallLabel("Installed");
     setTimeout(() => {
-      installBtn.hidden = true;
+      setInstallHidden(true);
     }, 1600);
   });
+
+  // Legal + Install live in the full-screen menu; keep dock for install logic only
+  const hasSiteMenu = Boolean(document.getElementById("menuInstallAppBtn"));
+  if (isHomeGraph || hasSiteMenu) {
+    dock.setAttribute("hidden", "");
+    dock.style.display = "none";
+  }
 
   function isIos() {
     return /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -161,14 +183,7 @@
 
     if (canPrompt) {
       bodyHtml = `
-        <p class="install-sheet-lede">
-          Open Free University Tools like a real app — faster launch, its own window, and a home-screen icon.
-        </p>
-        <ul class="install-sheet-perks">
-          <li>One-tap access from your desktop or phone</li>
-          <li>Opens in its own window, away from browser tabs</li>
-          <li>Works offline for pages you’ve already visited</li>
-        </ul>`;
+        <p class="install-sheet-lede">Add this site to your device. It opens in its own window.</p>`;
       actionsHtml = `
         <div class="install-sheet-actions">
           <button type="button" class="install-sheet-secondary" data-install-dismiss>Not now</button>
@@ -179,49 +194,37 @@
       if (isIos()) {
         steps = `
           <ol class="install-sheet-steps">
-            <li>Tap <strong>Share</strong> in Safari</li>
-            <li>Choose <strong>Add to Home Screen</strong></li>
-            <li>Tap <strong>Add</strong> to finish</li>
+            <li>Tap Share in Safari</li>
+            <li>Choose Add to Home Screen</li>
+            <li>Tap Add</li>
           </ol>`;
       } else if (/android/i.test(navigator.userAgent)) {
         steps = `
           <ol class="install-sheet-steps">
-            <li>Open the browser menu (⋮)</li>
-            <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong></li>
-            <li>Confirm to add Free University Tools</li>
+            <li>Open the browser menu</li>
+            <li>Tap Install app or Add to Home screen</li>
+            <li>Confirm</li>
           </ol>`;
       } else {
         steps = `
           <ol class="install-sheet-steps">
-            <li>Open your browser menu</li>
-            <li>Choose <strong>Install</strong> or <strong>Apps → Install this site as an app</strong></li>
-            <li>Confirm to pin it to your desktop or taskbar</li>
+            <li>Open the browser menu</li>
+            <li>Choose Install, or Apps then Install this site</li>
+            <li>Confirm</li>
           </ol>`;
       }
       bodyHtml = `
-        <p class="install-sheet-lede">
-          Add Free University Tools to your device for quick access on phones, tablets, and computers.
-        </p>
+        <p class="install-sheet-lede">This browser needs a couple of taps.</p>
         ${steps}`;
       actionsHtml = `
         <div class="install-sheet-actions">
-          <button type="button" class="install-sheet-primary" data-install-dismiss>Got it</button>
+          <button type="button" class="install-sheet-primary" data-install-dismiss>Close</button>
         </div>`;
     }
 
     overlay.innerHTML = `
       <div class="install-sheet-panel">
-        <button type="button" class="install-sheet-close" data-install-dismiss aria-label="Close">
-          <span aria-hidden="true">×</span>
-        </button>
-        <div class="install-sheet-brand">
-          <img class="install-sheet-icon" src="${iconHref}" width="56" height="56" alt="" decoding="async">
-          <div class="install-sheet-brand-text">
-            <p class="install-sheet-kicker">Install app</p>
-            <h2 id="installHelpTitle">Free University Tools</h2>
-            <p class="install-sheet-host">${window.location.host || "freeuniversitytools.com"}</p>
-          </div>
-        </div>
+        <h2 id="installHelpTitle">Install app</h2>
         ${bodyHtml}
         ${actionsHtml}
       </div>`;
@@ -262,135 +265,202 @@
     overlay.querySelector(".install-sheet-primary")?.focus();
   }
 
-  installBtn.addEventListener("click", () => {
+  function openInstall() {
     if (isStandalone) return;
     showInstallSheet({ canPrompt: Boolean(deferredPrompt) });
+  }
+
+  installBtn.addEventListener("click", openInstall);
+  if (menuInstallBtn) {
+    menuInstallBtn.addEventListener("click", openInstall);
+  }
+})();
+
+// Full-screen hamburger menu
+(function setupSiteMenu() {
+  const menuToggle =
+    document.getElementById("menuToggle") ||
+    document.getElementById("mobileMenuToggle");
+  const mainNav = document.getElementById("mainNav");
+  if (!menuToggle || !mainNav) return;
+
+  const labelEl = menuToggle.querySelector(".menu-toggle-label");
+
+  // Keep the sheet on the viewport. A transformed or filtered header
+  // would otherwise trap position:fixed and leave the page showing around it.
+  if (mainNav.parentElement !== document.body) {
+    document.body.appendChild(mainNav);
+  }
+
+  function setLabel(text) {
+    if (labelEl) labelEl.textContent = text;
+  }
+
+  function closeMenu() {
+    mainNav.classList.remove("is-open", "mobile-open");
+    mainNav.setAttribute("aria-hidden", "true");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+    setLabel("Menu");
+    document.body.classList.remove("menu-open", "mobile-nav-open");
+  }
+
+  function restartStackDeal() {
+    mainNav
+      .querySelectorAll(".site-menu-links .nav-link, .nav-updated")
+      .forEach((el) => {
+        el.style.animation = "none";
+        // Force reflow so the deal-in animation can replay
+        void el.offsetWidth;
+        el.style.animation = "";
+      });
+  }
+
+  function openMenu() {
+    document.body.classList.add("menu-open", "mobile-nav-open");
+    mainNav.classList.add("is-open", "mobile-open");
+    mainNav.setAttribute("aria-hidden", "false");
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close menu");
+    setLabel("Close");
+    restartStackDeal();
+  }
+
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-controls", "mainNav");
+
+  menuToggle.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (mainNav.classList.contains("is-open") || mainNav.classList.contains("mobile-open")) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  mainNav
+    .querySelectorAll(".nav-link, [data-updated], [data-menu-install]")
+    .forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!mainNav.classList.contains("is-open") && !mainNav.classList.contains("mobile-open")) {
+      return;
+    }
+    closeMenu();
   });
 })();
 
-// Mobile menu toggle
-const mobileMenuToggle = document.getElementById("mobileMenuToggle");
-const mainNav = document.getElementById("mainNav");
+// Last updated: latest commit on the public GitHub repo
+(function setupLastUpdated() {
+  const REPO_URL = "https://github.com/Delexoo/freeuniversitytools";
+  const COMMITS_URL =
+    "https://api.github.com/repos/Delexoo/freeuniversitytools/commits?per_page=1";
+  let committedAt = 0;
+  let fetchedAt = 0;
+  let loading = false;
 
-if (mobileMenuToggle && mainNav) {
-  function closeMobileNav() {
-    mainNav.classList.remove("mobile-open");
-    mobileMenuToggle.textContent = "☰";
-    mobileMenuToggle.setAttribute("aria-expanded", "false");
-    mobileMenuToggle.setAttribute("aria-label", "Open menu");
-    document.body.classList.remove("mobile-nav-open");
-  }
-
-  function openMobileNav() {
-    mainNav.classList.add("mobile-open");
-    mobileMenuToggle.textContent = "✕";
-    mobileMenuToggle.setAttribute("aria-expanded", "true");
-    mobileMenuToggle.setAttribute("aria-label", "Close menu");
-    document.body.classList.add("mobile-nav-open");
-  }
-
-  mobileMenuToggle.setAttribute("aria-expanded", "false");
-  mobileMenuToggle.setAttribute("aria-controls", "mainNav");
-
-  mobileMenuToggle.addEventListener("click", function (e) {
-    e.stopPropagation();
-    if (mainNav.classList.contains("mobile-open")) {
-      closeMobileNav();
-    } else {
-      openMobileNav();
+  function agoLabel(then) {
+    const sec = Math.max(0, Math.floor((Date.now() - then) / 1000));
+    const minutes = Math.floor(sec / 60);
+    const hours = Math.floor(sec / 3600);
+    const days = Math.floor(sec / 86400);
+    const weeks = Math.floor(days / 7);
+    const months = Math.floor(days / 30);
+    const years = Math.floor(days / 365);
+    let count = sec;
+    let unit = "second";
+    if (years >= 1) {
+      count = years;
+      unit = "year";
+    } else if (months >= 1) {
+      count = months;
+      unit = "month";
+    } else if (weeks >= 1) {
+      count = weeks;
+      unit = "week";
+    } else if (days >= 1) {
+      count = days;
+      unit = "day";
+    } else if (hours >= 1) {
+      count = hours;
+      unit = "hour";
+    } else if (minutes >= 1) {
+      count = minutes;
+      unit = "minute";
     }
-  });
+    const word = count === 1 ? unit : unit + "s";
+    return "Last updated: " + count + " " + word + " ago";
+  }
 
-  mainNav.querySelectorAll(".nav-link, .btn-donate, [data-hard-refresh]").forEach((link) => {
-    link.addEventListener("click", closeMobileNav);
-  });
+  function links() {
+    return Array.from(document.querySelectorAll("[data-updated]"));
+  }
 
-  document.addEventListener("click", function (e) {
-    if (!mainNav.classList.contains("mobile-open")) return;
-    if (mainNav.contains(e.target) || mobileMenuToggle.contains(e.target)) {
+  function paint() {
+    if (!committedAt) return;
+    const text = agoLabel(committedAt);
+    links().forEach((link) => {
+      link.textContent = text;
+    });
+  }
+
+  function ensureLinks() {
+    document.querySelectorAll(".nav-dropdown-content, .site-menu").forEach((menu) => {
+      if (menu.querySelector("[data-updated]")) return;
+      const link = document.createElement("a");
+      link.className = "nav-link nav-updated";
+      link.setAttribute("data-updated", "");
+      link.href = REPO_URL;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Last updated: …";
+      const old = menu.querySelector("[data-hard-refresh]");
+      if (old) old.replaceWith(link);
+      else menu.appendChild(link);
+    });
+  }
+
+  async function loadCommit() {
+    if (loading) return;
+    if (fetchedAt && Date.now() - fetchedAt < 60000) {
+      paint();
       return;
     }
-    closeMobileNav();
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && mainNav.classList.contains("mobile-open")) {
-      closeMobileNav();
-    }
-  });
-}
-
-// Desktop dropdown (hamburger "More" menu)
-const desktopDropdownToggle = document.getElementById("desktopDropdownToggle");
-const navDropdown = document.getElementById("navDropdown");
-
-if (desktopDropdownToggle && navDropdown) {
-  desktopDropdownToggle.addEventListener("click", function (e) {
-    e.stopPropagation();
-    const isOpen = navDropdown.classList.toggle("is-open");
-    this.setAttribute("aria-expanded", isOpen);
-  });
-
-  navDropdown
-    .querySelectorAll(".nav-dropdown-content .nav-link, .nav-dropdown-content [data-hard-refresh]")
-    .forEach((link) => {
-      link.addEventListener("click", function () {
-        navDropdown.classList.remove("is-open");
-        desktopDropdownToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-
-  document.addEventListener("click", function (e) {
-    if (
-      navDropdown.classList.contains("is-open") &&
-      !navDropdown.contains(e.target)
-    ) {
-      navDropdown.classList.remove("is-open");
-      desktopDropdownToggle.setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
-// Hard refresh: clear SW caches and reload fresh assets
-(function setupHardRefresh() {
-  function ensureButtons() {
-    document.querySelectorAll(".nav-dropdown-content").forEach((menu) => {
-      if (menu.querySelector("[data-hard-refresh]")) return;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "nav-link nav-hard-refresh";
-      btn.setAttribute("data-hard-refresh", "");
-      btn.textContent = "Hard refresh";
-      menu.appendChild(btn);
-    });
-  }
-
-  async function hardRefresh() {
+    loading = true;
     try {
-      if ("caches" in window) {
-        const keys = await caches.keys();
-        await Promise.all(keys.map((key) => caches.delete(key)));
-      }
-      if ("serviceWorker" in navigator) {
-        const regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map((reg) => reg.unregister()));
-      }
+      const res = await fetch(COMMITS_URL, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      const commit = data && data[0] && data[0].commit;
+      const stamp =
+        (commit && commit.committer && commit.committer.date) ||
+        (commit && commit.author && commit.author.date);
+      const parsed = stamp ? Date.parse(stamp) : NaN;
+      if (!Number.isFinite(parsed)) return;
+      committedAt = parsed;
+      fetchedAt = Date.now();
+      paint();
     } catch {
-      /* still reload */
+      /* leave the placeholder if GitHub is unreachable */
+    } finally {
+      loading = false;
     }
-    const url = new URL(window.location.href);
-    url.searchParams.set("_r", String(Date.now()));
-    window.location.replace(url.toString());
   }
 
-  ensureButtons();
-  document.addEventListener("click", function (e) {
-    const btn = e.target.closest("[data-hard-refresh]");
-    if (!btn) return;
-    e.preventDefault();
-    btn.disabled = true;
-    btn.textContent = "Refreshing…";
-    hardRefresh();
+  ensureLinks();
+  mountViewCount();
+  loadCommit();
+  window.setInterval(paint, 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") loadCommit();
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#menuToggle, #mobileMenuToggle")) loadCommit();
   });
 })();
 

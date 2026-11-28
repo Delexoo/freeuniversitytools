@@ -37,7 +37,7 @@ CATEGORY_BLURBS = {
     "programming": "Coding references, docs, practice, and developer utilities.",
     "programming-ai": "AI coding assistants, completions, and dev-focused AI tools.",
     "pdf": "PDF viewing, editing, conversion, chat, and document utilities.",
-    "image": "Edit, compress, and convert images — PNG, JPG, WebP, GIF, and more.",
+    "image": "Edit, compress, and convert images, PNG, JPG, WebP, GIF, and more.",
     "video": "Video converters, compressors, editors, and download helpers.",
     "audio": "Audio converters, editors, and sound utilities.",
     "gif-converters": "Make and convert GIFs from images or video online.",
@@ -104,6 +104,7 @@ CATEGORY_MERGE: dict[str, tuple[str, str, str | None]] = {
     # Tiny stock shelves
     "stock-audio": ("audio", "Audio Converters", None),
     "ebooks": ("free-books", "Free Books", None),
+    "open-courseware": ("courses", "Course", None),
 }
 
 
@@ -126,8 +127,8 @@ BAD_TOOL_NAMES = {
     "\u2013",
     "-",
     "\u2013",
-    "–",
-    "—",
+    "-",
+    "-",
     "",
 }
 
@@ -140,7 +141,7 @@ AI_NAME_RE = re.compile(
 )
 
 # Categories that are dedicated AI product shelves (tools there are usually AI).
-# Note: bare "ai" (All-IN-One) is excluded — that shelf mixes many non-AI utilities.
+# Note: bare "ai" (All-IN-One) is excluded, that shelf mixes many non-AI utilities.
 PURE_AI_SLUGS = {
     "generative-ai",
     "local-ai",
@@ -170,7 +171,7 @@ NON_AI_DOMAINS = {
     "carrd.ai",
 }
 
-# Course / badge platforms — “AI” in the title means a course about AI, not an AI app.
+# Course / badge platforms, “AI” in the title means a course about AI, not an AI app.
 LEARNING_DOMAINS = {
     "coursera.org",
     "linkedin.com",
@@ -661,12 +662,12 @@ def utility_label_and_blurb(
         if len(words) >= 2 and 2 < len(words[0]) <= 12:
             label = words[0][:1].upper() + words[0][1:]
             purpose = " ".join(w.lower() for w in words[1:])
-            return label, brief(f"{n} — {purpose} utility for everyday tasks")
+            return label, brief(f"{n}, {purpose} utility for everyday tasks")
         if 3 <= len(n) <= 22 and re.search(r"[a-zA-Z]{3}", n) and " " in n:
             label = words[0][:1].upper() + words[0][1:]
-            return label, brief(f"{n} — everyday utility for quick tasks")
+            return label, brief(f"{n}, everyday utility for quick tasks")
 
-    # Domain brand fallback — skip marketplace hosts
+    # Domain brand fallback, skip marketplace hosts
     if d in {
         "greasyfork.org",
         "openuserjs.org",
@@ -682,15 +683,15 @@ def utility_label_and_blurb(
         "codeberg.org",
     }:
         label = (words[0][:1].upper() + words[0][1:]) if words else "Utility"
-        return brief(label, 14), brief(f"{n or label} — installable everyday utility")
+        return brief(label, 14), brief(f"{n or label}, installable everyday utility")
 
     brand = (d.split(".")[0] if d else "Tool").replace("-", " ")
     brand = brand[:1].upper() + brand[1:] if brand else "Tool"
     if kind == "extension":
-        return brief(brand, 14), brief(f"{n or brand} — browser extension for everyday tasks")
+        return brief(brand, 14), brief(f"{n or brand}, browser extension for everyday tasks")
     if kind == "app":
-        return brief(brand, 14), brief(f"{n or brand} — installable app for everyday tasks")
-    return brief(brand, 14), brief(f"{n or brand} — everyday web utility")
+        return brief(brand, 14), brief(f"{n or brand}, installable app for everyday tasks")
+    return brief(brand, 14), brief(f"{n or brand}, everyday web utility")
 
 
 def norm_url(url: str) -> str:
@@ -769,7 +770,7 @@ def clearly_non_ai(name: str, domain: str) -> bool:
 
 
 def is_ai_tool(name: str, url: str, domain: str, slug: str, title: str) -> bool:
-    """Tag AI only for actual AI products — not every tool in an 'AI Tools' shelf."""
+    """Tag AI only for actual AI products, not every tool in an 'AI Tools' shelf."""
     d = (domain or "").lower()
     n = name or ""
     s = (slug or "").lower()
@@ -787,7 +788,7 @@ def is_ai_tool(name: str, url: str, domain: str, slug: str, title: str) -> bool:
     if AI_NAME_RE.search(n):
         return True
 
-    # Dedicated AI shelves — but only when the tool itself isn't clearly something else
+    # Dedicated AI shelves, but only when the tool itself isn't clearly something else
     if s in PURE_AI_SLUGS:
         return True
 
@@ -980,16 +981,16 @@ def github_repo_blurb(name: str, url: str, cat_slug: str, cat_title: str) -> str
     label = (name or repo or "project").strip()
     if cat_slug == "ai":
         if repo and repo.lower() not in label.lower():
-            return brief(f"{label} — open-source project on GitHub ({repo})")
-        return brief(f"{label} — open-source project on GitHub")
+            return brief(f"{label}, open-source project on GitHub ({repo})")
+        return brief(f"{label}, open-source project on GitHub")
     topic = topic_phrase(cat_slug, cat_title)
     if repo and repo.lower() not in label.lower():
-        return brief(f"{label} — open-source {topic} ({repo})")
-    return brief(f"{label} — open-source {topic} on GitHub")
+        return brief(f"{label}, open-source {topic} ({repo})")
+    return brief(f"{label}, open-source {topic} on GitHub")
 
 
 def purpose_blurb(name: str, domain: str) -> str | None:
-    """Describe the tool from its name/domain — never from a mismatched shelf."""
+    """Describe the tool from its name/domain, never from a mismatched shelf."""
     n = (name or "").strip() or (domain or "Tool")
     blob = f"{n} {domain or ''}".lower()
     blob = blob.replace("-", " ").replace("_", " ").replace(".", " ")
@@ -1006,80 +1007,80 @@ def purpose_blurb(name: str, domain: str) -> str | None:
                 r"tempemail|temporarymail|mail\s*temp|48\s*hour\s*email|"
                 r"ghostinbox|smailpro|mailnesia|disposablemail"
             ),
-            f"{n} — disposable temporary email inbox, no signup needed",
+            f"{n}, disposable temporary email inbox, no signup needed",
         ),
         (
             re.compile(r"webmail|outlook|boomerang\s*gmail|canary\s*mail|mailspring"),
-            f"{n} — email client or webmail helper",
+            f"{n}, email client or webmail helper",
         ),
         (
             re.compile(r"(?<![a-z])(e?\s*mail|inbox)(?![a-z])"),
-            f"{n} — email inbox or mail utility",
+            f"{n}, email inbox or mail utility",
         ),
         (
             re.compile(r"(?<![a-z])(vpn|proxy)(?![a-z])"),
-            f"{n} — browse privately with VPN or proxy protection",
+            f"{n}, browse privately with VPN or proxy protection",
         ),
         (
             re.compile(r"password|passkey|authenticator|2fa|totp"),
-            f"{n} — password or account security helper",
+            f"{n}, password or account security helper",
         ),
         (
             re.compile(r"pdf"),
-            f"{n} — PDF tool for viewing, editing, or converting documents",
+            f"{n}, PDF tool for viewing, editing, or converting documents",
         ),
         (
             re.compile(r"convert|converter|transcode"),
-            f"{n} — convert files or formats online",
+            f"{n}, convert files or formats online",
         ),
         (
             re.compile(r"compress|compressor|optimizer"),
-            f"{n} — compress files to smaller sizes",
+            f"{n}, compress files to smaller sizes",
         ),
         (
             re.compile(r"download|downloader"),
-            f"{n} — download media or files from the web",
+            f"{n}, download media or files from the web",
         ),
         (
             re.compile(r"torrent|magnet"),
-            f"{n} — torrent search or download helper",
+            f"{n}, torrent search or download helper",
         ),
         (
             re.compile(r"note|notepad|notebook|memo"),
-            f"{n} — take and organize notes for class and projects",
+            f"{n}, take and organize notes for class and projects",
         ),
         (
             re.compile(r"flashcard|anki|quizlet"),
-            f"{n} — study with flashcards and spaced repetition",
+            f"{n}, study with flashcards and spaced repetition",
         ),
         (
             re.compile(r"grammar|spell\s*check|proofread"),
-            f"{n} — check grammar and polish writing",
+            f"{n}, check grammar and polish writing",
         ),
         (
             re.compile(r"citation|bibliograph|cite"),
-            f"{n} — build citations and bibliographies for papers",
+            f"{n}, build citations and bibliographies for papers",
         ),
         (
             re.compile(r"scholar|arxiv|research\s*gate"),
-            f"{n} — search academic papers and research sources",
+            f"{n}, search academic papers and research sources",
         ),
         (
             re.compile(r"ocr|speech\s*to\s*text|transcri"),
-            f"{n} — extract text from images, audio, or documents",
+            f"{n}, extract text from images, audio, or documents",
         ),
         (
             re.compile(r"image\s*edit|photo\s*edit|background\s*remov"),
-            f"{n} — edit images or remove backgrounds online",
+            f"{n}, edit images or remove backgrounds online",
         ),
         (
             re.compile(r"video\s*edit|screen\s*record"),
-            f"{n} — record or edit video in the browser",
+            f"{n}, record or edit video in the browser",
         ),
         (
             re.compile(r"chat\s*gpt|chatgpt|claude|gemini|perplexity|copilot|"
                        r"llm|chatbot|ai\s*chat|ai\s*assistant"),
-            f"{n} — AI chat assistant for writing, coding, and questions",
+            f"{n}, AI chat assistant for writing, coding, and questions",
         ),
     ]
 
@@ -1119,18 +1120,18 @@ def blurb_from_name(
         if m:
             return brief(fn(m))
 
-    # All-IN-One (AI) is a mixed dump — never invent "AI chat" blurbs from it
+    # All-IN-One (AI) is a mixed dump, never invent "AI chat" blurbs from it
     if cat_slug == "ai":
         return None
 
     if kind == "extension":
-        return brief(f"{n} — browser extension for {topic}")
+        return brief(f"{n}, browser extension for {topic}")
     if kind == "ai":
-        return brief(f"{n} — AI assistant for {topic}")
+        return brief(f"{n}, AI assistant for {topic}")
     if kind == "app":
-        return brief(f"{n} — installable app for {topic}")
+        return brief(f"{n}, installable app for {topic}")
     if kind == "github":
-        return brief(f"{n} — open-source {topic} on GitHub")
+        return brief(f"{n}, open-source {topic} on GitHub")
     return None
 
 
@@ -1169,7 +1170,7 @@ def make_blurb(
     if d == "huggingface.co":
         path = urlparse(url).path.strip("/")
         label = (name or path.split("/")[-1] or "Hugging Face resource").strip()
-        return brief(f"{label} — models, demos, or datasets on Hugging Face")
+        return brief(f"{label}, models, demos, or datasets on Hugging Face")
 
     from_name = blurb_from_name(name, kind, cat_slug, cat_title, d)
     if from_name:
@@ -1185,27 +1186,27 @@ def make_blurb(
 
     if kind == "ai":
         if host_bit:
-            return brief(f"{label} — AI-powered tool ({host_bit})")
-        return brief(f"{label} — AI-powered tool")
+            return brief(f"{label}, AI-powered tool ({host_bit})")
+        return brief(f"{label}, AI-powered tool")
     if kind == "extension":
         if host_bit:
-            return brief(f"{label} — browser add-on ({host_bit})")
-        return brief(f"{label} — browser add-on for {topic}")
+            return brief(f"{label}, browser add-on ({host_bit})")
+        return brief(f"{label}, browser add-on for {topic}")
     if kind == "app":
         if host_bit:
-            return brief(f"{label} — mobile or desktop app ({host_bit})")
-        return brief(f"{label} — mobile or desktop app for {topic}")
+            return brief(f"{label}, mobile or desktop app ({host_bit})")
+        return brief(f"{label}, mobile or desktop app for {topic}")
     if kind == "github":
-        return brief(f"{label} — open-source {topic} repository")
+        return brief(f"{label}, open-source {topic} repository")
     if host_bit:
         if cat_slug == "utilities":
-            return brief(f"{label} — everyday utility for quick browser tasks")
-        return brief(f"{label} — online tool at {host_bit}")
+            return brief(f"{label}, everyday utility for quick browser tasks")
+        return brief(f"{label}, online tool at {host_bit}")
     if cat_slug == "ai":
-        return brief(f"{label} — online tool")
+        return brief(f"{label}, online tool")
     if cat_slug == "utilities":
-        return brief(f"{label} — everyday utility for quick browser tasks")
-    return brief(f"{label} — web tool for {topic}")
+        return brief(f"{label}, everyday utility for quick browser tasks")
+    return brief(f"{label}, web tool for {topic}")
 
 
 # Preferred Top 3 per category (match against name or domain, case-insensitive).
@@ -1224,9 +1225,10 @@ CATEGORY_TOP3: dict[str, list[str]] = {
     "design": ["figma", "canva", "21st.dev"],
     "productivity": ["notion", "todoist", "obsidian"],
     "notepad": ["notion", "obsidian", "standard notes"],
-    "courses": ["coursera", "khanacademy", "edx"],
+    "courses": ["edx", "ocw.mit", "coursera"],
+    "language-learning": ["tandem", "duolingo", "lingq"],
     "free-books": ["annas-archive.is", "oceanofpdf.com", "z-lib.gd"],
-    "gif-converters": ["ezgif.com", "cloudconvert.com/gif-converter", "freeconvert.com"],
+    "gif-converters": ["freeconvert.com", "cloudconvert.com/gif-converter", "ezgif.com"],
     "study": ["youlearn", "anki", "quizlet"],
     "free-movies": ["flixer.su", "movy.sx", "stellar.gdn"],
     "immersive-reader": ["elevenreader", "readaloud.net", "speechify"],
@@ -1266,7 +1268,7 @@ def _top3_match_key(tool: dict) -> str:
 
 
 def _pick_top3_tool(group: list[dict], needle: str, used_ids: set[str]):
-    """Prefer exact name, then domain/URL, then substring — shortest name wins ties."""
+    """Prefer exact name, then domain/URL, then substring, shortest name wins ties."""
     needle_l = needle.lower().strip()
     best = None
     best_score = -1
@@ -1310,7 +1312,7 @@ def _quality_score(tool: dict) -> tuple:
         junk -= 50
     if (tool.get("d") or "") == "github.com":
         kind_boost -= 4
-    # Stable tie-breakers: shorter clear names first, then A–Z
+    # Stable tie-breakers: shorter clear names first, then A-Z
     return (pricing + kind_boost + junk, -len(name), name.lower())
 
 
