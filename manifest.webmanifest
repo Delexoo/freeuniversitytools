@@ -1,7 +1,7 @@
 {
   "name": "Free University Tools",
   "short_name": "Free Uni Tools",
-  "description": "Curated directory of 2,000+ free tools for students. AI, study apps, books, courses, converters, and productivity.",
+  "description": "A curated directory of free tools for students. AI, study apps, books, courses, and more.",
   "start_url": "/",
   "scope": "./",
   "display": "standalone",

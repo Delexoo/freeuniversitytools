@@ -1,0 +1,260 @@
+/* Fixed legal / install dock (all pages via common.js) */
+.legal-dock {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 28px);
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.legal-badge,
+.install-app-btn {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: var(--text-muted);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  text-decoration: none;
+  opacity: 0.9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.legal-badge:hover,
+.install-app-btn:hover {
+  opacity: 1;
+  color: var(--text-secondary);
+  border-color: var(--border-strong);
+}
+
+.install-app-btn {
+  color: #0a6b5c;
+  border-color: rgba(10, 107, 92, 0.28);
+  background: rgba(10, 107, 92, 0.06);
+}
+
+.install-app-btn:hover {
+  color: #085548;
+  border-color: rgba(10, 107, 92, 0.45);
+  background: rgba(10, 107, 92, 0.1);
+}
+
+.install-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(24, 24, 27, 0);
+  opacity: 0;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.install-sheet.is-open {
+  background: rgba(24, 24, 27, 0.28);
+  opacity: 1;
+}
+
+.install-sheet-panel {
+  width: min(100%, 320px);
+  margin-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  padding: 22px 20px 16px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  transform: translateY(12px);
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.install-sheet.is-open .install-sheet-panel {
+  transform: none;
+  opacity: 1;
+}
+
+.install-sheet-panel h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #18181b;
+}
+
+.install-sheet-lede {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #71717a;
+}
+
+.install-sheet-steps {
+  margin: 0 0 16px;
+  padding-left: 1.15rem;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #3f3f46;
+}
+
+.install-sheet-steps li + li {
+  margin-top: 6px;
+}
+
+.install-sheet-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.install-sheet-secondary,
+.install-sheet-primary {
+  flex: 1;
+  height: 36px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+
+.install-sheet-secondary {
+  border: 0;
+  background: transparent;
+  color: #71717a;
+}
+
+.install-sheet-secondary:hover {
+  color: #18181b;
+}
+
+.install-sheet-primary {
+  border: 0;
+  background: #18181b;
+  color: #fff;
+}
+
+.install-sheet-primary:hover {
+  background: #27272a;
+}
+
+.install-sheet-primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (min-width: 640px) {
+  .install-sheet {
+    align-items: center;
+  }
+
+  .install-sheet-panel {
+    margin-bottom: 0;
+  }
+
+  .install-sheet.is-open .install-sheet-panel {
+    transform: translateY(0) scale(1);
+  }
+
+  .install-sheet:not(.is-open) .install-sheet-panel {
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-sheet,
+  .install-sheet-panel,
+  .install-sheet-secondary,
+  .install-sheet-primary {
+    transition: none;
+  }
+
+  .install-sheet-panel {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .legal-dock {
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    left: auto;
+    gap: 5px;
+  }
+
+  .legal-badge,
+  .install-app-btn {
+    font-size: 9px;
+    padding: 5px 7px;
+    max-width: min(42vw, 150px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: auto;
+  }
+
+  /* Avoid overlap with homepage floating CTA (bottom-right) */
+  body:has(#floatingStartBrowsing) .legal-dock {
+    right: auto;
+    left: max(12px, env(safe-area-inset-left, 0px));
+  }
+
+  /* Student page: keep clear of TOC FAB (bottom-left) */
+  body:has(.page-toc:not([hidden])) .legal-dock {
+    left: auto;
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .main-title {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    padding: 0 4px;
+  }
+
+  .main-subtitle {
+    font-size: 0.9375rem;
+    margin-bottom: 28px;
+    padding: 0 4px;
+  }
+
+  .content-container {
+    padding-bottom: 32px;
+  }
+
+  body:has(.header--tools) main {
+    padding-bottom: max(72px, calc(48px + env(safe-area-inset-bottom, 0px)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

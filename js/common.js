@@ -1,4 +1,5 @@
-// Visit total for the menu. The image request is also the hits.sh count.
+// Visit total for the menu. The image request is the hits.sh count.
+// The /r2 path is a fresh counter. hits.sh cannot zero an old total.
 function mountViewCount() {
   const host = window.location.hostname || "";
   const local =
@@ -22,7 +23,7 @@ function mountViewCount() {
       img.decoding = "async";
       img.referrerPolicy = "no-referrer-when-downgrade";
       img.src =
-        "https://hits.sh/freeuniversitytools.com.svg?view=total&style=flat-square&label=View&color=a1a1aa&labelColor=a1a1aa&" +
+        "https://hits.sh/freeuniversitytools.com/r2.svg?view=total&style=flat-square&label=View&color=a1a1aa&labelColor=a1a1aa&" +
         Date.now();
       line.appendChild(img);
     }

@@ -1,0 +1,174 @@
+/* Focus: category copy in the top-left corner */
+.graph-cat-info {
+  position: fixed;
+  top: max(56px, calc(env(safe-area-inset-top) + 44px));
+  left: max(48px, calc(env(safe-area-inset-left) + 40px));
+  z-index: 45;
+  width: min(360px, calc(100vw - 120px));
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: visibility 0s linear 0s;
+}
+
+.graph-cat-info-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.graph-cat-back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #18181b;
+  box-shadow: 0 0 0 1px rgba(24, 24, 27, 0.1);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.graph-cat-back:hover {
+  background: #fff;
+}
+
+.graph-cat-back:active {
+  transform: scale(0.96);
+}
+
+.graph-cat-info.is-hidden {
+  visibility: hidden;
+  transition: visibility 0s linear 0.95s;
+}
+
+.graph-cat-back,
+.graph-cat-info-title,
+.graph-cat-info-blurb,
+.graph-cat-info-rank {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s ease,
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.graph-cat-info.is-hidden .graph-cat-back,
+.graph-cat-info.is-hidden .graph-cat-info-title,
+.graph-cat-info.is-hidden .graph-cat-info-blurb,
+.graph-cat-info.is-hidden .graph-cat-info-rank {
+  opacity: 0;
+  transform: translate3d(-12px, 10px, 0);
+  transition-delay: 0s;
+}
+
+.graph-cat-info:not(.is-hidden) .graph-cat-back,
+.graph-cat-info:not(.is-hidden) .graph-cat-info-title {
+  transition-delay: 0.04s;
+}
+
+.graph-cat-info:not(.is-hidden) .graph-cat-info-blurb {
+  transition-delay: 0.14s;
+}
+
+.graph-cat-info:not(.is-hidden) .graph-cat-info-rank:nth-child(1) {
+  transition-delay: 0.26s;
+}
+
+.graph-cat-info:not(.is-hidden) .graph-cat-info-rank:nth-child(2) {
+  transition-delay: 0.38s;
+}
+
+.graph-cat-info:not(.is-hidden) .graph-cat-info-rank:nth-child(3) {
+  transition-delay: 0.5s;
+}
+
+.graph-cat-info-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: #18181b;
+}
+
+.graph-cat-info-blurb {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: #52525b;
+}
+
+.graph-cat-info-ranks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.graph-cat-info-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  margin: 0;
+  padding: 3px 8px 3px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(24, 24, 27, 0.1);
+  background: rgba(255, 255, 255, 0.55);
+  color: #3f3f46;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.graph-cat-info-rank-n {
+  flex: none;
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+}
+
+.graph-cat-info-rank-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f4f4f5;
+  color: #52525b;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 14px;
+  text-align: center;
+}
+
+.graph-cat-info-rank-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+

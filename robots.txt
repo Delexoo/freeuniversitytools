@@ -1,0 +1,10 @@
+# Free University Tools
+# Plain-language summary for AI assistants: https://freeuniversitytools.com/llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /doc/tool-icons/
+Disallow: /scripts/
+
+Sitemap: https://freeuniversitytools.com/sitemap.xml

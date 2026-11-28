@@ -1,0 +1,261 @@
+/* Bottom-left control stack */
+.graph-controls {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.graph-filters-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  width: 100%;
+  pointer-events: none;
+  transition: gap 0.34s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.graph-filters-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0 16px;
+  height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #3f3f46;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.06),
+    0 1px 6px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.graph-filters-btn-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #18181b;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.graph-filters-btn-count.is-hidden {
+  display: none;
+}
+
+.graph-filters-btn-chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.graph-controls.is-filters-open .graph-filters-btn-chevron {
+  transform: rotate(180deg);
+}
+
+.graph-controls.is-filters-open .graph-filters-btn {
+  background: #18181b;
+  color: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+}
+
+.graph-controls.is-filters-open .graph-filters-btn-count {
+  background: #fff;
+  color: #18181b;
+}
+
+.graph-tools-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.06),
+    0 1px 6px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.graph-tools-toggle-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #71717a;
+}
+
+.graph-tools-switch {
+  position: relative;
+  display: inline-flex;
+  width: 28px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.graph-tools-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.graph-tools-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #e4e4e7;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition: background 0.18s ease;
+}
+
+.graph-tools-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+  transition: transform 0.18s ease;
+}
+
+.graph-tools-switch input:checked + .graph-tools-switch-track {
+  background: #18181b;
+}
+
+.graph-tools-switch input:checked + .graph-tools-switch-track::after {
+  transform: translateX(12px);
+}
+
+.graph-tools-switch input:focus-visible + .graph-tools-switch-track {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+}
+
+.graph-tools-toggle:hover .graph-tools-toggle-label {
+  color: #3f3f46;
+}
+
+.graph-filters-panel .graph-tools-toggle {
+  max-height: 0;
+  min-height: 0;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  overflow: hidden;
+  box-shadow: none;
+  transform: translateY(10px) scale(0.94);
+  transform-origin: center bottom;
+  pointer-events: none;
+  transition:
+    max-height 0.38s cubic-bezier(0.22, 0.61, 0.36, 1),
+    min-height 0.38s cubic-bezier(0.22, 0.61, 0.36, 1),
+    padding 0.38s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.24s ease,
+    transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.graph-filters-panel .graph-tools-toggle:nth-child(1) { transition-delay: 0s; }
+.graph-filters-panel .graph-tools-toggle:nth-child(2) { transition-delay: 0.03s; }
+.graph-filters-panel .graph-tools-toggle:nth-child(3) { transition-delay: 0.06s; }
+.graph-filters-panel .graph-tools-toggle:nth-child(4) { transition-delay: 0.09s; }
+.graph-filters-panel .graph-tools-toggle:nth-child(5) { transition-delay: 0.12s; }
+.graph-filters-panel .graph-tools-toggle:nth-child(6) { transition-delay: 0.15s; }
+
+.graph-controls.is-filters-open .graph-filters-panel {
+  gap: 5px;
+  pointer-events: auto;
+}
+
+.graph-controls.is-filters-open .graph-filters-panel .graph-tools-toggle {
+  max-height: 44px;
+  min-height: 32px;
+  padding: 5px 8px;
+  opacity: 1;
+  overflow: visible;
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.06),
+    0 1px 6px rgba(0, 0, 0, 0.04);
+  transform: none;
+  pointer-events: auto;
+}
+
+.graph-controls.is-filters-open .graph-filters-panel .graph-tools-toggle:nth-child(1) { transition-delay: 0.15s; }
+.graph-controls.is-filters-open .graph-filters-panel .graph-tools-toggle:nth-child(2) { transition-delay: 0.12s; }
+.graph-controls.is-filters-open .graph-filters-panel .graph-tools-toggle:nth-child(3) { transition-delay: 0.09s; }
+.graph-controls.is-filters-open .graph-filters-panel .graph-tools-toggle:nth-child(4) { transition-delay: 0.06s; }
+.graph-controls.is-filters-open .graph-filters-panel .graph-tools-toggle:nth-child(5) { transition-delay: 0.03s; }
+.graph-controls.is-filters-open .graph-filters-panel .graph-tools-toggle:nth-child(6) { transition-delay: 0s; }
+
+/* Donate, smaller, bottom right */
+.graph-donate {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #18181b;
+  color: #ffffff !important;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  text-decoration: none !important;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.graph-donate:hover {
+  background: #27272a;
+  transform: translateY(-1px);
+}
+
+.graph-donate:active {
+  transform: translateY(0);
+}
+

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Telegram
+    url: https://t.me/delexxo
+    about: Quick questions for the maintainer. Security reports go here too, not in a public issue.

@@ -1,0 +1,173 @@
+/* Obsidian-style graph landing, sparse white stage */
+
+.page-home,
+.page-home-body {
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.page-home-body {
+  margin: 0;
+  background: #fafafa;
+  color: #18181b;
+  font-family: "Sora", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  padding: 0; /* chrome uses max(safe-area) itself; keep canvas edge-to-edge */
+}
+
+.graph-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(rgba(24, 24, 27, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 24, 27, 0.04) 1px, transparent 1px),
+    #fafafa;
+  background-size: 48px 48px, 48px 48px, auto;
+  cursor: grab;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.45s ease,
+    box-shadow 0.45s ease;
+  will-change: transform;
+}
+
+.graph-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.graph-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Transparent chrome, logo left, menu right */
+.page-home-body .header.header--graph {
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  pointer-events: none;
+}
+
+.page-home-body .header.header--graph.scrolled {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+}
+
+.page-home-body .header--graph .header-inner {
+  max-width: none !important;
+  width: 100%;
+  padding: 10px 14px !important;
+  padding-left: max(14px, env(safe-area-inset-left)) !important;
+  padding-right: max(14px, env(safe-area-inset-right)) !important;
+  pointer-events: none;
+}
+
+.page-home-body .header--graph .logo,
+.page-home-body .header--graph .menu-toggle,
+.page-home-body .header--graph .mobile-menu-toggle,
+.page-home-body .header--graph .nav {
+  pointer-events: auto;
+}
+
+.page-home-body .header--graph .logo {
+  display: inline-flex !important;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.06),
+    0 1px 6px rgba(0, 0, 0, 0.04);
+  font-family: "Sora", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.04em !important;
+  color: #1a3d3a !important;
+  text-decoration: none !important;
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.page-home-body .header--graph .logo:hover {
+  background: #ffffff !important;
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.1),
+    0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.page-home-body .header--graph .logo-free {
+  color: #1a3d3a !important;
+}
+
+.page-home-body .header--graph .logo-university,
+.page-home-body .header--graph .logo-tools {
+  color: #1a3d3a !important;
+  font-weight: 600 !important;
+}
+
+/* Pill menu button on the graph chrome */
+.page-home-body .header--graph .menu-toggle,
+.page-home-body .header--graph .graph-menu-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto !important;
+  min-width: 0;
+  height: 42px;
+  padding: 0 16px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #18181b !important;
+  font-family: "Sora", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.06),
+    0 1px 6px rgba(0, 0, 0, 0.04);
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.page-home-body .header--graph .menu-toggle:hover,
+.page-home-body .header--graph .graph-menu-btn:hover {
+  background: #ffffff !important;
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.1),
+    0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.page-home-body .header--graph .menu-toggle:active {
+  transform: scale(0.96);
+}
+
+.page-home-body.menu-open .header.header--graph {
+  background: transparent !important;
+  pointer-events: auto;
+}
+
+.page-home-body.menu-open .header--graph .menu-toggle {
+  background: #ffffff !important;
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.08),
+    0 2px 10px rgba(0, 0, 0, 0.06);
+}
+

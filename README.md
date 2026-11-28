@@ -16,16 +16,16 @@
 </p>
 
 <p align="center">
-  <a href="https://hits.sh/freeuniversitytools.com/">
+  <a href="https://hits.sh/freeuniversitytools.com/r2/">
     <img
-      src="https://hits.sh/freeuniversitytools.com.svg?view=today-total&style=for-the-badge&label=website%20visits&color=2563eb&labelColor=09090b"
+      src="https://hits.sh/freeuniversitytools.com/r2.svg?view=today-total&style=for-the-badge&label=website%20visits&color=2563eb&labelColor=09090b"
       alt="Website visits"
     >
   </a>
 </p>
 
 <p align="center">
-  <sub>Live page-view count from <a href="https://freeuniversitytools.com">freeuniversitytools.com</a> · <a href="https://hits.sh/freeuniversitytools.com/">stats</a></sub>
+  <sub>Live page-view count from <a href="https://freeuniversitytools.com">freeuniversitytools.com</a> · <a href="https://hits.sh/freeuniversitytools.com/r2/">stats</a></sub>
 </p>
 
 ---
@@ -62,7 +62,17 @@ No account needed. Just open the site and browse.
 
 ## Contributing
 
-Found a useful tool or a broken link? Open an issue on GitHub.
+Found a useful tool or a broken link? Open an issue. The short version of what to include is in [Contributing](CONTRIBUTING.md).
+
+| | |
+|---|---|
+| Suggest a tool | [Contributing](CONTRIBUTING.md) |
+| Code of conduct | [Code of conduct](CODE_OF_CONDUCT.md) |
+| Security | [Security](SECURITY.md) |
+| Accessibility | [Accessibility](ACCESSIBILITY.md) |
+| License | [MIT](LICENSE) |
+
+The license covers this repository’s own code and writing. Tool names, logos, and the services we link to belong to their owners.
 
 ---
 

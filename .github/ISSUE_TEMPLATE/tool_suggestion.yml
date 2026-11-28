@@ -1,0 +1,73 @@
+name: Tool suggestion
+description: Suggest a free or free-tier tool for students.
+title: "Tool: "
+labels: []
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+      description: The name a student would search for.
+      placeholder: IELTS Writing Practice
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Website
+      description: Public URL only. Leave off campaign, referral, and tracking parameters.
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source code
+      description: Optional. Add this when the tool is open source.
+      placeholder: https://github.com/org/repo
+    validations:
+      required: false
+  - type: input
+    id: category
+    attributes:
+      label: Suggested category
+      description: Study, writing, research, AI, design, productivity, or another shelf already on the site.
+      placeholder: Study
+    validations:
+      required: true
+  - type: dropdown
+    id: pricing
+    attributes:
+      label: Pricing
+      options:
+        - Free
+        - Free tier
+        - Paid, with a usable free feature
+    validations:
+      required: true
+  - type: textarea
+    id: free
+    attributes:
+      label: What is free
+      description: Say what a student can do without paying, and what the paid plan adds.
+      placeholder: Question bank and timed drafting are free. AI band scores require a paid plan.
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Your connection to this tool
+      options:
+        - I use it and have no affiliation
+        - I built it or I maintain it
+        - I was asked to submit it
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Optional. Duplicate check, similar tools already listed, or a limit we should mention.
+    validations:
+      required: false

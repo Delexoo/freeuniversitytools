@@ -1,0 +1,240 @@
+/* Phones */
+@media (max-width: 768px) {
+  /* Prevent iOS zoom-on-focus */
+  .graph-search-input {
+    font-size: 16px;
+  }
+
+  .graph-search.is-docked .graph-search-input {
+    font-size: 16px;
+    height: 40px;
+    padding: 0 14px;
+  }
+
+  .graph-cat-info {
+    top: max(44px, calc(env(safe-area-inset-top) + 32px));
+    left: max(32px, calc(env(safe-area-inset-left) + 24px));
+    right: max(116px, calc(env(safe-area-inset-right) + 100px));
+    width: auto;
+    max-width: min(320px, calc(100vw - 156px));
+  }
+
+  .graph-cat-info-title {
+    font-size: 18px;
+  }
+
+  .graph-cat-info-blurb {
+    font-size: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .graph-controls {
+    left: max(10px, env(safe-area-inset-left));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 6px;
+    max-width: min(56vw, 200px);
+  }
+
+  .graph-tools-toggle {
+    padding: 6px 8px;
+    min-height: 32px;
+  }
+
+  .graph-tools-toggle-label {
+    font-size: 10px;
+  }
+
+  .graph-tools-switch {
+    width: 30px;
+    height: 18px;
+  }
+
+  .graph-tools-switch-track::after {
+    width: 14px;
+    height: 14px;
+  }
+
+  .graph-tools-switch input:checked + .graph-tools-switch-track::after {
+    transform: translateX(12px);
+  }
+
+  .graph-donate {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    height: 32px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .graph-focus-hint {
+    bottom: max(52px, calc(env(safe-area-inset-bottom) + 44px));
+    white-space: normal;
+    max-width: min(92vw, 360px);
+    gap: 10px;
+  }
+
+  .graph-back-btn {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  .graph-tool-tip {
+    max-width: min(280px, calc(100vw - 20px));
+  }
+
+  .graph-esc-ring {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-home-body .header--graph .logo {
+    font-size: 10px !important;
+    height: 28px;
+    padding: 0 9px !important;
+  }
+
+  .page-home-body .header--graph .menu-toggle,
+  .page-home-body .header--graph .graph-menu-btn {
+    height: 38px;
+    padding: 0 14px !important;
+    font-size: 12px !important;
+    gap: 6px;
+  }
+
+  .graph-search .graph-hint {
+    font-size: 10px;
+    margin-top: 8px;
+  }
+
+  .graph-cat-info-title {
+    font-size: 16px;
+  }
+
+  .graph-controls {
+    max-width: min(52vw, 170px);
+  }
+
+  .graph-tools-toggle-label {
+    font-size: 9px;
+  }
+}
+
+/* Short landscape phones / foldables */
+@media (orientation: landscape) and (max-height: 520px) {
+  .graph-search:not(.is-docked) {
+    width: min(220px, calc(100vw - 160px));
+    transform: translate3d(-50%, calc(46dvh - 50%), 0);
+  }
+
+  .graph-search.is-docked {
+    width: min(176px, calc(100vw - 180px));
+    transform: translate3d(
+      -50%,
+      calc(100dvh - max(10px, env(safe-area-inset-bottom) + 8px) - 100%),
+      0
+    );
+  }
+
+  .graph-search-input {
+    height: 40px;
+  }
+
+  .graph-cat-info {
+    top: max(48px, calc(env(safe-area-inset-top) + 36px));
+    left: max(36px, calc(env(safe-area-inset-left) + 24px));
+    max-width: min(240px, 42vw);
+  }
+
+  .graph-cat-info-blurb {
+    -webkit-line-clamp: 2;
+  }
+
+  .graph-controls {
+    flex-direction: column;
+    max-width: min(46vw, 200px);
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .graph-controls.is-filters-open .graph-filters-panel {
+    max-height: min(58vh, 300px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .graph-focus-hint {
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .graph-donate {
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Tablets */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .graph-cat-info {
+    left: max(48px, calc(env(safe-area-inset-left) + 40px));
+    width: min(280px, calc(100vw - 120px));
+  }
+
+  .graph-cat-info-title {
+    font-size: 20px;
+  }
+}
+
+/* Touch: larger tap targets */
+@media (pointer: coarse) {
+  .graph-tools-toggle {
+    min-height: 34px;
+    padding: 7px 10px;
+  }
+
+  .graph-back-btn {
+    min-width: 72px;
+    min-height: 36px;
+  }
+
+  .page-home-body .header--graph .menu-toggle,
+  .page-home-body .header--graph .graph-menu-btn {
+    min-height: 42px;
+  }
+
+  .graph-filters-btn {
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graph-search,
+  .graph-search-input,
+  .graph-search .graph-hint,
+  .graph-cat-info,
+  .graph-cat-back,
+  .graph-cat-info-title,
+  .graph-cat-info-blurb,
+  .graph-cat-info-rank,
+  .graph-tool-tip,
+  .graph-focus-hint,
+  .graph-esc-ring,
+  .graph-back-btn,
+  .graph-donate,
+  .graph-tools-switch-track,
+  .graph-tools-switch-track::after,
+  .graph-filters-btn,
+  .graph-filters-btn-chevron,
+  .graph-filters-panel,
+  .graph-filters-panel .graph-tools-toggle {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .graph-hint-dots i {
+    animation: none;
+    opacity: 0.7;
+  }
+}

@@ -1,5 +1,5 @@
 /* Minimal service worker, required for installable PWA */
-const CACHE = "fut-shell-v135";
+const CACHE = "fut-shell-v138";
 const SHELL = [
   "./",
   "./index.html",
@@ -54,6 +54,9 @@ self.addEventListener("fetch", (event) => {
     path === "/about/" ||
     path === "/policy" ||
     path === "/policy/" ||
+    path === "/robots.txt" ||
+    path === "/sitemap.xml" ||
+    path === "/llms.txt" ||
     path.startsWith("/data/") ||
     path.endsWith("/home-graph-tools.json") ||
     path.endsWith("/home-categories.json");

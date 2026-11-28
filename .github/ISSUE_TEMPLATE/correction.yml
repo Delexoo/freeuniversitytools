@@ -1,0 +1,39 @@
+name: Correction
+description: Report a broken link, wrong category, or outdated free tier.
+title: "Fix: "
+labels: []
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+      placeholder: Quizlet
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Listed URL
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong
+      options:
+        - Link is broken
+        - Wrong category
+        - Name or description is wrong
+        - Free tier changed
+        - Tool should be removed
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you saw, and what it should say instead.
+    validations:
+      required: true

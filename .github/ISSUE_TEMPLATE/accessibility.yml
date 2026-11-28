@@ -1,0 +1,32 @@
+name: Accessibility
+description: Report a barrier on the site.
+title: "Access: "
+labels: []
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The URL where you got stuck.
+      placeholder: https://freeuniversitytools.com/
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser and assistive tool
+      placeholder: Firefox and NVDA
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true

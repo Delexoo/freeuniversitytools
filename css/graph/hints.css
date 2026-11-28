@@ -1,0 +1,166 @@
+/* Hint + loading */
+.graph-focus-hint,
+.graph-loading {
+  position: fixed;
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  margin: 0;
+  pointer-events: none;
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  color: #a1a1aa;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.graph-focus-hint {
+  bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #71717a;
+  font-size: 12px;
+  font-weight: 500;
+  transition: opacity 0.28s ease;
+  z-index: 55;
+  pointer-events: none;
+}
+
+.graph-focus-hint.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.graph-focus-hint-text {
+  line-height: 1;
+}
+
+.graph-back-btn {
+  display: none;
+  pointer-events: auto;
+  appearance: none;
+  margin: 0;
+  padding: 0 12px;
+  height: 30px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #18181b;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.08),
+    0 2px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.graph-back-btn:active {
+  transform: scale(0.96);
+}
+
+/* Desktop: Esc hold hint only */
+@media (min-width: 769px) {
+  .graph-back-btn {
+    display: none !important;
+  }
+
+  .graph-focus-hint-text {
+    display: inline;
+  }
+}
+
+/* Mobile: Back button only */
+@media (max-width: 768px) {
+  .graph-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .graph-focus-hint-text {
+    display: none !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .graph-back-btn:hover {
+    background: #ffffff;
+  }
+}
+
+.graph-loading {
+  top: calc(50% + 44px);
+  color: #71717a;
+}
+
+.graph-loading[hidden] {
+  display: none;
+}
+
+/* Esc hold progress ring, sits to the right of the hint text */
+.graph-esc-ring {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: scale(0.92);
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s;
+}
+
+.graph-esc-ring svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.graph-esc-ring.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.graph-esc-ring-track {
+  stroke: #e4e4e7;
+}
+
+.graph-esc-ring-progress {
+  stroke: #18181b;
+  stroke-linecap: round;
+  stroke-dasharray: 100.53;
+  stroke-dashoffset: 100.53;
+  transition: none;
+}
+
+/* Hide floating legal dock on graph home, Legal/Install live in menu */
+.page-home-body .legal-dock {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+

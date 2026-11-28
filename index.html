@@ -8,16 +8,35 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="format-detection" content="telephone=no">
   <meta name="description" content="Free student tools, AI, study apps, books, courses, and more.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://freeuniversitytools.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Free University Tools">
   <meta property="og:title" content="Free University Tools">
   <meta property="og:description" content="Free student tools, AI, study apps, books, courses, and more.">
   <meta property="og:url" content="https://freeuniversitytools.com/">
   <meta property="og:image" content="https://freeuniversitytools.com/doc/icon-512.png">
+  <meta property="og:image:alt" content="Free University Tools icon">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Free University Tools">
   <meta name="twitter:description" content="Free student tools, AI, study apps, books, courses, and more.">
   <meta name="twitter:image" content="https://freeuniversitytools.com/doc/icon-512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Free University Tools",
+    "url": "https://freeuniversitytools.com/",
+    "description": "Free student tools, AI, study apps, books, courses, and more.",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Person",
+      "name": "Delexo",
+      "url": "https://freeuniversitytools.com/about/"
+    }
+  }
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="doc/icon-192.png">
   <meta name="mobile-web-app-capable" content="yes">
@@ -32,14 +51,23 @@
   <link rel="preconnect" href="https://www.google.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.google.com">
   <link rel="dns-prefetch" href="https://t0.gstatic.com">
-  <link rel="preload" as="image" type="image/webp" href="doc/tool-icons/overview-atlas.webp?v=3">
-  <link rel="preload" as="fetch" href="doc/tool-icons/overview-atlas.json?v=3" crossorigin>
+  <link rel="preload" as="image" type="image/webp" href="doc/tool-icons/overview-atlas.webp?v=5">
+  <link rel="preload" as="fetch" href="doc/tool-icons/overview-atlas.json?v=5" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/home-graph.css?v=3">
+  <link rel="stylesheet" href="css/home-graph.css?v=7">
 </head>
 <body class="page-home-body">
+  <main class="visually-hidden">
+    <h1>Free University Tools</h1>
+    <p>A curated directory of free student tools: AI, study apps, books, courses, and more. Browse the map, or open the full list. No account required.</p>
+    <nav aria-label="Site">
+      <a href="/tools/">All tools</a>
+      <a href="/about/">About</a>
+      <a href="/policy/">Legal</a>
+    </nav>
+  </main>
   <div class="graph-stage" id="graphStage" aria-hidden="true">
     <canvas id="graphCanvas"></canvas>
   </div>
@@ -145,6 +173,20 @@
         </span>
         <span class="graph-tools-toggle-label">Only websites</span>
       </label>
+      <label class="graph-tools-toggle" for="graphFilterPaid">
+        <span class="graph-tools-switch">
+          <input
+            type="checkbox"
+            id="graphFilterPaid"
+            role="switch"
+            aria-checked="false"
+            data-price="paid"
+            aria-label="Only paid tools"
+          >
+          <span class="graph-tools-switch-track" aria-hidden="true"></span>
+        </span>
+        <span class="graph-tools-toggle-label">Only paid</span>
+      </label>
       <label class="graph-tools-toggle" for="graphToolsToggle">
         <span class="graph-tools-switch">
           <input
@@ -203,6 +245,7 @@
   <div class="graph-tool-tip is-hidden" id="graphToolTip" role="tooltip" aria-hidden="true">
     <p class="graph-tool-tip-title" id="graphToolTipTitle"></p>
     <p class="graph-tool-tip-desc" id="graphToolTipDesc"></p>
+    <p class="graph-tool-tip-about" id="graphToolTipAbout" hidden></p>
     <div class="graph-tool-tip-tags" id="graphToolTipTags"></div>
   </div>
 
@@ -220,7 +263,7 @@
   <div class="visually-hidden" id="graphAnnounce" aria-live="polite"></div>
 
   <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script defer src="js/common.js"></script>
-  <script defer src="js/home-graph.js?v=124"></script>
+  <script defer src="js/common.js?v=2"></script>
+  <script defer src="js/home-graph.js?v=142"></script>
 </body>
 </html>
