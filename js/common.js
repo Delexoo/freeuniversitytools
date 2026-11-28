@@ -108,29 +108,48 @@
   dock.appendChild(installBtn);
   document.body.appendChild(dock);
 
+  const isHomeGraph = document.body.classList.contains("page-home-body");
+  const menuInstallBtn = document.getElementById("menuInstallAppBtn");
+
   let deferredPrompt = null;
   const isStandalone =
     window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
 
+  function setInstallLabel(text) {
+    installBtn.textContent = text;
+    if (menuInstallBtn) menuInstallBtn.textContent = text;
+  }
+
+  function setInstallHidden(hidden) {
+    installBtn.hidden = hidden;
+    if (menuInstallBtn) menuInstallBtn.hidden = hidden;
+  }
+
   if (isStandalone) {
-    installBtn.hidden = true;
+    setInstallHidden(true);
   }
 
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    installBtn.hidden = false;
-    installBtn.textContent = "Install app";
+    setInstallHidden(false);
+    setInstallLabel("Install app");
   });
 
   window.addEventListener("appinstalled", () => {
     deferredPrompt = null;
-    installBtn.textContent = "Installed";
+    setInstallLabel("Installed");
     setTimeout(() => {
-      installBtn.hidden = true;
+      setInstallHidden(true);
     }, 1600);
   });
+
+  // Home graph: Terms + Install live in the menu; keep dock for install logic only
+  if (isHomeGraph) {
+    dock.setAttribute("hidden", "");
+    dock.style.display = "none";
+  }
 
   function isIos() {
     return /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -262,10 +281,15 @@
     overlay.querySelector(".install-sheet-primary")?.focus();
   }
 
-  installBtn.addEventListener("click", () => {
+  function openInstall() {
     if (isStandalone) return;
     showInstallSheet({ canPrompt: Boolean(deferredPrompt) });
-  });
+  }
+
+  installBtn.addEventListener("click", openInstall);
+  if (menuInstallBtn) {
+    menuInstallBtn.addEventListener("click", openInstall);
+  }
 })();
 
 // Mobile menu toggle
@@ -273,9 +297,11 @@ const mobileMenuToggle = document.getElementById("mobileMenuToggle");
 const mainNav = document.getElementById("mainNav");
 
 if (mobileMenuToggle && mainNav) {
+  const preserveMenuIcon = mobileMenuToggle.classList.contains("graph-menu-btn");
+
   function closeMobileNav() {
     mainNav.classList.remove("mobile-open");
-    mobileMenuToggle.textContent = "☰";
+    if (!preserveMenuIcon) mobileMenuToggle.textContent = "☰";
     mobileMenuToggle.setAttribute("aria-expanded", "false");
     mobileMenuToggle.setAttribute("aria-label", "Open menu");
     document.body.classList.remove("mobile-nav-open");
@@ -283,7 +309,7 @@ if (mobileMenuToggle && mainNav) {
 
   function openMobileNav() {
     mainNav.classList.add("mobile-open");
-    mobileMenuToggle.textContent = "✕";
+    if (!preserveMenuIcon) mobileMenuToggle.textContent = "✕";
     mobileMenuToggle.setAttribute("aria-expanded", "true");
     mobileMenuToggle.setAttribute("aria-label", "Close menu");
     document.body.classList.add("mobile-nav-open");
@@ -301,9 +327,11 @@ if (mobileMenuToggle && mainNav) {
     }
   });
 
-  mainNav.querySelectorAll(".nav-link, .btn-donate, [data-hard-refresh]").forEach((link) => {
-    link.addEventListener("click", closeMobileNav);
-  });
+  mainNav
+    .querySelectorAll(".nav-link, .btn-donate, [data-hard-refresh], [data-menu-install]")
+    .forEach((link) => {
+      link.addEventListener("click", closeMobileNav);
+    });
 
   document.addEventListener("click", function (e) {
     if (!mainNav.classList.contains("mobile-open")) return;
