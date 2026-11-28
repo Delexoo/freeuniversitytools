@@ -1,0 +1,521 @@
+/* Obsidian-style graph landing — sparse white stage */
+
+.page-home,
+.page-home-body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.page-home-body {
+  margin: 0;
+  background: #ffffff;
+  color: #18181b;
+  font-family: "Sora", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.graph-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #ffffff;
+  cursor: grab;
+}
+
+.graph-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.graph-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Transparent chrome — logo left, menu right */
+.page-home-body .header.header--graph {
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  pointer-events: none;
+}
+
+.page-home-body .header.header--graph.scrolled {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+}
+
+.page-home-body .header--graph .header-inner {
+  max-width: none !important;
+  width: 100%;
+  padding: 14px 18px !important;
+  padding-left: max(18px, env(safe-area-inset-left)) !important;
+  padding-right: max(18px, env(safe-area-inset-right)) !important;
+  pointer-events: none;
+}
+
+.page-home-body .header--graph .logo,
+.page-home-body .header--graph .mobile-menu-toggle,
+.page-home-body .header--graph .nav,
+.page-home-body .header--graph .nav-dropdown,
+.page-home-body .header--graph .desktop-dropdown-toggle,
+.page-home-body .header--graph .nav-dropdown-content {
+  pointer-events: auto;
+}
+
+.page-home-body .header--graph .logo {
+  font-family: "Sora", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.04em !important;
+  color: #1a3d3a !important;
+}
+
+.page-home-body .header--graph .logo-free {
+  color: #1a3d3a !important;
+}
+
+.page-home-body .header--graph .logo-university,
+.page-home-body .header--graph .logo-tools {
+  color: #1a3d3a !important;
+  font-weight: 600 !important;
+}
+
+.page-home-body .header--graph .nav-dropdown-btn {
+  display: none !important;
+}
+
+/* Modern circular menu button */
+.page-home-body .header--graph .graph-menu-btn,
+.page-home-body .header--graph .desktop-dropdown-toggle,
+.page-home-body .header--graph .mobile-menu-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #18181b !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.06),
+    0 2px 10px rgba(0, 0, 0, 0.05);
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.page-home-body .header--graph .graph-menu-btn:hover,
+.page-home-body .header--graph .desktop-dropdown-toggle:hover,
+.page-home-body .header--graph .mobile-menu-toggle:hover {
+  background: #ffffff !important;
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.1),
+    0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.page-home-body .header--graph .graph-menu-btn:active {
+  transform: scale(0.96);
+}
+
+.page-home-body .header--graph .graph-menu-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.page-home-body .header--graph .nav {
+  gap: 0 !important;
+}
+
+.page-home-body .header--graph .nav-dropdown {
+  position: relative;
+}
+
+.page-home-body .header--graph .nav-dropdown-content {
+  right: 0;
+  left: auto;
+  min-width: 200px;
+  border-radius: 14px;
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.1);
+  padding: 6px;
+}
+
+.page-home-body .header--graph .nav-dropdown-content .nav-link {
+  display: flex !important;
+  width: 100%;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  text-align: left !important;
+  color: #3f3f46 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+.page-home-body .header--graph .nav-dropdown-content .nav-link:hover {
+  background: #f4f4f5 !important;
+  color: #18181b !important;
+}
+
+@media (min-width: 769px) {
+  .page-home-body .header--graph .mobile-menu-toggle {
+    display: none !important;
+  }
+
+  .page-home-body .header--graph .desktop-dropdown-toggle {
+    display: inline-flex !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-home-body .header--graph .desktop-dropdown-toggle {
+    display: none !important;
+  }
+
+  .page-home-body .header--graph .nav.mobile-open {
+    position: fixed;
+    top: 64px;
+    right: max(12px, env(safe-area-inset-right));
+    left: auto;
+    width: min(240px, calc(100vw - 24px));
+    background: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+    display: block !important;
+  }
+
+  .page-home-body .header--graph .nav.mobile-open .nav-dropdown {
+    display: block;
+    width: 100%;
+  }
+
+  .page-home-body .header--graph .nav.mobile-open .nav-dropdown-content {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* Center search */
+.graph-search {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 40;
+  width: min(420px, calc(100vw - 48px));
+  transition:
+    opacity 0.28s ease,
+    transform 0.32s ease,
+    visibility 0.28s;
+}
+
+.graph-search.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, calc(-50% - 12px)) scale(0.96);
+}
+
+.graph-search-form {
+  margin: 0;
+}
+
+.graph-search-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px solid #d4d4d8;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #18181b;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  outline: none;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.graph-search-input::placeholder {
+  color: #a1a1aa;
+}
+
+.graph-search-input:focus {
+  border-color: #71717a;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.08);
+}
+
+/* Tools visibility toggle — bottom left */
+.graph-tools-toggle {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 27, 0.06),
+    0 2px 10px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  user-select: none;
+}
+
+.graph-tools-toggle-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #71717a;
+}
+
+.graph-tools-switch {
+  position: relative;
+  display: inline-flex;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.graph-tools-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.graph-tools-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #e4e4e7;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition: background 0.18s ease;
+}
+
+.graph-tools-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  transition: transform 0.18s ease;
+}
+
+.graph-tools-switch input:checked + .graph-tools-switch-track {
+  background: #18181b;
+}
+
+.graph-tools-switch input:checked + .graph-tools-switch-track::after {
+  transform: translateX(16px);
+}
+
+.graph-tools-switch input:focus-visible + .graph-tools-switch-track {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+}
+
+.graph-tools-toggle:hover .graph-tools-toggle-label {
+  color: #3f3f46;
+}
+
+/* Donate — smaller, bottom right */
+.graph-donate {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #18181b;
+  color: #ffffff !important;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  text-decoration: none !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.graph-donate:hover {
+  background: #27272a;
+  transform: translateY(-1px);
+}
+
+.graph-donate:active {
+  transform: translateY(0);
+}
+
+/* Hint + loading */
+.graph-hint,
+.graph-focus-hint,
+.graph-loading {
+  position: fixed;
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  margin: 0;
+  pointer-events: none;
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  color: #a1a1aa;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.graph-hint {
+  bottom: max(72px, calc(env(safe-area-inset-bottom) + 56px));
+  transition: opacity 0.3s ease;
+}
+
+.graph-hint.is-hidden {
+  opacity: 0;
+}
+
+.graph-focus-hint {
+  bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px));
+  color: #71717a;
+  font-size: 12px;
+  font-weight: 500;
+  transition: opacity 0.28s ease;
+  z-index: 35;
+}
+
+.graph-focus-hint.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.graph-loading {
+  top: calc(50% + 44px);
+  color: #71717a;
+}
+
+.graph-loading[hidden] {
+  display: none;
+}
+
+/* Esc hold progress ring */
+.graph-esc-ring {
+  position: fixed;
+  left: 50%;
+  bottom: max(56px, calc(env(safe-area-inset-bottom) + 46px));
+  transform: translateX(-50%) scale(0.92);
+  z-index: 36;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s;
+}
+
+.graph-esc-ring.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(1);
+}
+
+.graph-esc-ring-track {
+  stroke: #e4e4e7;
+}
+
+.graph-esc-ring-progress {
+  stroke: #18181b;
+  stroke-linecap: round;
+  stroke-dasharray: 100.53;
+  stroke-dashoffset: 100.53;
+  transition: none;
+}
+
+/* Hide floating legal dock on graph home — Terms/Install live in menu */
+.page-home-body .legal-dock {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (max-width: 480px) {
+  .page-home-body .header--graph .logo {
+    font-size: 13px !important;
+  }
+
+  .graph-search-input {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .graph-hint,
+  .graph-focus-hint {
+    font-size: 11px;
+    white-space: normal;
+    max-width: 80vw;
+  }
+
+  .graph-donate {
+    height: 28px;
+    font-size: 10px;
+    padding: 0 10px;
+  }
+}
