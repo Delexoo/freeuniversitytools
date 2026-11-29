@@ -1,7 +1,7 @@
   "use strict";
   /* Shared state, DOM refs, and startup guards. */
 
-  const DATA_URL = "data/home-graph-tools.json?v=120";
+  const DATA_URL = "data/home-graph-tools.json?v=121";
   const CATS_URL = "data/home-categories.json";
   const DESC_URL = "data/tool-descriptions.json?v=2";
 

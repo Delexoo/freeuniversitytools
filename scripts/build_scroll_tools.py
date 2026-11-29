@@ -65,6 +65,11 @@ CATEGORY_BLURBS = {
     "osint-domain-name": "Domain, DNS, and website investigation tools.",
     "osint-cyber-threat-intelligence": "Threat feeds, malware intel, and security monitoring.",
     "osint-ai-tools": "AI tools built for investigation, ads, and OSINT workflows.",
+    "torrenting": "Torrent indexes, clients, and related download resources.",
+    "downloading": "General download helpers, mirrors, and retrieval tools.",
+    "mobile-tools": "Apps and resources built for mobile workflows.",
+    "linux-macos-tools": "Linux and macOS software, package resources, and utilities.",
+    "non-english-tools": "Tools and directories focused on non-English content.",
 }
 
 # Near-duplicate shelves → one category. AI* sources keep/get the AI kind tag.

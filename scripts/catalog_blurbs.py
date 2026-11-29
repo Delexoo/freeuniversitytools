@@ -105,4 +105,9 @@ SHORT_CAT = {
     "team-collaboration": "team collaboration",
     "source-code-repos": "source code hosting",
     "audio": "audio tools",
+    "torrenting": "torrent and download tool",
+    "downloading": "download helper",
+    "mobile-tools": "mobile app and tool",
+    "linux-macos-tools": "Linux and macOS tool",
+    "non-english-tools": "non-English resource",
 }
