@@ -95,10 +95,10 @@
         }
       }
     };
-    // Focus HQ: remotes first for crisp pixels, local WebP as fast fallback.
+    // Focus HQ: local first for instant crispness, then remote upgrade.
     if (highQuality) {
-      pushRemote();
       pushLocal();
+      pushRemote();
     } else {
       pushLocal();
       pushRemote();
@@ -438,9 +438,20 @@
     if (!wantsFocusIconUpgrade(node)) return false;
     if (iconQueued.has(node.id)) return false;
     const focusHQ = !!(focusedSlug || focusPendingSlug);
-    const candidates = focusHQ
+    let candidates = focusHQ
       ? iconCandidatesFor(node, { highQuality: true, allowRemote: true })
       : iconCandidatesFor(node, { localOnly: true });
+    // In focus mode, force a fast local fetch first when available.
+    if (focusHQ && hasLocalIconFlag(node)) {
+      const localFast = iconCandidatesFor(node, { localOnly: true });
+      if (localFast.length) {
+        const merged = [];
+        for (const u of localFast.concat(candidates)) {
+          if (merged.indexOf(u) === -1) merged.push(u);
+        }
+        candidates = merged;
+      }
+    }
     if (!candidates.length) return false;
     const existing = iconCache.get(node.id);
     const placeholder =

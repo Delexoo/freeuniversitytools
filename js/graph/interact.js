@@ -25,6 +25,9 @@
     // Keep overview visible during the dive, isolate only after zoom lands
     focusPendingSlug = slug;
     focusedSlug = null;
+    // Start icon upgrades immediately so focus view lands with sharper icons.
+    prefetchFocusIcons(slug);
+    window.requestAnimationFrame(() => prefetchFocusIcons(slug));
 
     setSearchVisible(false);
     if (hintEl) hintEl.classList.add("is-hidden");

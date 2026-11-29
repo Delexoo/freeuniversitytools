@@ -22,7 +22,12 @@
     FOCUS_CAM_MIN_K = isMobile ? 0.55 : 0.65;
     SOFT_BOUND = isMobile ? 5200 : 4200;
     PARALLAX_MAX = isCoarse ? 0 : isMobile ? 8 : 18;
-    ICON_MAX_INFLIGHT = isMobile || isCoarse ? 3 : 6;
+    ICON_MAX_INFLIGHT =
+      isMobile || isCoarse
+        ? focusedSlug || focusPendingSlug
+          ? 6
+          : 3
+        : 6;
     syncGraphResolutionProfile();
 
     const root = document.documentElement;
