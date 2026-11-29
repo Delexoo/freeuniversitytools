@@ -407,7 +407,16 @@
 
   function sharpReadyImage(node) {
     const entry = iconCache.get(node.id);
-    if (!entry || entry.status !== "ready" || !entry.img) return null;
+    // Keep drawing the last sharp bitmap even while a higher-quality retry is pending.
+    // This prevents visible atlas <-> sharp flicker during focus/hover transitions.
+    if (!entry || !entry.img) return null;
+    if (
+      entry.status !== "ready" &&
+      entry.status !== "pending" &&
+      entry.status !== "loading"
+    ) {
+      return null;
+    }
     const img = entry.img;
     if (img.complete === false) return null;
     // Atlas cells are ~24px; anything sharper is worth drawing when zoomed in.

@@ -360,8 +360,42 @@
   };
 
   function categoryAbout(slug, name) {
-    if (CATEGORY_ABOUT[slug]) return CATEGORY_ABOUT[slug];
-    return "Free tools for " + name + ". Each one opens on its own site.";
+    const base =
+      CATEGORY_ABOUT[slug] ||
+      ("Free tools for " + name + ". Each one opens on its own site.");
+    const list = toolsForCategorySlug(slug);
+    const total = list.length;
+    if (!total) return base;
+
+    const kindCounts = { ai: 0, github: 0, website: 0 };
+    const priceCounts = { free: 0, "free-tier": 0, limited: 0, paid: 0 };
+    for (const tool of list) {
+      const kind = toolKind(tool);
+      if (kindCounts[kind] != null) kindCounts[kind] += 1;
+      const price = toolPrice(tool);
+      if (priceCounts[price] != null) priceCounts[price] += 1;
+    }
+
+    const mix = [];
+    if (kindCounts.website) mix.push(kindCounts.website + " websites");
+    if (kindCounts.github) mix.push(kindCounts.github + " GitHub repos");
+    if (kindCounts.ai) mix.push(kindCounts.ai + " AI-native tools");
+
+    let access = "";
+    if (priceCounts.paid && priceCounts.free + priceCounts["free-tier"] + priceCounts.limited) {
+      access = " Includes free and paid options.";
+    } else if (priceCounts.paid) {
+      access = " Mostly paid options in this view.";
+    } else if (priceCounts["free-tier"] || priceCounts.limited) {
+      access = " Mostly free or free-tier options.";
+    } else {
+      access = " Mostly free options.";
+    }
+
+    const mixText = mix.length
+      ? " You will find " + mix.join(", ") + "."
+      : "";
+    return base + " " + total + " tools listed." + mixText + access;
   }
 
   function showCategoryInfo(slug, opts) {
