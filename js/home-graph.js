@@ -4,7 +4,7 @@
     "js/graph/prelude.js?v=8",
     "js/graph/device.js?v=11",
     "js/graph/icons.js?v=4",
-    "js/graph/catalog.js?v=6",
+    "js/graph/catalog.js?v=7",
     "js/graph/layout.js?v=9",
     "js/graph/paint.js?v=9",
     "js/graph/interact.js?v=9",

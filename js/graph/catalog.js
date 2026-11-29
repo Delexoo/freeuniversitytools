@@ -62,13 +62,20 @@
   }
 
   function toolDescription(tool) {
-    if (!tool || !toolDescriptions.size) return "";
+    if (!tool) return "";
     const keys = [tool.toolId, tool.id, tool.d, tool.domain];
-    for (let i = 0; i < keys.length; i += 1) {
-      const key = String(keys[i] || "").toLowerCase();
-      if (key && toolDescriptions.has(key)) return toolDescriptions.get(key) || "";
+    if (toolDescriptions.size) {
+      for (let i = 0; i < keys.length; i += 1) {
+        const key = String(keys[i] || "").toLowerCase();
+        if (key && toolDescriptions.has(key)) return toolDescriptions.get(key) || "";
+      }
     }
-    return "";
+    const kind = kindLabel(toolKind(tool)).toLowerCase();
+    const category = String(tool.categoryName || "").trim();
+    const price = priceLabel(toolPrice(tool));
+    const categoryPart = category ? " in " + category : "";
+    const pricePart = price ? " with " + price.toLowerCase() + " access" : "";
+    return "A " + kind + " tool" + categoryPart + pricePart + ".";
   }
 
   function toolPrice(toolOrNode) {
