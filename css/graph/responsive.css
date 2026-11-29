@@ -7,8 +7,8 @@
 
   .graph-search.is-docked .graph-search-input {
     font-size: 16px;
-    height: 40px;
-    padding: 0 14px;
+    height: 34px;
+    padding: 0 12px;
   }
 
   .graph-cat-info {
@@ -132,7 +132,7 @@
   }
 
   .graph-search.is-docked {
-    width: min(176px, calc(100vw - 180px));
+    width: min(148px, calc(100vw - 200px));
     transform: translate3d(
       -50%,
       calc(100dvh - max(10px, env(safe-area-inset-bottom) + 8px) - 100%),
@@ -205,7 +205,7 @@
   }
 
   .graph-filters-btn {
-    min-height: 42px;
+    min-height: 36px;
   }
 }
 
