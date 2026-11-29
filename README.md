@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  A curated directory of free tools for students.
+  Curated directory of 20,000+ free tools for students. AI, study apps, books, courses, converters, and productivity.
 </p>
 
 <p align="center">
