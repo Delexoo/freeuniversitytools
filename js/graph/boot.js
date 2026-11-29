@@ -723,6 +723,7 @@
   function setGraphHint(toolCount) {
     if (!hintEl) return;
     hintEl.removeAttribute("aria-busy");
+    hintEl.classList.remove("is-ready");
     const countLabel =
       typeof toolCount === "number" && toolCount > 0
         ? toolCount.toLocaleString("en-US") +
@@ -737,17 +738,24 @@
     countEl.removeAttribute("aria-label");
     countEl.textContent = countLabel;
     countEl.hidden = !countLabel;
+    window.requestAnimationFrame(() => {
+      hintEl.classList.add("is-ready");
+    });
   }
 
   function setGraphHintMessage(message) {
     if (!hintEl) return;
     hintEl.removeAttribute("aria-busy");
+    hintEl.classList.remove("is-ready");
     const countEl = hintEl.querySelector(".graph-hint-count");
     if (!countEl) return;
     countEl.classList.remove("is-loading");
     countEl.removeAttribute("aria-label");
     countEl.hidden = false;
     countEl.textContent = message;
+    window.requestAnimationFrame(() => {
+      hintEl.classList.add("is-ready");
+    });
   }
 
   function setupBackControls() {

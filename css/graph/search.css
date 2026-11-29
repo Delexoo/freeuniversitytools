@@ -88,6 +88,25 @@
   display: none;
 }
 
+.graph-hint-count:not(.is-loading),
+.graph-hint-link {
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.graph-hint.is-ready .graph-hint-count:not(.is-loading),
+.graph-hint.is-ready .graph-hint-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.graph-hint.is-ready .graph-hint-link {
+  transition-delay: 0.08s;
+}
+
 .graph-hint-count:not([hidden])::after {
   content: "·";
   margin: 0 0.4em;
