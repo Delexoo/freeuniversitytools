@@ -169,10 +169,8 @@
     ctx.scale(transform.k, transform.k);
 
     // Category names: always on desktop; on mobile only when zoomed in enough
-    // Tool names via toggle, search, focus, or close zoom
-    // Suppress zoom-based tool labels while exiting so overview doesn't flash names
+    // Tool names in search, in a category, or when zoomed close
     const showToolLabels =
-      showToolNames ||
       !!searchQuery ||
       (!!focusedSlug && !exitingFocus) ||
       (!exitingFocus &&
@@ -373,7 +371,15 @@
   }
 
   function noteIconFrame(now) {
-    if (!showIcons || introActive || kindMorph || exitingFocus || document.hidden) {
+    // Phones can turn icons off when frames stay slow. Desktop keeps icons on.
+    if (
+      !isMobile ||
+      !showIcons ||
+      introActive ||
+      kindMorph ||
+      exitingFocus ||
+      document.hidden
+    ) {
       iconLagLastAt = now;
       return;
     }

@@ -245,7 +245,7 @@
       const node = nodeById.get(id);
       if (!node || node.type !== "tool") continue;
       const overview = overviewToolIdsBySlug.get(node.slug);
-      if (overview && overview.has(node.id)) {
+      if (!hideTools && overview && overview.has(node.id)) {
         node.visible = true;
         continue;
       }
@@ -291,6 +291,7 @@
     matchIds = new Set();
     matchSlugs = new Set();
     if (!searchQuery) {
+      if (!hideTools && !focusedSlug) ensureOverviewToolsVisible();
       if (hintEl && !focusedSlug) hintEl.classList.remove("is-hidden");
       if (prev && !focusedSlug) defaultCamera({ animate: true });
       restartSimulation(0.05);

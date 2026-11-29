@@ -1,5 +1,8 @@
-// Visit total for the menu. The image request is the hits.sh count.
-// The /r2 path is a fresh counter. hits.sh cannot zero an old total.
+// Unique visitors for the menu.
+// hits.sh adds 1 on every SVG request and has no unique-visitor switch.
+// r3 is a fresh counter. hits.sh cannot zero the old r2 total.
+// The menu image reads the stored total and does not add a view.
+// The first visit in a browser sends one counting request. localStorage remembers it.
 function mountViewCount() {
   const host = window.location.hostname || "";
   const local =
@@ -7,6 +10,18 @@ function mountViewCount() {
     host === "localhost" ||
     host === "127.0.0.1" ||
     host.endsWith(".local");
+  const seenKey = "fut-unique-view-r3";
+  const totalBadge =
+    "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhits.sh%2Fapi%2Furns%2Ffreeuniversitytools.com%2Fr3&query=%24.total&label=View&color=a1a1aa&labelColor=a1a1aa&style=flat-square&cacheSeconds=300";
+  let countThisBrowser = false;
+  if (!local) {
+    try {
+      countThisBrowser = localStorage.getItem(seenKey) !== "1";
+      if (countThisBrowser) localStorage.setItem(seenKey, "1");
+    } catch (err) {
+      countThisBrowser = false;
+    }
+  }
 
   document.querySelectorAll("[data-updated]").forEach((btn) => {
     const parent = btn.parentElement;
@@ -18,17 +33,22 @@ function mountViewCount() {
       line.textContent = "View: -";
     } else {
       const img = document.createElement("img");
-      img.alt = "View";
+      img.alt = "Unique views";
       img.height = 20;
       img.decoding = "async";
-      img.referrerPolicy = "no-referrer-when-downgrade";
-      img.src =
-        "https://hits.sh/freeuniversitytools.com/r2.svg?view=total&style=flat-square&label=View&color=a1a1aa&labelColor=a1a1aa&" +
-        Date.now();
+      img.referrerPolicy = "no-referrer";
+      img.src = totalBadge;
       line.appendChild(img);
     }
     btn.insertAdjacentElement("afterend", line);
   });
+
+  if (countThisBrowser) {
+    const ping = new Image();
+    ping.referrerPolicy = "no-referrer";
+    ping.src =
+      "https://hits.sh/freeuniversitytools.com/r3.svg?view=total&style=flat-square&label=View&color=a1a1aa&labelColor=a1a1aa";
+  }
 }
 
 // Fixed legal / install dock (bottom on every page)

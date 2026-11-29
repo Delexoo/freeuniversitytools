@@ -126,7 +126,7 @@
       <section class="site-block" id="terms-service">
         <h2 class="site-heading">What the site is</h2>
         <p>
-          The Site is a curated map of publicly available tools: websites, AI products, browser extensions, and GitHub repositories, grouped into categories. You can pan and zoom the map, search by name, and filter by kind (for example AI, GitHub, or websites). You can show or hide tool names and icons. Those choices are saved in this browser on your device and stay set the next time you open the Site. They are not an account, and we do not receive them.
+          The Site is a curated map of publicly available tools: websites, AI products, browser extensions, and GitHub repositories, grouped into categories. You can pan and zoom the map, search by name, and filter by kind (for example AI, GitHub, or websites). You can hide tools on the map until you open a category or search, and you can hide icons. On a phone, tools start hidden. Those choices are saved in this browser on your device and stay set the next time you open the Site. They are not an account, and we do not receive them.
         </p>
         <p>
           We pick what to list. “Free” means we believed the tool was free, or had a usable free tier, when we added it. Prices, features, and availability change. A listing is not an endorsement, sponsorship, or affiliation.
@@ -235,10 +235,12 @@
       <section class="site-block" id="privacy-visits">
         <h2 class="site-heading">Visit counts</h2>
         <p>
-          On the public site (not on localhost), the browser requests an image from
-          <a href="https://hits.sh/" target="_blank" rel="noopener noreferrer">hits.sh</a>
-          so we can count page views and show the total in the menu as View. We use that for a total, not to follow you across the web. We do not set an analytics cookie for it. hits.sh receives the request, which can include your IP address and the page address. How they handle that request is described on their site.
-          The same total may also be shown on the GitHub README.
+          On the public site (not on localhost), each browser is counted once. The first visit stores a marker in this browser's local storage and sends one count request to
+          <a href="https://hits.sh/" target="_blank" rel="noopener noreferrer">hits.sh</a>.
+          Later visits in that browser do not send another count. Clearing site data in this browser lets the next visit count again. The menu shows the total with an image from
+          <a href="https://shields.io/" target="_blank" rel="noopener noreferrer">shields.io</a>
+          that reads the number and does not add a view. We use that for a total, not to follow you across the web. We do not set an analytics cookie for it. hits.sh receives the one-time count request, which can include your IP address. shields.io receives the image request, which can include your IP address. How each service handles that request is described on their site.
+          The total is shown in the site menu only.
         </p>
       </section>
 
@@ -298,7 +300,7 @@
           <li>You can use the Site without donating and without messaging us.</li>
           <li>You can refuse the app install prompt. The Site still works in the browser.</li>
           <li>You can clear the site data and service worker in your browser settings.</li>
-          <li>Blocking hits.sh or Google Fonts in your browser will not stop you from reading the directory. Fonts may fall back to a system font, and we may not count that visit.</li>
+          <li>Blocking hits.sh, shields.io, or Google Fonts in your browser will not stop you from reading the directory. Fonts may fall back to a system font, the view total may stay hidden, and we may not count that visit.</li>
         </ul>
         <p>
           If a privacy law where you live gives you a right to access or delete personal information we actually hold (for example an email Stripe shared from a donation, or a Telegram message), contact
@@ -341,6 +343,6 @@
       <span>© 2026</span>
     </footer>
 
-    <script defer src="/js/common.js?v=2"></script>
+    <script defer src="/js/common.js?v=4"></script>
   </body>
 </html>

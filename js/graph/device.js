@@ -45,6 +45,11 @@
     setFiltersOpen(
       isMobile && !!graphControlsEl?.classList.contains("is-filters-open")
     );
+    applyAutomaticHideTools();
+  }
+
+  function mobileHidesTools() {
+    return isMobile || isCoarse;
   }
 
   function announce(msg) {

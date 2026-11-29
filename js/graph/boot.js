@@ -404,7 +404,7 @@
       return {
         kinds,
         prices,
-        showToolNames: data.showToolNames === true,
+        hideTools: typeof data.hideTools === "boolean" ? data.hideTools : null,
         showIcons: data.showIcons !== false,
       };
     } catch (_) {
@@ -419,7 +419,7 @@
         JSON.stringify({
           kinds: Array.from(activeKinds),
           prices: Array.from(activePrices),
-          showToolNames: !!showToolNames,
+          ...(hideToolsChosen ? { hideTools: !!hideTools } : {}),
           showIcons: !!showIcons,
         })
       );
@@ -506,6 +506,42 @@
     if (announcement) announce(announcement);
   }
 
+  function syncHideToolsToggle() {
+    if (!toolsToggle) return;
+    toolsToggle.checked = !!hideTools;
+    toolsToggle.setAttribute("aria-checked", hideTools ? "true" : "false");
+  }
+
+  function revealToolsForHideToggle() {
+    if (focusedSlug || focusPendingSlug) {
+      scheduleRender();
+      return;
+    }
+    if (searchQuery) {
+      concealLooseTools();
+    } else if (hideTools) {
+      concealLooseTools();
+    } else if (nodes.length) {
+      ensureOverviewToolsVisible();
+    }
+    iconPlateKey = "";
+    if (simulation && nodes.length) restartSimulation(hideTools ? 0.05 : 0.08);
+    else scheduleRender();
+  }
+
+  function applyAutomaticHideTools() {
+    if (hideToolsChosen) return;
+    const next = mobileHidesTools();
+    if (next === hideTools) {
+      syncHideToolsToggle();
+      return;
+    }
+    hideTools = next;
+    syncHideToolsToggle();
+    revealToolsForHideToggle();
+    updateFiltersCount();
+  }
+
   function setupToolsToggle() {
     const saved = readGraphSettings();
 
@@ -518,16 +554,26 @@
     }
 
     if (toolsToggle) {
-      toolsToggle.checked = !!(saved && saved.showToolNames);
-      showToolNames = !!toolsToggle.checked;
-      toolsToggle.setAttribute("aria-checked", showToolNames ? "true" : "false");
+      if (saved && typeof saved.hideTools === "boolean") {
+        hideTools = saved.hideTools;
+        hideToolsChosen = true;
+      } else {
+        hideTools = mobileHidesTools();
+        hideToolsChosen = false;
+      }
+      syncHideToolsToggle();
       toolsToggle.addEventListener("change", () => {
-        showToolNames = !!toolsToggle.checked;
-        toolsToggle.setAttribute("aria-checked", showToolNames ? "true" : "false");
+        hideToolsChosen = true;
+        hideTools = !!toolsToggle.checked;
+        syncHideToolsToggle();
+        revealToolsForHideToggle();
         updateFiltersCount();
         writeGraphSettings();
-        scheduleRender();
-        announce(showToolNames ? "Tool names shown" : "Tool names hidden");
+        announce(
+          hideTools
+            ? "Tools stay hidden until you open a category or search"
+            : "Tools shown on the map"
+        );
       });
     }
 

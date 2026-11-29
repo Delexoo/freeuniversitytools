@@ -15,19 +15,6 @@
   <a href="https://freeuniversitytools.com/tools/">Browse tools</a>
 </p>
 
-<p align="center">
-  <a href="https://hits.sh/freeuniversitytools.com/r2/">
-    <img
-      src="https://hits.sh/freeuniversitytools.com/r2.svg?view=today-total&style=for-the-badge&label=website%20visits&color=2563eb&labelColor=09090b"
-      alt="Website visits"
-    >
-  </a>
-</p>
-
-<p align="center">
-  <sub>Live page-view count from <a href="https://freeuniversitytools.com">freeuniversitytools.com</a> · <a href="https://hits.sh/freeuniversitytools.com/r2/">stats</a></sub>
-</p>
-
 ---
 
 ## About

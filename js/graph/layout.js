@@ -468,7 +468,28 @@
     scheduleRender();
   }
 
+  function concealLooseTools() {
+    for (let i = 0; i < nodes.length; i += 1) {
+      const node = nodes[i];
+      if (node.type !== "tool") continue;
+      if (searchQuery && matchIds.has(node.id)) continue;
+      if (
+        focusedSlug &&
+        !exitingFocus &&
+        node.visible !== false &&
+        nodeMatchesSlug(node, focusedSlug)
+      ) {
+        continue;
+      }
+      node.visible = false;
+    }
+  }
+
   function ensureOverviewToolsVisible() {
+    if (hideTools) {
+      if (!focusedSlug && !searchQuery) concealLooseTools();
+      return;
+    }
     for (const [slug] of categoryMetaBySlug) {
       const hub = nodeById.get(categoryId(slug));
       if (!hub) continue;

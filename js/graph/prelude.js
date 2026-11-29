@@ -101,7 +101,8 @@
   let height = 0;
   let focusedSlug = null;
   let searchQuery = "";
-  let showToolNames = false;
+  let hideTools = false;
+  let hideToolsChosen = false;
   let showIcons = true;
   /** Frame gaps while icons are on. A long slow run turns icons off. */
   const iconLagSamples = [];
