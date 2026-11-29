@@ -9,6 +9,7 @@ The home page is an interactive map of categories. The readable list is at /tool
 - [Home](https://freeuniversitytools.com/): Map of categories and tools
 - [Tools](https://freeuniversitytools.com/tools/): Every listing, grouped by category
 - [About](https://freeuniversitytools.com/about/): Who made the site
+- [Issues](https://freeuniversitytools.com/issues/): Report problems and suggest tools
 - [Legal](https://freeuniversitytools.com/policy/): Terms of use, privacy, and donations
 
 ## Categories

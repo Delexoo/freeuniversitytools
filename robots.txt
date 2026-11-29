@@ -3,8 +3,10 @@
 
 User-agent: *
 Allow: /
+Allow: /llms.txt
 Disallow: /data/
 Disallow: /doc/tool-icons/
 Disallow: /scripts/
 
 Sitemap: https://freeuniversitytools.com/sitemap.xml
+Host: freeuniversitytools.com
