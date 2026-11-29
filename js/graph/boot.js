@@ -451,12 +451,12 @@
   }
 
   function kindFilterAnnouncement() {
-    if (!activeKinds.size && !activePrices.size) return "Showing all tool types";
+    if (!activeKinds.size && !activePrices.size) return "Only free tools";
     const labels = [];
     if (activeKinds.has("github")) labels.push("GitHub repos");
     if (activeKinds.has("website")) labels.push("websites");
     if (activeKinds.has("ai")) labels.push("AI tools");
-    if (activePrices.has("paid")) labels.push("paid tools");
+    labels.push(activePrices.has("paid") ? "paid tools" : "free tools");
     return "Only " + labels.join(", ");
   }
 

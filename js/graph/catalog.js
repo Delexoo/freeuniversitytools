@@ -101,7 +101,8 @@
   function topRankedTools(slug) {
     const hub = nodeById.get(categoryId(slug));
     const meta = categoryMetaBySlug.get(slug) || {};
-    const filtersOn = activeKinds.size > 0 || activePrices.size > 0;
+    // Price mode is always active: unchecked = free-only, checked = paid-only.
+    const filtersOn = true;
     if (!filtersOn) {
       const listed = ((hub && hub.top3) || meta.top3 || [])
         .filter((t) => t && t.n)
@@ -516,7 +517,15 @@
     const kindSet = kinds === undefined ? activeKinds : kinds;
     const priceSet = prices === undefined ? activePrices : prices;
     if (kindSet && kindSet.size && !kindSet.has(toolKind(toolOrNode))) return false;
-    if (priceSet && priceSet.size && !priceSet.has(toolPrice(toolOrNode))) return false;
+    const price = toolPrice(toolOrNode);
+    // Binary price mode:
+    // - "Only paid" checked => paid-only
+    // - "Only paid" unchecked => free-side only (exclude paid)
+    if (priceSet && priceSet.size) {
+      if (!priceSet.has(price)) return false;
+    } else if (price === "paid") {
+      return false;
+    }
     return true;
   }
 
@@ -527,7 +536,6 @@
   function categoryAllowedByKinds(slug, kinds, prices) {
     const kindSet = kinds === undefined ? activeKinds : kinds;
     const priceSet = prices === undefined ? activePrices : prices;
-    if ((!kindSet || !kindSet.size) && (!priceSet || !priceSet.size)) return true;
     return toolsForCategorySlug(slug).some((t) =>
       toolAllowedByKinds(t, kindSet, priceSet)
     );

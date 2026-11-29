@@ -903,7 +903,6 @@
   }
 
   function hideDisallowedNodes() {
-    if (!activeKinds.size && !activePrices.size) return;
     for (const n of nodes) {
       if (nodeAllowedByKinds(n, activeKinds)) continue;
       n.appear = 0;

@@ -50,7 +50,7 @@
   }
 
   function mobileHidesTools() {
-    return isMobile || isCoarse;
+    return true;
   }
 
   function announce(msg) {
