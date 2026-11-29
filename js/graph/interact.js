@@ -91,10 +91,14 @@
       }
       restartSimulation();
       scheduleRender();
+      // Swap the soft overview atlas for crisp per-tool icons while focused.
+      prefetchFocusIcons(slug);
+      window.requestAnimationFrame(() => prefetchFocusIcons(slug));
 
       animateFocusSpread(slug, token, () => {
         if (token !== focusAnimToken || focusedSlug !== slug) return;
         if (simulation) simulation.alphaTarget(LIVE_ALPHA);
+        prefetchFocusIcons(slug);
       });
     }
 

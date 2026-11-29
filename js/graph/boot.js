@@ -657,6 +657,10 @@
       if (focusedSlug || focusPendingSlug) return;
       setSearchVisible(true);
       setSearchDocked(false);
+      if (isMobile && simulation) {
+        // Keyboard typing should feel stable; stop graph churn while focused.
+        simulation.alphaTarget(0);
+      }
       if (hintEl && isMobile) hintEl.classList.add("is-hidden");
       // Next frame: keyboard / visualViewport often settle after focus.
       syncSearchKeyboardPose();
@@ -665,6 +669,9 @@
 
     searchInput.addEventListener("blur", () => {
       window.requestAnimationFrame(() => {
+        if (isMobile && simulation) {
+          simulation.alphaTarget(LIVE_ALPHA);
+        }
         syncSearchKeyboardPose();
         if (
           hintEl &&

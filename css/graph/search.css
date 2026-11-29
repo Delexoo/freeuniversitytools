@@ -231,6 +231,12 @@
     width: min(260px, calc(100vw - 88px));
   }
 
+  /* iOS zooms focused inputs smaller than 16px, which causes viewport jumps. */
+  .graph-search-input,
+  .graph-search.is-docked .graph-search-input {
+    font-size: 16px;
+  }
+
   /* Typing: sit under the menu in the visible viewport, not screen center */
   .graph-search:not(.is-docked).is-typing {
     transform: translate3d(-50%, var(--search-y, 72px), 0);

@@ -23,11 +23,7 @@
     SOFT_BOUND = isMobile ? 5200 : 4200;
     PARALLAX_MAX = isCoarse ? 0 : isMobile ? 8 : 18;
     ICON_MAX_INFLIGHT = isMobile || isCoarse ? 3 : 6;
-    // Icons are tiny on the graph. A full device-pixel canvas makes every one of them slower to draw.
-    dpr = Math.min(
-      window.devicePixelRatio || 1,
-      isMobile || isCoarse ? 1.25 : 1.35
-    );
+    syncGraphResolutionProfile();
 
     const root = document.documentElement;
     root.classList.toggle("fut-mobile", isMobile);
@@ -89,6 +85,34 @@
     return !!(searchInput && document.activeElement === searchInput);
   }
 
+  function searchTypingActive() {
+    return !!(isMobile && searchInputFocused() && !searchDocked);
+  }
+
+  function syncGraphResolutionProfile() {
+    const nativeDpr = window.devicePixelRatio || 1;
+    let cap = 1.35;
+    if (isMobile || isCoarse) {
+      if (searchTypingActive()) cap = 1.2;
+      else if (focusedSlug || focusPendingSlug) cap = 1.6;
+      else cap = 1.32;
+    }
+    const next = Math.min(nativeDpr, cap);
+    if (!next || Math.abs(next - dpr) < 0.01) return;
+    dpr = next;
+    // Resize backing buffers immediately so sharpness/perf changes apply without
+    // waiting for a viewport resize event.
+    if (!canvas || !ctx || !width || !height) return;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sceneDirty = true;
+    iconPlateKey = "";
+    scheduleRender();
+  }
+
   // Keep the undocked pill in the visible area above the keyboard.
   // 50dvh centers into the layout viewport, which slides under the chrome on iOS.
   function syncSearchKeyboardPose() {
@@ -96,6 +120,7 @@
     if (searchDocked || !isMobile || !searchInputFocused()) {
       searchWrap.classList.remove("is-typing");
       searchWrap.style.removeProperty("--search-y");
+      syncGraphResolutionProfile();
       return;
     }
     searchWrap.classList.add("is-typing");
@@ -111,6 +136,7 @@
     const maxY = viewTop + Math.max(pad, viewH - 64);
     if (y > maxY) y = maxY;
     searchWrap.style.setProperty("--search-y", Math.round(y) + "px");
+    syncGraphResolutionProfile();
   }
 
   function searchPillNearCenter() {

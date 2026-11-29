@@ -170,18 +170,24 @@
 
     // Category names: always on desktop; on mobile only when zoomed in enough
     // Tool names in search, in a category, or when zoomed close
+    const mobileTyping = !!(
+      isMobile &&
+      searchWrap &&
+      searchWrap.classList.contains("is-typing")
+    );
     const showToolLabels =
       !!searchQuery ||
       (!!focusedSlug && !exitingFocus) ||
       (!exitingFocus &&
         !focusedSlug &&
         !focusPendingSlug &&
+        !mobileTyping &&
         transform.k >= (isMobile ? 1.85 : 1.7));
     const showCatLabels =
       !isMobile ||
       !!focusedSlug ||
       !!searchQuery ||
-      transform.k >= 0.55;
+      (!mobileTyping && transform.k >= 0.55);
     const labelPx = (focusedSlug && !exitingFocus ? 22 : 19) / transform.k;
     const viewPad = 48 / transform.k;
     const viewL = -transform.x / transform.k - viewPad;

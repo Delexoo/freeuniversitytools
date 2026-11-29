@@ -39,45 +39,69 @@
   function iconCandidatesFor(toolOrNode, opts) {
     const allowRemote = !!(opts && opts.allowRemote);
     const localOnly = !!(opts && opts.localOnly);
+    const highQuality = !!(opts && opts.highQuality);
+    const ghSize = highQuality ? 128 : 40;
+    const favSize = highQuality ? 128 : 64;
     const urls = [];
     const push = (u) => {
       let s = String(u || "").trim();
       if (!s || urls.indexOf(s) !== -1) return;
       if (/github\.com\/.+\.png/i.test(s)) {
-        s = s.replace(/([?&])size=\d+/i, "$1size=40");
+        s = s.replace(/([?&])size=\d+/i, "$1size=" + ghSize);
         if (!/[?&]size=/i.test(s)) {
-          s += (s.includes("?") ? "&" : "?") + "size=40";
+          s += (s.includes("?") ? "&" : "?") + "size=" + ghSize;
         }
       }
       urls.push(s);
     };
     const rawId = toolRawId(toolOrNode);
     const file = safeIconFilename(rawId);
-    // Known local WebP first, same-origin and tiny
-    if (file && hasLocalIconFlag(toolOrNode)) {
-      push("doc/tool-icons/" + file + ".webp");
-    }
-    if (!localOnly && (allowRemote || allowRemoteIcons) && !hasLocalIconFlag(toolOrNode)) {
+    const pushLocal = () => {
+      if (file && hasLocalIconFlag(toolOrNode)) {
+        push("doc/tool-icons/" + file + ".webp");
+      }
+    };
+    const pushRemote = () => {
+      if (localOnly) return;
+      if (!(allowRemote || allowRemoteIcons || highQuality)) return;
+      // Overview skips remotes when a local WebP exists; focus HQ upgrades past atlas/local.
+      if (!highQuality && hasLocalIconFlag(toolOrNode)) return;
       const pageUrl = String(
         (toolOrNode && (toolOrNode.u || toolOrNode.url)) || ""
       );
       if (/github\.com\//i.test(pageUrl)) {
         try {
           const owner = new URL(pageUrl).pathname.split("/").filter(Boolean)[0];
-          if (owner) push("https://github.com/" + owner + ".png?size=40");
+          if (owner) push("https://github.com/" + owner + ".png?size=" + ghSize);
         } catch (_) {
           /* ignore */
         }
       }
       const host = hostFromTool(toolOrNode);
       if (host) {
-        // One fast remote source, avoid multi-CDN cascades
         push(
           "https://www.google.com/s2/favicons?domain=" +
             encodeURIComponent(host) +
-            "&sz=64"
+            "&sz=" +
+            favSize
         );
+        if (highQuality) {
+          push(
+            "https://www.google.com/s2/favicons?sz=" +
+              favSize +
+              "&domain_url=" +
+              encodeURIComponent("https://" + host)
+          );
+        }
       }
+    };
+    // Focus HQ: remotes first for crisp pixels, local WebP as fast fallback.
+    if (highQuality) {
+      pushRemote();
+      pushLocal();
+    } else {
+      pushLocal();
+      pushRemote();
     }
     return urls;
   }
@@ -304,7 +328,8 @@
         pumpIconQueue();
         return;
       }
-      if (ok && img.naturalWidth >= 8) {
+      const minW = cur.highQuality ? 32 : 8;
+      if (ok && img.naturalWidth >= minW) {
         cur.status = "ready";
         cur.img = img;
         trimIconCache();
@@ -333,7 +358,9 @@
     };
     const timeoutMs = isLocalIconUrl(url)
       ? ICON_LOAD_TIMEOUT_LOCAL_MS
-      : ICON_LOAD_TIMEOUT_REMOTE_MS;
+      : entry.highQuality
+        ? Math.max(ICON_LOAD_TIMEOUT_REMOTE_MS, 2200)
+        : ICON_LOAD_TIMEOUT_REMOTE_MS;
     const timer = window.setTimeout(() => finish(false), timeoutMs);
     img.onload = () => {
       // Skip decode() for local WebP, it delays first paint
@@ -383,37 +410,69 @@
     if (!entry || entry.status !== "ready" || !entry.img) return null;
     const img = entry.img;
     if (img.complete === false) return null;
+    // Atlas cells are ~24px; anything sharper is worth drawing when zoomed in.
     if ((img.naturalWidth || 0) < 32) return null;
     return img;
   }
 
-  function requestSharpIcon(node) {
-    if (!showIcons || !node || node.type !== "tool" || !hasLocalIconFlag(node)) return false;
+  function wantsFocusIconUpgrade(node) {
+    if (!showIcons || !node || node.type !== "tool") return false;
     const existing = iconCache.get(node.id);
-    if (existing && (existing.status === "loading" || existing.status === "pending")) return false;
+    if (existing && existing.failed && existing.status === "letter") return false;
+    if (existing && (existing.status === "loading" || existing.status === "pending")) {
+      return false;
+    }
     if (
       existing &&
       existing.status === "ready" &&
       existing.img &&
-      (existing.img.naturalWidth || 0) >= 32
+      (existing.img.naturalWidth || 0) >= 96
     ) {
       return false;
     }
-    if (existing && existing.failed) return false;
+    return true;
+  }
+
+  function requestSharpIcon(node) {
+    if (!showIcons || !node || node.type !== "tool") return false;
+    if (!wantsFocusIconUpgrade(node)) return false;
     if (iconQueued.has(node.id)) return false;
-    const candidates = iconCandidatesFor(node, { localOnly: true });
+    const focusHQ = !!(focusedSlug || focusPendingSlug);
+    const candidates = focusHQ
+      ? iconCandidatesFor(node, { highQuality: true, allowRemote: true })
+      : iconCandidatesFor(node, { localOnly: true });
     if (!candidates.length) return false;
+    const existing = iconCache.get(node.id);
+    const placeholder =
+      (existing && existing.status === "ready" && existing.img) ||
+      (existing && existing.placeholder) ||
+      null;
     iconCache.set(node.id, {
       status: "pending",
-      img: null,
+      img: placeholder,
       url: candidates[0] || "",
       candidates,
       attempt: 0,
-      localFirst: true,
+      localFirst: isLocalIconUrl(candidates[0]),
+      placeholder,
+      highQuality: focusHQ,
     });
-    queueIconId(node.id, true, true);
+    queueIconId(node.id, true, isLocalIconUrl(candidates[0]));
     pumpIconQueue();
     return true;
+  }
+
+  function prefetchFocusIcons(slug) {
+    if (!showIcons || !slug) return;
+    allowRemoteIcons = true;
+    let queued = 0;
+    for (let i = 0; i < nodes.length; i += 1) {
+      const n = nodes[i];
+      if (n.type !== "tool" || n.visible === false) continue;
+      if (!nodeMatchesSlug(n, slug)) continue;
+      if (requestSharpIcon(n)) queued += 1;
+    }
+    if (queued) scheduleRender();
   }
 
   function bakeRoundAtlas(src) {
@@ -472,7 +531,10 @@
     const size = radius * 2;
     const dx = x - radius;
     const dy = y - radius;
+    const screenPx = size * Math.max(0.2, transform.k);
     ctx.globalAlpha = alpha;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = screenPx >= 28 ? "high" : "low";
     if (sw) {
       if (roundSources.has(img)) {
         ctx.drawImage(img, sx, sy, sw, sh, dx, dy, size, size);
@@ -488,7 +550,7 @@
       const source = roundedSource(img);
       ctx.drawImage(source, dx, dy, size, size);
     }
-    if (size * Math.max(0.2, transform.k) >= 22) strokeIcon(x, y, radius, alpha);
+    if (screenPx >= 22) strokeIcon(x, y, radius, alpha);
     ctx.globalAlpha = 1;
   }
 
@@ -663,8 +725,13 @@
 
   function drawToolIcon(node, x, y, radius, alpha) {
     const cell = atlasHit(node);
-    // Individual files only once an icon is large. The overview stays on the atlas.
-    if (iconScreenPx(radius) >= 26) {
+    const screenPx = iconScreenPx(radius);
+    const inFocus =
+      !!focusedSlug &&
+      !exitingFocus &&
+      nodeMatchesSlug(node, focusedSlug);
+    // Focus / zoomed tools prefer a sharp bitmap over the 24px overview atlas.
+    if (inFocus || screenPx >= 22) {
       const sharp = sharpReadyImage(node);
       if (sharp) {
         drawClippedIcon(sharp, 0, 0, 0, 0, x, y, radius, alpha);
@@ -714,13 +781,17 @@
 
   function prefetchVisibleIcons() {
     if (!showIcons) return;
-    if (focusedSlug || transform.k >= 1.45) {
-      let sharpBudget = 3;
+    if (focusedSlug || focusPendingSlug || transform.k >= 1.35) {
+      let sharpBudget = focusedSlug || focusPendingSlug ? 48 : 8;
       for (let i = 0; i < nodes.length && sharpBudget > 0; i += 1) {
         const n = nodes[i];
         if (n.type !== "tool" || n.visible === false) continue;
-        if (!worldInViewport(n.x, n.y, 48 / transform.k)) continue;
-        if (iconScreenPx(visualRadius(n)) < 30) continue;
+        if (focusedSlug && !nodeMatchesSlug(n, focusedSlug)) continue;
+        if (focusPendingSlug && !nodeMatchesSlug(n, focusPendingSlug)) continue;
+        if (!worldInViewport(n.x, n.y, 80 / transform.k)) continue;
+        if (!focusedSlug && !focusPendingSlug && iconScreenPx(visualRadius(n)) < 26) {
+          continue;
+        }
         if (requestSharpIcon(n)) sharpBudget -= 1;
       }
     }
