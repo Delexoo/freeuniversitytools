@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 KNOWN_BLURBS = {
+    "freeuniversitytools.com": "Directory of free and free-tier student tools, mapped by category",
+    "github.com/delexoo/musicwidget": "Desktop music widget for quick playback controls",
+    "orbint.net": "OSINT research toolkit for open-source investigations",
     "eye2.ai": "Compare replies from multiple AI models side by side",
     "vocalremover.org": "Separate vocals and instrumentals from any song",
     "uncensored.chat": "Unfiltered AI chat with fewer content limits",

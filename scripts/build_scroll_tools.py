@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_blurbs import KNOWN_BLURBS, SHORT_CAT
-from catalog_filters import is_junk_utility
+from catalog_filters import UTILITY_ACTIONS, is_junk_utility
 from catalog_top3 import CATEGORY_TOP3
 
 ROOT = Path(__file__).resolve().parent.parent
