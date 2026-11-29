@@ -131,6 +131,10 @@
     transform: translate3d(-50%, calc(46dvh - 50%), 0);
   }
 
+  .graph-search:not(.is-docked).is-typing {
+    transform: translate3d(-50%, var(--search-y, 44px), 0);
+  }
+
   .graph-search.is-docked {
     width: min(148px, calc(100vw - 200px));
     transform: translate3d(

@@ -1,8 +1,8 @@
 /* Home graph. Each section lives in css/graph/. */
 @import url("graph/stage.css");
-@import url("graph/search.css?v=2");
+@import url("graph/search.css?v=4");
 @import url("graph/controls.css?v=2");
 @import url("graph/focus.css");
 @import url("graph/tooltip.css");
 @import url("graph/hints.css");
-@import url("graph/responsive.css?v=2");
+@import url("graph/responsive.css?v=3");

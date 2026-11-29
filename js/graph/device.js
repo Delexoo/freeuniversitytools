@@ -46,6 +46,7 @@
       isMobile && !!graphControlsEl?.classList.contains("is-filters-open")
     );
     applyAutomaticHideTools();
+    syncSearchKeyboardPose();
   }
 
   function mobileHidesTools() {
@@ -84,9 +85,38 @@
     searchWrap.classList.toggle("is-hidden", !visible);
   }
 
+  function searchInputFocused() {
+    return !!(searchInput && document.activeElement === searchInput);
+  }
+
+  // Keep the undocked pill in the visible area above the keyboard.
+  // 50dvh centers into the layout viewport, which slides under the chrome on iOS.
+  function syncSearchKeyboardPose() {
+    if (!searchWrap) return;
+    if (searchDocked || !isMobile || !searchInputFocused()) {
+      searchWrap.classList.remove("is-typing");
+      searchWrap.style.removeProperty("--search-y");
+      return;
+    }
+    searchWrap.classList.add("is-typing");
+    const vv = window.visualViewport;
+    const viewTop = vv ? vv.offsetTop : 0;
+    const viewH = vv ? vv.height : window.innerHeight || 0;
+    const pad = 12;
+    const menuBtn = document.getElementById("menuToggle");
+    const menuBottom = menuBtn
+      ? menuBtn.getBoundingClientRect().bottom
+      : viewTop + 52;
+    let y = Math.max(viewTop + pad, menuBottom + 10);
+    const maxY = viewTop + Math.max(pad, viewH - 64);
+    if (y > maxY) y = maxY;
+    searchWrap.style.setProperty("--search-y", Math.round(y) + "px");
+  }
+
   function searchPillNearCenter() {
     if (searchDocked || focusedSlug || focusPendingSlug || exitingFocus) return false;
     if (!searchWrap || searchWrap.classList.contains("is-hidden")) return false;
+    if (isMobile && searchWrap.classList.contains("is-typing")) return false;
     const rect = searchWrap.getBoundingClientRect();
     // Before the first layout, the pill rests in the center.
     if (!rect.width || !rect.height) return true;
@@ -136,9 +166,12 @@
     if (searchDocked === docked) return;
     searchDocked = docked;
     if (searchWrap) searchWrap.classList.toggle("is-docked", docked);
+    syncSearchKeyboardPose();
 
     if (hintEl && !searchQuery && !focusedSlug) {
-      hintEl.classList.toggle("is-hidden", docked);
+      // On phones the count sits under the pill and crowds the keyboard view.
+      const hideHint = docked || (isMobile && searchInputFocused());
+      hintEl.classList.toggle("is-hidden", hideHint);
     }
 
     window.clearTimeout(searchDockTimer);

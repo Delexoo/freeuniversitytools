@@ -657,6 +657,25 @@
       if (focusedSlug || focusPendingSlug) return;
       setSearchVisible(true);
       setSearchDocked(false);
+      if (hintEl && isMobile) hintEl.classList.add("is-hidden");
+      // Next frame: keyboard / visualViewport often settle after focus.
+      syncSearchKeyboardPose();
+      window.requestAnimationFrame(() => syncSearchKeyboardPose());
+    });
+
+    searchInput.addEventListener("blur", () => {
+      window.requestAnimationFrame(() => {
+        syncSearchKeyboardPose();
+        if (
+          hintEl &&
+          !searchDocked &&
+          !searchQuery &&
+          !focusedSlug &&
+          !focusPendingSlug
+        ) {
+          hintEl.classList.remove("is-hidden");
+        }
+      });
     });
 
     searchForm.addEventListener("submit", (e) => {
@@ -773,6 +792,7 @@
 
     const onViewportChange = () => {
       resize();
+      syncSearchKeyboardPose();
       scheduleRender();
     };
     window.addEventListener("resize", onViewportChange);
