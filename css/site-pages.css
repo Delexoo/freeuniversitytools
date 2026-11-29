@@ -28,7 +28,10 @@
 }
 
 .page-site-body .header--site .header-inner {
-  max-width: 880px !important;
+  max-width: none !important;
+  width: 100%;
+  padding-left: max(14px, env(safe-area-inset-left, 0px)) !important;
+  padding-right: max(14px, env(safe-area-inset-right, 0px)) !important;
 }
 
 .page-site-body .logo {
