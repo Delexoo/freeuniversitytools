@@ -517,16 +517,8 @@
       scheduleRender();
       return;
     }
-    if (searchQuery) {
-      concealLooseTools();
-    } else if (hideTools) {
-      concealLooseTools();
-    } else if (nodes.length) {
-      ensureOverviewToolsVisible();
-    }
     iconPlateKey = "";
-    if (simulation && nodes.length) restartSimulation(hideTools ? 0.05 : 0.08);
-    else scheduleRender();
+    animateHideToolsToggle(!!hideTools);
   }
 
   function applyAutomaticHideTools() {

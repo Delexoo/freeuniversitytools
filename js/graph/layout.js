@@ -367,6 +367,7 @@
 
   function applyKindFilters({
     animateCamera = true,
+    keepViewport = true,
     prevKinds = null,
     prevPrices = null,
   } = {}) {
@@ -434,7 +435,7 @@
     restartSimulation();
     if (keptFocus) {
       window.setTimeout(() => cameraToCluster(keptFocus), 180);
-    } else if (animateCamera) {
+    } else if (animateCamera && !keepViewport) {
       defaultCamera({ animate: true, duration: 900 });
     }
 
@@ -462,6 +463,74 @@
           n.appear = 1;
         }
       }
+      for (const n of entering) n.appear = 1;
+      scheduleRender();
+    });
+    scheduleRender();
+  }
+
+  function animateHideToolsToggle(nextHide) {
+    if (focusedSlug || focusPendingSlug) {
+      scheduleRender();
+      return;
+    }
+    // Search view already controls visibility by matches; keep it snappy.
+    if (searchQuery) {
+      if (nextHide) concealLooseTools();
+      else ensureOverviewToolsVisible();
+      if (simulation && nodes.length) restartSimulation(nextHide ? 0.05 : 0.08);
+      else scheduleRender();
+      return;
+    }
+
+    const visibleNow = new Set();
+    for (const n of nodes) {
+      if (n.type !== "tool" || n.visible === false) continue;
+      if (nodeAppear(n) < 0.04) continue;
+      visibleNow.add(n.id);
+    }
+
+    if (nextHide) {
+      const leaving = [];
+      for (const n of nodes) {
+        if (n.type !== "tool" || n.visible === false) continue;
+        if (visibleNow.has(n.id)) {
+          if (n.appear == null || n.appear < 0.2) n.appear = 1;
+          leaving.push(n);
+        }
+      }
+      if (!leaving.length) {
+        concealLooseTools();
+        scheduleRender();
+        return;
+      }
+      restartSimulation(0.05);
+      startKindFilterMorph(leaving, [], () => {
+        for (const n of leaving) {
+          n.visible = false;
+          n.appear = 0;
+        }
+        scheduleRender();
+      });
+      scheduleRender();
+      return;
+    }
+
+    // Showing tools: expose overview set, then animate only newcomers.
+    ensureOverviewToolsVisible();
+    const entering = [];
+    for (const n of nodes) {
+      if (n.type !== "tool" || n.visible === false) continue;
+      if (visibleNow.has(n.id)) continue;
+      n.appear = 0;
+      entering.push(n);
+    }
+    restartSimulation(0.08);
+    if (!entering.length) {
+      scheduleRender();
+      return;
+    }
+    startKindFilterMorph([], entering, () => {
       for (const n of entering) n.appear = 1;
       scheduleRender();
     });
