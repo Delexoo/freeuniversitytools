@@ -95,15 +95,45 @@
       </header>
 
       <form class="issues-go" id="issuesGo">
-        <label class="issues-go-label" for="issueType">I want to</label>
-        <div class="issues-go-row">
-          <select class="issues-go-select" id="issueType" name="issueType">
-            <option value="correction">Report a problem</option>
-            <option value="tool_suggestion">Suggest a tool</option>
-            <option value="accessibility">Accessibility feedback</option>
-          </select>
-          <button class="issues-go-btn" type="submit">Continue on GitHub</button>
+        <div class="issues-picker" id="issuesPicker">
+          <span class="issues-go-label" id="issuesPickerLabel">I want to</span>
+          <button
+            type="button"
+            class="issues-picker-trigger"
+            id="issuesPickerBtn"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="issuesPickerMenu"
+            aria-labelledby="issuesPickerLabel issuesPickerValue"
+          >
+            <span class="issues-picker-value" id="issuesPickerValue">Report a problem</span>
+            <svg class="issues-picker-chevron" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+              <path d="M3 4.5L6 7.5L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="issues-picker-menu" id="issuesPickerMenu" role="listbox" aria-labelledby="issuesPickerLabel" tabindex="-1">
+            <button type="button" class="issues-picker-option" role="option" data-value="correction" aria-selected="true">
+              <span>Report a problem</span>
+              <svg class="issues-picker-check" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+                <path d="M3 7.2l2.6 2.6L11 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="issues-picker-option" role="option" data-value="tool_suggestion" aria-selected="false">
+              <span>Suggest a tool</span>
+              <svg class="issues-picker-check" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+                <path d="M3 7.2l2.6 2.6L11 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="issues-picker-option" role="option" data-value="accessibility" aria-selected="false">
+              <span>Accessibility feedback</span>
+              <svg class="issues-picker-check" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+                <path d="M3 7.2l2.6 2.6L11 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" id="issueType" name="issueType" value="correction">
         </div>
+        <button class="issues-go-btn" type="submit">Continue on GitHub</button>
       </form>
     </main>
 
@@ -120,8 +150,16 @@
     <script>
       (function () {
         var form = document.getElementById("issuesGo");
-        var select = document.getElementById("issueType");
-        if (!form || !select) return;
+        var picker = document.getElementById("issuesPicker");
+        var trigger = document.getElementById("issuesPickerBtn");
+        var menu = document.getElementById("issuesPickerMenu");
+        var valueEl = document.getElementById("issuesPickerValue");
+        var input = document.getElementById("issueType");
+        if (!form || !picker || !trigger || !menu || !valueEl || !input) return;
+
+        var options = Array.prototype.slice.call(
+          menu.querySelectorAll(".issues-picker-option")
+        );
         var urls = {
           correction:
             "https://github.com/Delexoo/freeuniversitytools/issues/new?template=correction.yml",
@@ -130,9 +168,77 @@
           accessibility:
             "https://github.com/Delexoo/freeuniversitytools/issues/new?template=accessibility.yml",
         };
+
+        function setOpen(open) {
+          picker.classList.toggle("is-open", open);
+          trigger.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+
+        function selectOption(option) {
+          if (!option) return;
+          options.forEach(function (el) {
+            el.setAttribute("aria-selected", el === option ? "true" : "false");
+          });
+          input.value = option.getAttribute("data-value") || "correction";
+          valueEl.textContent = option.querySelector("span").textContent;
+          setOpen(false);
+          trigger.focus();
+        }
+
+        function selectedIndex() {
+          return options.findIndex(function (el) {
+            return el.getAttribute("aria-selected") === "true";
+          });
+        }
+
+        trigger.addEventListener("click", function () {
+          setOpen(!picker.classList.contains("is-open"));
+        });
+
+        options.forEach(function (option) {
+          option.addEventListener("click", function () {
+            selectOption(option);
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          if (!picker.contains(e.target)) setOpen(false);
+        });
+
+        picker.addEventListener("keydown", function (e) {
+          var open = picker.classList.contains("is-open");
+          var idx = selectedIndex();
+          if (e.key === "Escape") {
+            if (!open) return;
+            e.preventDefault();
+            setOpen(false);
+            trigger.focus();
+            return;
+          }
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            if (!open) {
+              setOpen(true);
+              return;
+            }
+            var next =
+              e.key === "ArrowDown"
+                ? (idx + 1) % options.length
+                : (idx - 1 + options.length) % options.length;
+            options[next].focus();
+            return;
+          }
+          if (e.key === "Enter" || e.key === " ") {
+            if (open && document.activeElement && document.activeElement.classList.contains("issues-picker-option")) {
+              e.preventDefault();
+              selectOption(document.activeElement);
+            }
+          }
+        });
+
         form.addEventListener("submit", function (e) {
           e.preventDefault();
-          var url = urls[select.value] || urls.correction;
+          var url = urls[input.value] || urls.correction;
           window.open(url, "_blank", "noopener,noreferrer");
         });
       })();
