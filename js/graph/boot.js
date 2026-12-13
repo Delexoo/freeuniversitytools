@@ -22,6 +22,18 @@
   }
 
   function setupZoom() {
+    // Block browser autoscroll so middle-mouse can pan the map.
+    const blockMiddleDefault = (e) => {
+      if (e.button === 1) e.preventDefault();
+    };
+    canvas.addEventListener("pointerdown", blockMiddleDefault, {
+      capture: true,
+    });
+    canvas.addEventListener("mousedown", blockMiddleDefault, { capture: true });
+    canvas.addEventListener("auxclick", (e) => {
+      if (e.button === 1) e.preventDefault();
+    });
+
     zoomBehavior = d3
       .zoom()
       .scaleExtent([0.12, 4])
@@ -31,7 +43,11 @@
         if (event.ctrlKey) return true;
         // Always allow pinch-zoom
         if (event.touches && event.touches.length > 1) return true;
-        if (event.button) return false;
+        const button = event.button;
+        // Left (0) and middle (1) pan; ignore right-click / other buttons
+        if (button != null && button !== 0 && button !== 1) return false;
+        // Middle mouse always pans, even when starting on a node
+        if (button === 1) return true;
         const src = event;
         const rect = canvas.getBoundingClientRect();
         let clientX = src.clientX;
