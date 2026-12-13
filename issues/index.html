@@ -5,21 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="Report corrections, suggest tools, and submit accessibility feedback for Free University Tools.">
+    <meta name="description" content="Report a problem or suggest a tool for Free University Tools on GitHub.">
     <meta name="author" content="Delexo">
-    <meta name="keywords" content="report issue, suggest tool, accessibility feedback, free university tools">
+    <meta name="keywords" content="report issue, suggest tool, free university tools">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://freeuniversitytools.com/issues/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Free University Tools">
     <meta property="og:title" content="Issues · Free University Tools">
-    <meta property="og:description" content="Use issue templates to report problems, suggest tools, and improve accessibility.">
+    <meta property="og:description" content="Report a problem or suggest a tool on GitHub.">
     <meta property="og:url" content="https://freeuniversitytools.com/issues/">
     <meta property="og:image" content="https://freeuniversitytools.com/doc/icon-512.png">
     <meta property="og:image:alt" content="Free University Tools icon">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Issues · Free University Tools">
-    <meta name="twitter:description" content="Use issue templates to report problems, suggest tools, and improve accessibility.">
+    <meta name="twitter:description" content="Report a problem or suggest a tool on GitHub.">
     <meta name="twitter:image" content="https://freeuniversitytools.com/doc/icon-512.png">
     <script type="application/ld+json">
     {
@@ -27,7 +27,7 @@
       "@type": "WebPage",
       "name": "Issues · Free University Tools",
       "url": "https://freeuniversitytools.com/issues/",
-      "description": "Issue reporting page for Free University Tools.",
+      "description": "Report a problem or suggest a tool for Free University Tools.",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Free University Tools",
@@ -87,34 +87,24 @@
       </div>
     </header>
 
-    <main class="site-main">
+    <main class="site-main site-main--issues">
       <header class="site-hero">
         <p class="site-kicker">Issues</p>
-        <h1 class="site-title">Report problems or suggest tools</h1>
-        <p class="site-lede">
-          Help keep Free University Tools accurate and useful. Choose the issue type that matches what you found.
-        </p>
+        <h1 class="site-title">Report or suggest</h1>
+        <p class="site-lede">Pick what you need, then continue on GitHub.</p>
       </header>
 
-      <section class="site-block">
-        <h2 class="site-heading">Open an issue</h2>
-        <ul>
-          <li><a href="https://github.com/Delexoo/freeuniversitytools/issues/new/choose" target="_blank" rel="noopener noreferrer">Issue chooser</a> for all available templates.</li>
-          <li><a href="https://github.com/Delexoo/freeuniversitytools/issues/new?template=correction.yml" target="_blank" rel="noopener noreferrer">Correction</a> for broken links, wrong details, duplicates, or category mistakes.</li>
-          <li><a href="https://github.com/Delexoo/freeuniversitytools/issues/new?template=tool_suggestion.yml" target="_blank" rel="noopener noreferrer">Tool suggestion</a> to recommend a free or free-tier tool.</li>
-          <li><a href="https://github.com/Delexoo/freeuniversitytools/issues/new?template=accessibility.yml" target="_blank" rel="noopener noreferrer">Accessibility</a> if something blocks keyboard, screen reader, or mobile usage.</li>
-        </ul>
-      </section>
-
-      <section class="site-block">
-        <h2 class="site-heading">What to include for faster fixes</h2>
-        <ul>
-          <li>The category or page URL where you found the issue.</li>
-          <li>What you expected versus what actually happened.</li>
-          <li>A screenshot or short screen recording when possible.</li>
-          <li>Device/browser details if the issue is visual or interaction-related.</li>
-        </ul>
-      </section>
+      <form class="issues-go" id="issuesGo">
+        <label class="issues-go-label" for="issueType">I want to</label>
+        <div class="issues-go-row">
+          <select class="issues-go-select" id="issueType" name="issueType">
+            <option value="correction">Report a problem</option>
+            <option value="tool_suggestion">Suggest a tool</option>
+            <option value="accessibility">Accessibility feedback</option>
+          </select>
+          <button class="issues-go-btn" type="submit">Continue on GitHub</button>
+        </div>
+      </form>
     </main>
 
     <footer class="site-foot">
@@ -127,5 +117,25 @@
     </footer>
 
     <script defer src="/js/common.js?v=4"></script>
+    <script>
+      (function () {
+        var form = document.getElementById("issuesGo");
+        var select = document.getElementById("issueType");
+        if (!form || !select) return;
+        var urls = {
+          correction:
+            "https://github.com/Delexoo/freeuniversitytools/issues/new?template=correction.yml",
+          tool_suggestion:
+            "https://github.com/Delexoo/freeuniversitytools/issues/new?template=tool_suggestion.yml",
+          accessibility:
+            "https://github.com/Delexoo/freeuniversitytools/issues/new?template=accessibility.yml",
+        };
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var url = urls[select.value] || urls.correction;
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+      })();
+    </script>
   </body>
 </html>

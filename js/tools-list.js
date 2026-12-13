@@ -1,15 +1,27 @@
 (function () {
   "use strict";
 
+  const SETTINGS_KEY = "fut-graph-settings";
   const root = document.getElementById("toolsCats");
   const filterInput = document.getElementById("toolsFilter");
   const statusEl = document.getElementById("toolsStatus");
+  const filtersRoot = document.getElementById("toolsFilters");
+  const filtersBtn = document.getElementById("toolsFiltersBtn");
+  const filtersCountEl = document.getElementById("toolsFiltersCount");
+  const kindFilterInputs = Array.from(
+    document.querySelectorAll("#toolsFiltersPanel input[data-kind]")
+  );
+  const priceFilterInputs = Array.from(
+    document.querySelectorAll("#toolsFiltersPanel input[data-price]")
+  );
   if (!root) return;
 
   const groups = new Map();
   let categories = [];
   let query = "";
   let toolTotal = 0;
+  let activeKinds = new Set();
+  let activePrices = new Set();
 
   function esc(value) {
     return String(value == null ? "" : value)
@@ -23,6 +35,36 @@
     return String(value || "").toLowerCase();
   }
 
+  function toolKind(tool) {
+    return String((tool && tool.t) || "website");
+  }
+
+  function toolPrice(tool) {
+    const raw = String((tool && tool.p) || "").toLowerCase();
+    if (raw === "freemium") return "free-tier";
+    if (
+      raw === "free" ||
+      raw === "free-tier" ||
+      raw === "limited" ||
+      raw === "paid"
+    ) {
+      return raw;
+    }
+    return "";
+  }
+
+  function toolAllowed(tool) {
+    if (activeKinds.size && !activeKinds.has(toolKind(tool))) return false;
+    const price = toolPrice(tool);
+    // Match graph: paid toggle on = paid only; off = exclude paid.
+    if (activePrices.size) {
+      if (!activePrices.has(price)) return false;
+    } else if (price === "paid") {
+      return false;
+    }
+    return true;
+  }
+
   function toolMatches(tool, q) {
     return norm(tool.n).includes(q) || norm(tool.d).includes(q);
   }
@@ -31,9 +73,19 @@
     return norm(cat.name).includes(query) || norm(cat.slug).includes(query);
   }
 
+  function filterKey() {
+    return (
+      query +
+      "|" +
+      Array.from(activeKinds).sort().join(",") +
+      "|" +
+      Array.from(activePrices).sort().join(",")
+    );
+  }
+
   function viewFor(cat) {
-    const list = groups.get(cat.slug) || [];
-    if (!query || nameMatches(cat)) return { visible: true, list: list };
+    const list = (groups.get(cat.slug) || []).filter(toolAllowed);
+    if (!query || nameMatches(cat)) return { visible: list.length > 0, list };
     const matched = [];
     for (let i = 0; i < list.length; i++) {
       if (toolMatches(list[i], query)) matched.push(list[i]);
@@ -51,18 +103,20 @@
   }
 
   function bestFor(cat, list) {
-    const ranked = (Array.isArray(cat.top3) ? cat.top3 : [])
-      .filter((tool) => tool && tool.n)
-      .slice(0, 3);
-    const source = ranked.length
-      ? ranked
-      : list.slice(0, 3).map((tool) => ({
-          n: tool.n,
-          u: tool.u,
-          i: tool.i || "",
-          r: tool.r,
-          d: tool.d,
-        }));
+    // Resolve top3 against the already-filtered list so kind/price stay accurate.
+    const ranked = [];
+    const top3 = Array.isArray(cat.top3) ? cat.top3 : [];
+    for (let i = 0; i < top3.length && ranked.length < 3; i++) {
+      const tip = top3[i];
+      if (!tip || !tip.n) continue;
+      for (let j = 0; j < list.length; j++) {
+        if (sameTool(list[j], tip)) {
+          ranked.push(list[j]);
+          break;
+        }
+      }
+    }
+    const source = ranked.length ? ranked : list.slice(0, 3);
     if (!query || nameMatches(cat)) return source;
     const matched = [];
     for (let i = 0; i < source.length; i++) {
@@ -146,7 +200,7 @@
       ul.innerHTML = best.length
         ? ""
         : '<li class="tool-cat-empty">Nothing in this category matches.</li>';
-      catEl.dataset.filled = query;
+      catEl.dataset.filled = filterKey();
       return;
     }
     const parts = new Array(rest.length);
@@ -168,7 +222,7 @@
         "</a></li>";
     }
     ul.innerHTML = parts.join("");
-    catEl.dataset.filled = query;
+    catEl.dataset.filled = filterKey();
   }
 
   function setOpen(catEl, open) {
@@ -180,9 +234,91 @@
     renderList(catEl, viewFor(current).list);
   }
 
+  function updateFiltersCount() {
+    const n = activeKinds.size + activePrices.size;
+    if (!filtersCountEl) return;
+    filtersCountEl.textContent = String(n);
+    filtersCountEl.classList.toggle("is-hidden", n === 0);
+    filtersCountEl.setAttribute("aria-hidden", n === 0 ? "true" : "false");
+  }
+
+  function syncFilterState() {
+    activeKinds = new Set(
+      kindFilterInputs
+        .filter((input) => input.checked)
+        .map((input) => input.getAttribute("data-kind"))
+        .filter(Boolean)
+    );
+    for (const input of kindFilterInputs) {
+      input.setAttribute("aria-checked", input.checked ? "true" : "false");
+    }
+    activePrices = new Set(
+      priceFilterInputs
+        .filter((input) => input.checked)
+        .map((input) => input.getAttribute("data-price"))
+        .filter(Boolean)
+    );
+    for (const input of priceFilterInputs) {
+      input.setAttribute("aria-checked", input.checked ? "true" : "false");
+    }
+    updateFiltersCount();
+  }
+
+  function readSettings() {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== "object") return null;
+      const allowedKinds = new Set(
+        kindFilterInputs.map((input) => input.getAttribute("data-kind")).filter(Boolean)
+      );
+      const allowedPrices = new Set(
+        priceFilterInputs
+          .map((input) => input.getAttribute("data-price"))
+          .filter(Boolean)
+      );
+      return {
+        kinds: Array.isArray(data.kinds)
+          ? data.kinds.filter((kind) => typeof kind === "string" && allowedKinds.has(kind))
+          : [],
+        prices: Array.isArray(data.prices)
+          ? data.prices.filter(
+              (price) => typeof price === "string" && allowedPrices.has(price)
+            )
+          : [],
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeSettings() {
+    try {
+      let prev = {};
+      try {
+        prev = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") || {};
+      } catch (_) {
+        prev = {};
+      }
+      localStorage.setItem(
+        SETTINGS_KEY,
+        JSON.stringify({
+          ...prev,
+          kinds: Array.from(activeKinds),
+          prices: Array.from(activePrices),
+        })
+      );
+    } catch (_) {
+      /* storage blocked */
+    }
+  }
+
   function applyFilter() {
     const nodes = root.querySelectorAll(".tool-cat");
+    const key = filterKey();
     let shown = 0;
+    let toolsShown = 0;
     for (let i = 0; i < nodes.length; i++) {
       const catEl = nodes[i];
       const cat = categories[Number(catEl.dataset.index)];
@@ -193,17 +329,22 @@
         continue;
       }
       shown += 1;
+      toolsShown += view.list.length;
       const countEl = catEl.querySelector(".tool-cat-count");
       if (countEl) countEl.textContent = String(view.list.length);
-      if (isOpen(catEl) && catEl.dataset.filled !== query) {
+      if (isOpen(catEl) && catEl.dataset.filled !== key) {
         renderList(catEl, view.list);
       }
     }
     if (!statusEl) return;
     if (!categories.length) return;
-    statusEl.textContent = query
+    const filtering = !!query || activeKinds.size > 0 || activePrices.size > 0;
+    statusEl.textContent = filtering
       ? shown.toLocaleString("en-US") +
-        (shown === 1 ? " category" : " categories")
+        (shown === 1 ? " category" : " categories") +
+        " · " +
+        toolsShown.toLocaleString("en-US") +
+        (toolsShown === 1 ? " tool" : " tools")
       : categories.length.toLocaleString("en-US") +
         " categories · " +
         toolTotal.toLocaleString("en-US") +
@@ -218,7 +359,7 @@
       catEl.className = "tool-cat" + (index < 16 ? " tool-cat--enter" : "");
       catEl.dataset.index = String(index);
       if (index < 16) catEl.style.setProperty("--i", String(index));
-      const count = (groups.get(cat.slug) || []).length;
+      const count = (groups.get(cat.slug) || []).filter(toolAllowed).length;
       const panelId = "tool-cat-panel-" + index;
       catEl.innerHTML =
         '<button type="button" class="tool-cat-toggle" aria-expanded="false" aria-controls="' +
@@ -249,13 +390,46 @@
     const index = categories.findIndex((cat) => cat.slug === hash);
     if (index < 0) return;
     const catEl = root.querySelector('.tool-cat[data-index="' + index + '"]');
-    if (!catEl) return;
+    if (!catEl || catEl.hidden) return;
     setOpen(catEl, true);
     catEl.scrollIntoView({ block: "start" });
   }
 
   function setStatus(text) {
     if (statusEl) statusEl.textContent = text;
+  }
+
+  function setupFilters() {
+    const saved = readSettings();
+    if (saved) {
+      for (const input of kindFilterInputs) {
+        input.checked = saved.kinds.includes(input.getAttribute("data-kind"));
+      }
+      for (const input of priceFilterInputs) {
+        input.checked = saved.prices.includes(input.getAttribute("data-price"));
+      }
+    }
+    syncFilterState();
+
+    if (filtersBtn && filtersRoot) {
+      filtersBtn.addEventListener("click", () => {
+        const open = !filtersRoot.classList.contains("is-open");
+        filtersRoot.classList.toggle("is-open", open);
+        filtersBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+
+    const onChange = () => {
+      syncFilterState();
+      writeSettings();
+      applyFilter();
+    };
+    for (const input of kindFilterInputs) {
+      input.addEventListener("change", onChange);
+    }
+    for (const input of priceFilterInputs) {
+      input.addEventListener("change", onChange);
+    }
   }
 
   async function load() {
@@ -305,5 +479,6 @@
     });
   }
 
+  setupFilters();
   load();
 })();
