@@ -16,7 +16,7 @@ OUT = ROOT / "data" / "home-graph-tools.json"
 ICONS = ROOT / "doc" / "tool-icons"
 # Graph needs: id, name, url, type, slug, domain, rank, price
 # Skip blurbs (x/xd), tooltips use domain; keeps first paint light
-KEEP = ("id", "n", "u", "t", "s", "d", "r", "p")
+KEEP = ("id", "n", "u", "t", "s", "d", "r", "p", "c")
 SAFE_RE = __import__("re").compile(r"[^a-zA-Z0-9._-]+")
 
 

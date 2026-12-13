@@ -20,6 +20,7 @@
   let categories = [];
   let query = "";
   let toolTotal = 0;
+  let toolDescriptions = new Map();
   let activeKinds = new Set();
   let activePrices = new Set();
 
@@ -65,8 +66,27 @@
     return true;
   }
 
-  function toolMatches(tool, q) {
-    return norm(tool.n).includes(q) || norm(tool.d).includes(q);
+  function toolDescriptionForSearch(tool) {
+    if (!tool || !toolDescriptions.size) return "";
+    const keys = [tool.id, tool.d];
+    for (let i = 0; i < keys.length; i += 1) {
+      const key = String(keys[i] || "").toLowerCase();
+      if (key && toolDescriptions.has(key)) {
+        return toolDescriptions.get(key) || "";
+      }
+    }
+    return "";
+  }
+
+  function toolMatches(tool, q, cat) {
+    if (norm(tool.n).includes(q) || norm(tool.d).includes(q)) return true;
+    if (norm(tool.c).includes(q)) return true;
+    if (norm(toolDescriptionForSearch(tool)).includes(q)) return true;
+    if (cat) {
+      const slug = norm(String(cat.slug || "").replace(/-/g, " "));
+      if (slug.includes(q)) return true;
+    }
+    return false;
   }
 
   function nameMatches(cat) {
@@ -88,7 +108,7 @@
     if (!query || nameMatches(cat)) return { visible: list.length > 0, list };
     const matched = [];
     for (let i = 0; i < list.length; i++) {
-      if (toolMatches(list[i], query)) matched.push(list[i]);
+      if (toolMatches(list[i], query, cat)) matched.push(list[i]);
     }
     return { visible: matched.length > 0, list: matched };
   }
@@ -120,7 +140,7 @@
     if (!query || nameMatches(cat)) return source;
     const matched = [];
     for (let i = 0; i < source.length; i++) {
-      if (toolMatches(source[i], query)) matched.push(source[i]);
+      if (toolMatches(source[i], query, cat)) matched.push(source[i]);
     }
     return matched;
   }
@@ -448,13 +468,24 @@
 
   async function load() {
     try {
-      const [catRes, toolRes] = await Promise.all([
+      const [catRes, toolRes, descRes] = await Promise.all([
         fetch("/data/home-categories.json"),
         fetch("/data/home-graph-tools.json"),
+        fetch("/data/tool-descriptions.json"),
       ]);
       if (!catRes.ok || !toolRes.ok) throw new Error("catalog");
       const cats = await catRes.json();
       const tools = await toolRes.json();
+      if (descRes.ok) {
+        const descriptions = await descRes.json();
+        toolDescriptions.clear();
+        if (descriptions && typeof descriptions === "object") {
+          for (const key of Object.keys(descriptions)) {
+            const text = String(descriptions[key] || "").replace(/\s+/g, " ").trim();
+            if (text) toolDescriptions.set(String(key).toLowerCase(), text);
+          }
+        }
+      }
       for (let i = 0; i < tools.length; i++) {
         const tool = tools[i];
         const slug = tool.s;

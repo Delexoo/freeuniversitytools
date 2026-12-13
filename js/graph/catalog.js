@@ -11,8 +11,27 @@
     return normalize(q).split(" ").filter(Boolean);
   }
 
+  function toolDescriptionForSearch(tool) {
+    if (!tool || !toolDescriptions.size) return "";
+    const keys = [tool.id, tool.d];
+    for (let i = 0; i < keys.length; i += 1) {
+      const key = String(keys[i] || "").toLowerCase();
+      if (key && toolDescriptions.has(key)) {
+        return toolDescriptions.get(key) || "";
+      }
+    }
+    return "";
+  }
+
   function buildSearchBlob(tool) {
-    return normalize([tool.n, tool.d, tool.t, tool.s].join(" "));
+    const catMeta = categoryMetaBySlug.get(tool.s);
+    const catName = (catMeta && catMeta.name) || tool.c || "";
+    const about = CATEGORY_ABOUT[tool.s] || "";
+    return normalize(
+      [tool.n, tool.d, tool.t, tool.s, catName, about, toolDescriptionForSearch(tool)].join(
+        " "
+      )
+    );
   }
 
   function categoryId(slug) {
@@ -187,7 +206,7 @@
     diagrams: "Editors for boxes, arrows, and system sketches.",
     flowcharts: "Editors for step-by-step process diagrams.",
     "mind-mapping": "Boards for branching ideas out from a central topic.",
-    "online-whiteboard": "Shared boards for sketching and sticking notes.",
+    "online-whiteboard": "Shared whiteboards for sketching, diagrams, and sticky notes.",
     resume: "Builders for a CV or one-page resume.",
     career: "Guides and boards for jobs, skills, and applications.",
     "remote-jobs": "Boards that list jobs you can do from anywhere.",
