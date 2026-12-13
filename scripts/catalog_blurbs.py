@@ -14,6 +14,8 @@ KNOWN_BLURBS = {
     "app.emergent.sh": "Build apps faster with an AI coding workspace",
     "emergent.sh": "Build apps faster with an AI coding workspace",
     "liite.co": "Free link-in-bio pages, short links with QR codes, forms, and light site hosting",
+    "excalidraw.com": "Virtual whiteboard for hand-drawn diagrams, notes, and collaborative sketches",
+    "github.com/excalidraw/excalidraw": "Open-source virtual whiteboard for diagrams and sketching",
     "chromewebstore.google.com/detail/egmgebeelgaakhaoodlmnimbfemfgdah": "Chrome extension that blocks sneaky page redirects",
     "mistral.ai": "Open-weight AI models and chat for writing and code",
     "cohere.com": "Enterprise AI chat, search, and language models",
