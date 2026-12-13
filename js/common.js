@@ -297,6 +297,20 @@ function mountViewCount() {
   }
 })();
 
+// On phones, logo → tools list; Home → map (?graph=1 skips the / redirect).
+(function preferToolsHomeOnMobile() {
+  const mobile =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(max-width: 768px)").matches;
+  if (!mobile) return;
+  document.querySelectorAll('a[href="/"], a[href="/index.html"]').forEach((a) => {
+    const toTools =
+      a.classList.contains("logo") ||
+      a.getAttribute("aria-label") === "Free University Tools home";
+    a.setAttribute("href", toTools ? "/tools/" : "/?graph=1");
+  });
+})();
+
 // Full-screen hamburger menu
 (function setupSiteMenu() {
   const menuToggle =

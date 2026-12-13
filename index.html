@@ -3,6 +3,21 @@
   <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <script>
+    /* Mobile lands on the tools list; ?graph=1 keeps the map. */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.get("graph") === "1") return;
+        if (
+          typeof matchMedia === "function" &&
+          matchMedia("(max-width: 768px)").matches
+        ) {
+          location.replace("/tools/" + (location.hash || ""));
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fafafa">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
