@@ -412,10 +412,24 @@
     syncFilterState();
 
     if (filtersBtn && filtersRoot) {
-      filtersBtn.addEventListener("click", () => {
-        const open = !filtersRoot.classList.contains("is-open");
-        filtersRoot.classList.toggle("is-open", open);
+      filtersBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const open = !filtersRoot.classList.contains("is-filters-open");
+        filtersRoot.classList.toggle("is-filters-open", open);
         filtersBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      document.addEventListener("click", (e) => {
+        if (!filtersRoot.classList.contains("is-filters-open")) return;
+        if (filtersRoot.contains(e.target)) return;
+        filtersRoot.classList.remove("is-filters-open");
+        filtersBtn.setAttribute("aria-expanded", "false");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (!filtersRoot.classList.contains("is-filters-open")) return;
+        filtersRoot.classList.remove("is-filters-open");
+        filtersBtn.setAttribute("aria-expanded", "false");
       });
     }
 

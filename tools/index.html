@@ -46,6 +46,7 @@
     <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/nav.css">
     <link rel="stylesheet" href="/css/site-pages.css">
+    <link rel="stylesheet" href="/css/graph/controls.css">
   </head>
   <body class="page-site-body">
     <header class="header header--site" id="header">
@@ -105,84 +106,6 @@
           spellcheck="false"
           enterkeyhint="search"
         >
-        <div class="tools-filters" id="toolsFilters">
-          <button
-            type="button"
-            class="tools-filters-btn"
-            id="toolsFiltersBtn"
-            aria-expanded="false"
-            aria-controls="toolsFiltersPanel"
-          >
-            <span class="tools-filters-btn-label">Filters</span>
-            <span class="tools-filters-btn-count is-hidden" id="toolsFiltersCount" aria-hidden="true">0</span>
-            <svg class="tools-filters-btn-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-              <path d="M3 4.5L6 7.5L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div
-            class="tools-filters-panel"
-            id="toolsFiltersPanel"
-            role="group"
-            aria-label="Tool filters"
-          >
-            <label class="tools-filter-toggle" for="toolsFilterAi">
-              <span class="tools-filter-switch">
-                <input
-                  type="checkbox"
-                  id="toolsFilterAi"
-                  role="switch"
-                  aria-checked="false"
-                  data-kind="ai"
-                  aria-label="Only AI tools"
-                >
-                <span class="tools-filter-switch-track" aria-hidden="true"></span>
-              </span>
-              <span class="tools-filter-toggle-label">Only AI</span>
-            </label>
-            <label class="tools-filter-toggle" for="toolsFilterGithub">
-              <span class="tools-filter-switch">
-                <input
-                  type="checkbox"
-                  id="toolsFilterGithub"
-                  role="switch"
-                  aria-checked="false"
-                  data-kind="github"
-                  aria-label="Only GitHub repos"
-                >
-                <span class="tools-filter-switch-track" aria-hidden="true"></span>
-              </span>
-              <span class="tools-filter-toggle-label">Only GitHub Repos</span>
-            </label>
-            <label class="tools-filter-toggle" for="toolsFilterWebsite">
-              <span class="tools-filter-switch">
-                <input
-                  type="checkbox"
-                  id="toolsFilterWebsite"
-                  role="switch"
-                  aria-checked="false"
-                  data-kind="website"
-                  aria-label="Only websites"
-                >
-                <span class="tools-filter-switch-track" aria-hidden="true"></span>
-              </span>
-              <span class="tools-filter-toggle-label">Only websites</span>
-            </label>
-            <label class="tools-filter-toggle" for="toolsFilterPaid">
-              <span class="tools-filter-switch">
-                <input
-                  type="checkbox"
-                  id="toolsFilterPaid"
-                  role="switch"
-                  aria-checked="false"
-                  data-price="paid"
-                  aria-label="Only paid tools"
-                >
-                <span class="tools-filter-switch-track" aria-hidden="true"></span>
-              </span>
-              <span class="tools-filter-toggle-label">Only paid</span>
-            </label>
-          </div>
-        </div>
       </div>
 
       <p class="tools-status" id="toolsStatus">Loading tools…</p>
@@ -424,6 +347,85 @@
       </noscript>
       <div class="tools-cats" id="toolsCats"></div>
     </main>
+
+    <div class="graph-controls" id="toolsFilters">
+      <div
+        class="graph-filters-panel"
+        id="toolsFiltersPanel"
+        role="group"
+        aria-label="Tool filters"
+      >
+        <label class="graph-tools-toggle" for="toolsFilterAi">
+          <span class="graph-tools-switch">
+            <input
+              type="checkbox"
+              id="toolsFilterAi"
+              role="switch"
+              aria-checked="false"
+              data-kind="ai"
+              aria-label="Only AI tools"
+            >
+            <span class="graph-tools-switch-track" aria-hidden="true"></span>
+          </span>
+          <span class="graph-tools-toggle-label">Only AI</span>
+        </label>
+        <label class="graph-tools-toggle" for="toolsFilterGithub">
+          <span class="graph-tools-switch">
+            <input
+              type="checkbox"
+              id="toolsFilterGithub"
+              role="switch"
+              aria-checked="false"
+              data-kind="github"
+              aria-label="Only GitHub repos"
+            >
+            <span class="graph-tools-switch-track" aria-hidden="true"></span>
+          </span>
+          <span class="graph-tools-toggle-label">Only GitHub Repos</span>
+        </label>
+        <label class="graph-tools-toggle" for="toolsFilterWebsite">
+          <span class="graph-tools-switch">
+            <input
+              type="checkbox"
+              id="toolsFilterWebsite"
+              role="switch"
+              aria-checked="false"
+              data-kind="website"
+              aria-label="Only websites"
+            >
+            <span class="graph-tools-switch-track" aria-hidden="true"></span>
+          </span>
+          <span class="graph-tools-toggle-label">Only websites</span>
+        </label>
+        <label class="graph-tools-toggle" for="toolsFilterPaid">
+          <span class="graph-tools-switch">
+            <input
+              type="checkbox"
+              id="toolsFilterPaid"
+              role="switch"
+              aria-checked="false"
+              data-price="paid"
+              aria-label="Only paid tools"
+            >
+            <span class="graph-tools-switch-track" aria-hidden="true"></span>
+          </span>
+          <span class="graph-tools-toggle-label">Only paid</span>
+        </label>
+      </div>
+      <button
+        type="button"
+        class="graph-filters-btn"
+        id="toolsFiltersBtn"
+        aria-expanded="false"
+        aria-controls="toolsFiltersPanel"
+      >
+        <span class="graph-filters-btn-label">Filters</span>
+        <span class="graph-filters-btn-count is-hidden" id="toolsFiltersCount" aria-hidden="true">0</span>
+        <svg class="graph-filters-btn-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+          <path d="M3 4.5L6 7.5L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
 
     <footer class="site-foot">
       <a href="/">Home</a>
