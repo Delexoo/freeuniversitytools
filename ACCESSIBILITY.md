@@ -1,6 +1,6 @@
 # Accessibility
 
-Free University Tools should be usable with a keyboard, a screen reader, and common display settings. This page says what the site does today and where it still falls short.
+freeuniversitytools should be usable with a keyboard, a screen reader, and common display settings. This page says what the site does today and where it still falls short.
 
 ## What works
 

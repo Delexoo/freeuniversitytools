@@ -96,7 +96,7 @@ function mountViewCount() {
   ensureMeta("mobile-web-app-capable", "yes");
   ensureMeta("apple-mobile-web-app-capable", "yes");
   ensureMeta("apple-mobile-web-app-status-bar-style", "default");
-  ensureMeta("apple-mobile-web-app-title", "Free Uni Tools");
+  ensureMeta("apple-mobile-web-app-title", "freeuniversitytools");
   if (!document.querySelector('meta[name="theme-color"]')) {
     ensureMeta("theme-color", "#0a6b5c");
   }
@@ -306,7 +306,7 @@ function mountViewCount() {
   document.querySelectorAll('a[href="/"], a[href="/index.html"]').forEach((a) => {
     const toTools =
       a.classList.contains("logo") ||
-      a.getAttribute("aria-label") === "Free University Tools home";
+      a.getAttribute("aria-label") === "freeuniversitytools home";
     a.setAttribute("href", toTools ? "/tools/" : "/?graph=1");
   });
 })();

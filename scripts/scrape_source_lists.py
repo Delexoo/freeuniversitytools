@@ -562,7 +562,7 @@ def scrape_github_searches(page, results: list[dict], seen: set[str]) -> int:
 
 MANUAL_TOOLS = [
     {
-        "n": "Free University Tools",
+        "n": "freeuniversitytools",
         "u": "https://freeuniversitytools.com",
         "s": "free-stuff",
         "p": "free",

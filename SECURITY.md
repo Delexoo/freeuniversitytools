@@ -1,6 +1,6 @@
 # Security policy
 
-Free University Tools is a static directory. It does not have accounts. Please still report anything that could harm people who use the site or this repository.
+freeuniversitytools is a static directory. It does not have accounts. Please still report anything that could harm people who use the site or this repository.
 
 ## In scope
 

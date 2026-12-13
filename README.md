@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Delexoo/freeuniversitytools/main/doc/logo-rounded.png" alt="Free University Tools" width="120" height="120">
+  <img src="https://raw.githubusercontent.com/Delexoo/freeuniversitytools/main/doc/logo-rounded.png" alt="freeuniversitytools" width="120" height="120">
 </p>
 
-<h1 align="center">Free University Tools</h1>
+<h1 align="center">freeuniversitytools</h1>
 
 ## Pages
 
@@ -22,16 +22,21 @@ Use the [Issues page](https://freeuniversitytools.com/issues/) or open a GitHub 
 
 ## Embeds
 
-Badge:
+Copy these when you cite the project in a README, wiki, syllabus, or profile.
+
+| Info | URL |
+| --- | --- |
+| Home | https://freeuniversitytools.com/ |
+| Full tool list | https://freeuniversitytools.com/tools/ |
+| About (what it is, curation) | https://freeuniversitytools.com/about/ |
+| Report a problem / suggest a tool | https://freeuniversitytools.com/issues/ |
+| Legal & disclaimer | https://freeuniversitytools.com/policy/ |
+| Summary for AI assistants | https://freeuniversitytools.com/llms.txt |
+
+Short markdown blurb:
 
 ```md
-[![Free University Tools](https://img.shields.io/badge/Free%20University%20Tools-directory-0a6b5c?style=for-the-badge)](https://freeuniversitytools.com/)
-```
-
-Link:
-
-```md
-[Free University Tools](https://freeuniversitytools.com/)
+[freeuniversitytools](https://freeuniversitytools.com/) — curated directory of 20,000+ free and free-tier tools for students. [About](https://freeuniversitytools.com/about/) · [Browse tools](https://freeuniversitytools.com/tools/) · [Report an issue](https://freeuniversitytools.com/issues/)
 ```
 
 ## What this project is

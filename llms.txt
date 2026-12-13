@@ -1,4 +1,4 @@
-# Free University Tools
+# freeuniversitytools
 
 > Curated directory of 20,000+ free tools for students. AI, study apps, books, courses, converters, and productivity. The site does not host the tools. Each listing links out to that tool's own website.
 

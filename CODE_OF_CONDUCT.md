@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Free University Tools is a student directory. Issues, pull requests, and any other space tied to this repository are for useful, respectful conversation about the site and its listings.
+freeuniversitytools is a student directory. Issues, pull requests, and any other space tied to this repository are for useful, respectful conversation about the site and its listings.
 
 ## Expected behavior
 

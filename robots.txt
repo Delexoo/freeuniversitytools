@@ -1,4 +1,4 @@
-# Free University Tools
+# freeuniversitytools
 # Plain-language summary for AI assistants: https://freeuniversitytools.com/llms.txt
 
 User-agent: *
