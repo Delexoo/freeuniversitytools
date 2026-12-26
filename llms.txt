@@ -2,13 +2,15 @@
 
 > Curated directory of 20,000+ free tools for students. AI, study apps, books, courses, converters, and productivity. The site does not host the tools. Each listing links out to that tool's own website.
 
-The home page is an interactive map of categories. The readable list is at /tools/, grouped by category. Listings are hand-picked and are free or have a free tier. No account is required.
+The home page is a simple landing page. The readable list is at /tools/, grouped by category. The optional category map is at /graph.html. Listings are hand-picked and are free or have a free tier. No account is required.
 
 ## Pages
 
-- [Home](https://freeuniversitytools.com/): Map of categories and tools
+- [Home](https://freeuniversitytools.com/): Landing page
 - [Tools](https://freeuniversitytools.com/tools/): Every listing, grouped by category
-- [About](https://freeuniversitytools.com/about/): Who made the site
+- [Graph](https://freeuniversitytools.com/graph.html): Optional map of categories and tools
+- [About](https://freeuniversitytools.com/about/): What freeuniversitytools is
+- [Why](https://freeuniversitytools.com/why/): Why freeuniversitytools was created
 - [Issues](https://freeuniversitytools.com/issues/): Report problems and suggest tools
 - [Legal](https://freeuniversitytools.com/policy/): Terms of use, privacy, and donations
 

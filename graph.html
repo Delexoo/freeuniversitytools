@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="page-home">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fafafa">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="author" content="Delexo">
+  <meta name="keywords" content="free student tools, AI tools, study apps, productivity tools, free courses, free books, converters, open source tools, university resources">
+  <meta name="description" content="Curated directory of 20,000+ free tools for students. AI, study apps, books, courses, converters, and productivity.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://freeuniversitytools.com/graph.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="freeuniversitytools">
+  <meta property="og:title" content="Graph · freeuniversitytools">
+  <meta property="og:description" content="Curated directory of 20,000+ free tools for students. AI, study apps, books, courses, converters, and productivity.">
+  <meta property="og:url" content="https://freeuniversitytools.com/graph.html">
+  <meta property="og:image" content="https://freeuniversitytools.com/doc/icon-512.png">
+  <meta property="og:image:alt" content="freeuniversitytools icon">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Graph · freeuniversitytools">
+  <meta name="twitter:description" content="Curated directory of 20,000+ free tools for students. AI, study apps, books, courses, converters, and productivity.">
+  <meta name="twitter:image" content="https://freeuniversitytools.com/doc/icon-512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "freeuniversitytools",
+    "url": "https://freeuniversitytools.com/graph.html",
+    "description": "Curated directory of 20,000+ free tools for students. AI, study apps, books, courses, converters, and productivity.",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Person",
+      "name": "Delexo",
+      "url": "https://freeuniversitytools.com/about/",
+      "sameAs": [
+        "https://github.com/Delexoo"
+      ]
+    }
+  }
+  </script>
+  <link rel="alternate" type="text/plain" href="https://freeuniversitytools.com/llms.txt" title="LLMs access summary">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="doc/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="freeuniversitytools">
+  <title>Graph · freeuniversitytools</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="doc/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="doc/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://www.google.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.google.com">
+  <link rel="dns-prefetch" href="https://t0.gstatic.com">
+  <link rel="preload" as="image" type="image/webp" href="doc/tool-icons/overview-atlas.webp?v=5">
+  <link rel="preload" as="fetch" href="doc/tool-icons/overview-atlas.json?v=5" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/home-graph.css?v=11">
+</head>
+<body class="page-home-body">
+  <main class="visually-hidden">
+    <h1>freeuniversitytools</h1>
+    <p>Optional category map of 20,000+ free tools for students. Browse the map, or open the full list. No account required.</p>
+    <nav aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/tools/">All tools</a>
+      <a href="/about/">About</a>
+      <a href="/why/">Why</a>
+      <a href="/issues/">Issues</a>
+      <a href="/policy/">Legal</a>
+    </nav>
+  </main>
+  <div class="graph-stage" id="graphStage" aria-hidden="true">
+    <canvas id="graphCanvas"></canvas>
+  </div>
+
+  <header class="header header--graph home-header" id="header">
+    <div class="header-inner">
+      <button
+        class="menu-toggle graph-menu-btn"
+        id="menuToggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span class="menu-toggle-label">Menu</span>
+        <svg class="menu-toggle-icon" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+          <path class="menu-toggle-bars" d="M3 5.5h12M3 9h12M3 12.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path class="menu-toggle-close" d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <nav class="nav site-menu" id="mainNav" aria-hidden="true">
+        <div class="site-menu-links">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/graph.html" class="nav-link" aria-current="page">Graph</a>
+          <a href="/tools/" class="nav-link">Tools</a>
+          <a href="/about/" class="nav-link">About</a>
+          <a href="/why/" class="nav-link">Why</a>
+          <a href="/issues/" class="nav-link">Issues</a>
+          <a href="/policy/" class="nav-link">Legal</a>
+          <a
+            href="https://github.com/Delexoo/freeuniversitytools"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link"
+          >GitHub</a>
+          <a
+            href="https://buy.stripe.com/9B63cu3RE2ouaKgcHLcjS00"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link"
+          >Donate</a>
+          <button type="button" class="nav-link" id="menuInstallAppBtn" data-menu-install>Install app</button>
+        </div>
+        <a class="nav-link nav-updated" data-updated href="https://github.com/Delexoo/freeuniversitytools" target="_blank" rel="noopener noreferrer">Last updated: …</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="graph-search" id="graphSearchWrap">
+    <form class="graph-search-form" id="homeSearchForm" role="search" action="#">
+      <label class="visually-hidden" for="homeSearch">Search tools</label>
+      <input
+        id="homeSearch"
+        class="graph-search-input"
+        type="search"
+        placeholder="Search tools…"
+        aria-label="Search tools"
+        autocomplete="off"
+        enterkeyhint="search"
+        spellcheck="false"
+      >
+    </form>
+    <p class="graph-hint" id="graphHint" aria-live="polite" aria-busy="true"><span class="graph-hint-count is-loading" aria-label="Loading tools"><span class="graph-hint-dots" aria-hidden="true"><i></i><i></i><i></i></span></span><a class="graph-hint-link" href="/tools/">View all tools</a></p>
+  </div>
+
+  <div class="graph-controls" id="graphControls">
+    <div
+      class="graph-filters-panel"
+      id="graphFiltersPanel"
+      role="group"
+      aria-label="Graph filters"
+    >
+      <label class="graph-tools-toggle" for="graphFilterAi">
+        <span class="graph-tools-switch">
+          <input
+            type="checkbox"
+            id="graphFilterAi"
+            role="switch"
+            aria-checked="false"
+            data-kind="ai"
+            aria-label="Only AI tools"
+          >
+          <span class="graph-tools-switch-track" aria-hidden="true"></span>
+        </span>
+        <span class="graph-tools-toggle-label">Only AI</span>
+      </label>
+      <label class="graph-tools-toggle" for="graphFilterGithub">
+        <span class="graph-tools-switch">
+          <input
+            type="checkbox"
+            id="graphFilterGithub"
+            role="switch"
+            aria-checked="false"
+            data-kind="github"
+            aria-label="Only GitHub repos"
+          >
+          <span class="graph-tools-switch-track" aria-hidden="true"></span>
+        </span>
+        <span class="graph-tools-toggle-label">Only GitHub Repos</span>
+      </label>
+      <label class="graph-tools-toggle" for="graphFilterWebsite">
+        <span class="graph-tools-switch">
+          <input
+            type="checkbox"
+            id="graphFilterWebsite"
+            role="switch"
+            aria-checked="false"
+            data-kind="website"
+            aria-label="Only websites"
+          >
+          <span class="graph-tools-switch-track" aria-hidden="true"></span>
+        </span>
+        <span class="graph-tools-toggle-label">Only websites</span>
+      </label>
+      <label class="graph-tools-toggle" for="graphFilterPaid">
+        <span class="graph-tools-switch">
+          <input
+            type="checkbox"
+            id="graphFilterPaid"
+            role="switch"
+            aria-checked="false"
+            data-price="paid"
+            aria-label="Only paid tools"
+          >
+          <span class="graph-tools-switch-track" aria-hidden="true"></span>
+        </span>
+        <span class="graph-tools-toggle-label">Only paid</span>
+      </label>
+      <label class="graph-tools-toggle" for="graphToolsToggle">
+        <span class="graph-tools-switch">
+          <input
+            type="checkbox"
+            id="graphToolsToggle"
+            role="switch"
+            aria-checked="false"
+            aria-label="Hide tools until you open a category or search"
+          >
+          <span class="graph-tools-switch-track" aria-hidden="true"></span>
+        </span>
+        <span class="graph-tools-toggle-label">Hide tools</span>
+      </label>
+      <label class="graph-tools-toggle" for="graphIconsToggle">
+        <span class="graph-tools-switch">
+          <input
+            type="checkbox"
+            id="graphIconsToggle"
+            role="switch"
+            aria-checked="false"
+            aria-label="Disable tool icons on the graph"
+          >
+          <span class="graph-tools-switch-track" aria-hidden="true"></span>
+        </span>
+        <span class="graph-tools-toggle-label">Disable icons</span>
+      </label>
+    </div>
+    <button
+      type="button"
+      class="graph-filters-btn"
+      id="graphFiltersBtn"
+      aria-expanded="false"
+      aria-controls="graphFiltersPanel"
+    >
+      <span class="graph-filters-btn-label">Filters</span>
+      <span class="graph-filters-btn-count is-hidden" id="graphFiltersCount" aria-hidden="true">0</span>
+      <svg class="graph-filters-btn-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <path d="M3 4.5L6 7.5L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <aside class="graph-cat-info is-hidden" id="graphCatInfo" aria-live="polite" aria-hidden="true">
+    <button type="button" class="graph-cat-back" id="graphCatBack" aria-label="Back to overview">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M10 3.5L5.5 8L10 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="graph-cat-info-copy">
+      <h2 class="graph-cat-info-title" id="graphCatInfoTitle"></h2>
+      <p class="graph-cat-info-blurb" id="graphCatInfoBlurb"></p>
+      <div class="graph-cat-info-ranks" id="graphCatInfoTags"></div>
+    </div>
+  </aside>
+
+  <div class="graph-tool-tip is-hidden" id="graphToolTip" role="tooltip" aria-hidden="true">
+    <p class="graph-tool-tip-title" id="graphToolTipTitle"></p>
+    <p class="graph-tool-tip-desc" id="graphToolTipDesc"></p>
+    <p class="graph-tool-tip-about" id="graphToolTipAbout" hidden></p>
+    <div class="graph-tool-tip-tags" id="graphToolTipTags"></div>
+  </div>
+
+  <div class="graph-focus-hint is-hidden" id="graphFocusHint" aria-hidden="true">
+    <button type="button" class="graph-back-btn" id="graphBackBtn" aria-label="Back to overview">Back</button>
+    <span class="graph-focus-hint-text" id="graphFocusHintText">Hold Esc to go back</span>
+    <div class="graph-esc-ring" id="graphEscRing" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true">
+        <circle class="graph-esc-ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"/>
+        <circle class="graph-esc-ring-progress" id="graphEscRingProgress" cx="20" cy="20" r="16" fill="none" stroke-width="3" transform="rotate(-90 20 20)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="visually-hidden" id="graphAnnounce" aria-live="polite"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script defer src="js/common.js?v=5"></script>
+  <script defer src="js/home-graph.js?v=159"></script>
+</body>
+</html>

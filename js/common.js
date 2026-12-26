@@ -297,19 +297,8 @@ function mountViewCount() {
   }
 })();
 
-// On phones, logo → tools list; Home → map (?graph=1 skips the / redirect).
-(function preferToolsHomeOnMobile() {
-  const mobile =
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(max-width: 768px)").matches;
-  if (!mobile) return;
-  document.querySelectorAll('a[href="/"], a[href="/index.html"]').forEach((a) => {
-    const toTools =
-      a.classList.contains("logo") ||
-      a.getAttribute("aria-label") === "freeuniversitytools home";
-    a.setAttribute("href", toTools ? "/tools/" : "/?graph=1");
-  });
-})();
+// Home is the simple landing page; the map lives on graph.html.
+
 
 // Full-screen hamburger menu
 (function setupSiteMenu() {
@@ -497,6 +486,53 @@ function mountViewCount() {
   document.addEventListener("click", (e) => {
     if (e.target.closest("#menuToggle, #mobileMenuToggle")) loadCommit();
   });
+})();
+
+(function () {
+  const nav = document.querySelector(".page-nav");
+  const stack = document.querySelector(".page-nav-stack");
+  const menu = document.getElementById("pageMenu");
+  const openBtn = document.getElementById("pageMenuBtn");
+  const closeBtn = document.getElementById("pageMenuClose");
+  if (!nav || !stack || !menu || !openBtn || !closeBtn) return;
+
+  const mobileQuery = window.matchMedia("(max-width: 760px)");
+
+  function setMenuOpen(open) {
+    const next = mobileQuery.matches && open;
+    menu.hidden = !next;
+    document.body.classList.toggle("page-menu-open", next);
+    openBtn.setAttribute("aria-expanded", next ? "true" : "false");
+    openBtn.setAttribute("aria-label", next ? "Close menu" : "Open menu");
+    if (next) closeBtn.focus();
+    else if (document.activeElement === closeBtn || menu.contains(document.activeElement)) openBtn.focus();
+  }
+
+  function syncMenuPlacement() {
+    if (mobileQuery.matches) {
+      if (stack.parentElement !== menu) menu.appendChild(stack);
+      return;
+    }
+    if (stack.parentElement !== nav) nav.appendChild(stack);
+    setMenuOpen(false);
+  }
+
+  openBtn.addEventListener("click", () => {
+    setMenuOpen(menu.hidden);
+  });
+  closeBtn.addEventListener("click", () => setMenuOpen(false));
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a, [data-menu-install]")) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) setMenuOpen(false);
+  });
+  if (typeof mobileQuery.addEventListener === "function") {
+    mobileQuery.addEventListener("change", syncMenuPlacement);
+  } else if (typeof mobileQuery.addListener === "function") {
+    mobileQuery.addListener(syncMenuPlacement);
+  }
+  syncMenuPlacement();
 })();
 
 // Header scroll effect (passive + rAF for lighter scroll work)

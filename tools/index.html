@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="page-site">
+<html lang="en" class="page-site page-pills">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -42,54 +42,36 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/doc/favicon-32.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;family=Sora:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/nav.css">
     <link rel="stylesheet" href="/css/site-pages.css">
+    <link rel="stylesheet" href="/css/pills.css?v=15">
     <link rel="stylesheet" href="/css/graph/controls.css">
   </head>
-  <body class="page-site-body">
-    <header class="header header--site" id="header">
+  <body class="page-site-body page-pills">
+    <header class="header header--pills" id="header">
       <div class="header-inner">
-        <a href="/" class="logo" aria-label="freeuniversitytools home">
-          <span class="logo-free">free</span><span class="logo-university">university</span><span class="logo-tools">tools</span>
-        </a>
-        <button
-          class="menu-toggle"
-          id="menuToggle"
-          type="button"
-          aria-label="Open menu"
-          aria-expanded="false"
-          aria-controls="mainNav"
-        >
-          <span class="menu-toggle-label">Menu</span>
-          <svg class="menu-toggle-icon" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
-            <path class="menu-toggle-bars" d="M3 5.5h12M3 9h12M3 12.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <path class="menu-toggle-close" d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <nav class="nav site-menu" id="mainNav" aria-hidden="true">
-          <div class="site-menu-links">
-            <a href="/" class="nav-link">Home</a>
-            <a href="/tools/" class="nav-link" aria-current="page">Tools</a>
-            <a href="/about/" class="nav-link">About</a>
-            <a href="/issues/" class="nav-link">Issues</a>
-            <a href="/policy/" class="nav-link">Legal</a>
-            <a
-              href="https://github.com/Delexoo/freeuniversitytools"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="nav-link"
-            >GitHub</a>
-            <a
-              href="https://buy.stripe.com/9B63cu3RE2ouaKgcHLcjS00"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="nav-link"
-            >Donate</a>
-            <button type="button" class="nav-link" id="menuInstallAppBtn" data-menu-install>Install app</button>
+        <nav class="page-nav" aria-label="Pages">
+          <div class="page-pill-nav">
+            <a class="page-pill" href="/">Home</a>
+            <a class="page-pill" href="/graph.html">Graph</a>
+            <a class="page-pill" href="/tools/" aria-current="page">Tools</a>
+            <a class="page-pill" href="/about/">About</a>
+            <a class="page-pill" href="/why/">Why</a>
           </div>
-          <a class="nav-link nav-updated" data-updated href="https://github.com/Delexoo/freeuniversitytools" target="_blank" rel="noopener noreferrer">Last updated: …</a>
+          <div class="page-nav-stack">
+            <div class="page-pill-nav">
+              <a class="page-pill" href="/issues/">Issues</a>
+              <a class="page-pill" href="/policy/">Legal</a>
+              <a class="page-pill" href="https://github.com/Delexoo/freeuniversitytools" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="page-pill" href="https://buy.stripe.com/9B63cu3RE2ouaKgcHLcjS00" target="_blank" rel="noopener noreferrer">Donate</a>
+              <button type="button" class="page-pill" id="menuInstallAppBtn" data-menu-install>Install app</button>
+            </div>
+          </div>
+          <button type="button" class="page-menu-btn" id="pageMenuBtn" aria-expanded="false" aria-controls="pageMenu" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
         </nav>
       </div>
     </header>
@@ -119,6 +101,46 @@
         <nav aria-label="Tool categories">
           <ul>
             <li><a href="/tools/#must-try">Must Try!</a></li>
+            <li><a href="/tools/#courses">Course</a></li>
+            <li><a href="/tools/#free-movies">Free Movies</a></li>
+            <li><a href="/tools/#free-books">Free Books</a></li>
+            <li><a href="/tools/#pdf">PDF Tools</a></li>
+            <li><a href="/tools/#video">Video Converters</a></li>
+            <li><a href="/tools/#gif-converters">GIF Converters</a></li>
+            <li><a href="/tools/#compressors">Compressors</a></li>
+            <li><a href="/tools/#vpn">VPN</a></li>
+            <li><a href="/tools/#notepad">Notepad</a></li>
+            <li><a href="/tools/#todo-list">Todo List</a></li>
+            <li><a href="/tools/#cloud">Cloud</a></li>
+            <li><a href="/tools/#music">Music</a></li>
+            <li><a href="/tools/#study">Study</a></li>
+            <li><a href="/tools/#textbooks">Textbooks</a></li>
+            <li><a href="/tools/#image">Image Tools</a></li>
+            <li><a href="/tools/#audio">Audio Converters</a></li>
+            <li><a href="/tools/#writing">Writing</a></li>
+            <li><a href="/tools/#citations">Citations</a></li>
+            <li><a href="/tools/#translation">Translation Tools</a></li>
+            <li><a href="/tools/#mathematics">Mathematics Tools</a></li>
+            <li><a href="/tools/#research">Research Tools</a></li>
+            <li><a href="/tools/#productivity">Productivity</a></li>
+            <li><a href="/tools/#presentation">Presentation Tools</a></li>
+            <li><a href="/tools/#spreadsheets">Spreadsheets</a></li>
+            <li><a href="/tools/#resume">Resume</a></li>
+            <li><a href="/tools/#file-sharing">File Sharing</a></li>
+            <li><a href="/tools/#screen-recording">Screen Recording</a></li>
+            <li><a href="/tools/#all-in-one-tools">All-in-One Online Tools</a></li>
+            <li><a href="/tools/#utilities">Utilities</a></li>
+            <li><a href="/tools/#email">Email Tools</a></li>
+            <li><a href="/tools/#scholarships">Scholarships</a></li>
+            <li><a href="/tools/#student-discounts">Student Discounts</a></li>
+            <li><a href="/tools/#focus">Focus</a></li>
+            <li><a href="/tools/#diagrams">Diagrams</a></li>
+            <li><a href="/tools/#mind-mapping">Mind Mapping</a></li>
+            <li><a href="/tools/#markdown-tools">Markdown Editors</a></li>
+            <li><a href="/tools/#language-learning">Language Learning</a></li>
+            <li><a href="/tools/#english">English</a></li>
+            <li><a href="/tools/#typing-practice">Typing Practice</a></li>
+            <li><a href="/tools/#budgeting">Budgeting</a></li>
             <li><a href="/tools/#ai">All-IN-One (AI)</a></li>
             <li><a href="/tools/#generative-ai">Generative AI</a></li>
             <li><a href="/tools/#local-ai">Local AI Models</a></li>
@@ -127,15 +149,7 @@
             <li><a href="/tools/#ai-browser">AI Browser</a></li>
             <li><a href="/tools/#ai-agents">AI Agents</a></li>
             <li><a href="/tools/#ai-flows">AI Flows</a></li>
-            <li><a href="/tools/#study">Study</a></li>
-            <li><a href="/tools/#courses">Course</a></li>
-            <li><a href="/tools/#language-learning">Language Learning</a></li>
-            <li><a href="/tools/#english">English</a></li>
             <li><a href="/tools/#science">Science</a></li>
-            <li><a href="/tools/#mathematics">Mathematics Tools</a></li>
-            <li><a href="/tools/#research">Research Tools</a></li>
-            <li><a href="/tools/#writing">Writing</a></li>
-            <li><a href="/tools/#citations">Citations</a></li>
             <li><a href="/tools/#programming">Code Learning</a></li>
             <li><a href="/tools/#programming-ai">Programming AI Tools</a></li>
             <li><a href="/tools/#code-editors">Online Code Editors</a></li>
@@ -153,48 +167,25 @@
             <li><a href="/tools/#templates">Templates</a></li>
             <li><a href="/tools/#gradients">Gradients</a></li>
             <li><a href="/tools/#css-generators">CSS Generators</a></li>
-            <li><a href="/tools/#pdf">PDF Tools</a></li>
-            <li><a href="/tools/#image">Image Tools</a></li>
-            <li><a href="/tools/#video">Video Converters</a></li>
-            <li><a href="/tools/#audio">Audio Converters</a></li>
-            <li><a href="/tools/#gif-converters">GIF Converters</a></li>
-            <li><a href="/tools/#compressors">Compressors</a></li>
             <li><a href="/tools/#security">Security</a></li>
-            <li><a href="/tools/#vpn">VPN</a></li>
             <li><a href="/tools/#privacy-tools">Privacy Tools</a></li>
             <li><a href="/tools/#cybersecurity">Cybersecurity Learning</a></li>
-            <li><a href="/tools/#productivity">Productivity</a></li>
-            <li><a href="/tools/#focus">Focus</a></li>
             <li><a href="/tools/#time-tracking">Time Tracking</a></li>
-            <li><a href="/tools/#todo-list">Todo List</a></li>
-            <li><a href="/tools/#notepad">Notepad</a></li>
             <li><a href="/tools/#bookmarks">Bookmarks</a></li>
             <li><a href="/tools/#rss">RSS</a></li>
             <li><a href="/tools/#scheduling">Scheduling</a></li>
-            <li><a href="/tools/#presentation">Presentation Tools</a></li>
-            <li><a href="/tools/#spreadsheets">Spreadsheets</a></li>
             <li><a href="/tools/#data-tools">Data Tools</a></li>
             <li><a href="/tools/#data-science">Data Science</a></li>
-            <li><a href="/tools/#diagrams">Diagrams</a></li>
             <li><a href="/tools/#flowcharts">Flowcharts</a></li>
-            <li><a href="/tools/#mind-mapping">Mind Mapping</a></li>
             <li><a href="/tools/#online-whiteboard">Online Whiteboard</a></li>
-            <li><a href="/tools/#resume">Resume</a></li>
             <li><a href="/tools/#career">Career</a></li>
             <li><a href="/tools/#remote-jobs">Remote Jobs</a></li>
             <li><a href="/tools/#internships">Internships</a></li>
-            <li><a href="/tools/#scholarships">Scholarships</a></li>
             <li><a href="/tools/#financial-aid">Financial Aid</a></li>
-            <li><a href="/tools/#student-discounts">Student Discounts</a></li>
-            <li><a href="/tools/#email">Email Tools</a></li>
             <li><a href="/tools/#email-marketing">Email Marketing</a></li>
-            <li><a href="/tools/#file-sharing">File Sharing</a></li>
-            <li><a href="/tools/#cloud">Cloud</a></li>
             <li><a href="/tools/#backup">Backup</a></li>
-            <li><a href="/tools/#music">Music</a></li>
             <li><a href="/tools/#podcasts">Podcasts</a></li>
             <li><a href="/tools/#music-production">Music Production</a></li>
-            <li><a href="/tools/#screen-recording">Screen Recording</a></li>
             <li><a href="/tools/#browser-extensions">Browser Extensions</a></li>
             <li><a href="/tools/#api-clients">API Clients</a></li>
             <li><a href="/tools/#api-platforms">API Platforms</a></li>
@@ -214,10 +205,7 @@
             <li><a href="/tools/#latex">LaTeX</a></li>
             <li><a href="/tools/#cheat-sheets">Cheat Sheets</a></li>
             <li><a href="/tools/#dev-docs">Dev Docs</a></li>
-            <li><a href="/tools/#markdown-tools">Markdown Editors</a></li>
-            <li><a href="/tools/#translation">Translation Tools</a></li>
             <li><a href="/tools/#accessibility">Accessibility Tools</a></li>
-            <li><a href="/tools/#typing-practice">Typing Practice</a></li>
             <li><a href="/tools/#3d">3D</a></li>
             <li><a href="/tools/#animation">Animation</a></li>
             <li><a href="/tools/#maps">Maps</a></li>
@@ -230,7 +218,6 @@
             <li><a href="/tools/#creator-tools">Creator Tools</a></li>
             <li><a href="/tools/#browser-games">Browser Games</a></li>
             <li><a href="/tools/#finance">Finance</a></li>
-            <li><a href="/tools/#budgeting">Budgeting</a></li>
             <li><a href="/tools/#wellness">Wellness</a></li>
             <li><a href="/tools/#health-fitness">Health &amp; Fitness</a></li>
             <li><a href="/tools/#automation">Automation Tools</a></li>
@@ -238,10 +225,7 @@
             <li><a href="/tools/#events">Events</a></li>
             <li><a href="/tools/#tech-communities">Tech Communities</a></li>
             <li><a href="/tools/#open-source">Open Source Discovery</a></li>
-            <li><a href="/tools/#free-books">Free Books</a></li>
-            <li><a href="/tools/#textbooks">Textbooks</a></li>
             <li><a href="/tools/#immersive-reader">Immersive Reader</a></li>
-            <li><a href="/tools/#free-movies">Free Movies</a></li>
             <li><a href="/tools/#live-streaming">Live Streaming</a></li>
             <li><a href="/tools/#free-stuff">Free Stuff</a></li>
             <li><a href="/tools/#stock-photos">Stock Photos</a></li>
@@ -251,8 +235,6 @@
             <li><a href="/tools/#geography">Geography</a></li>
             <li><a href="/tools/#history">History</a></li>
             <li><a href="/tools/#journaling">Journaling</a></li>
-            <li><a href="/tools/#all-in-one-tools">All-in-One Online Tools</a></li>
-            <li><a href="/tools/#utilities">Utilities</a></li>
             <li><a href="/tools/#github-powerhouses">GitHub Powerhouses</a></li>
             <li><a href="/tools/#osint-tools">Research Toolkit</a></li>
             <li><a href="/tools/#osint-ai-tools">AI Research Tools</a></li>
@@ -436,13 +418,23 @@
     <footer class="site-foot">
       <a href="/">Home</a>
       <a href="/about/">About</a>
+      <a href="/why/">Why</a>
       <a href="/issues/">Issues</a>
       <a href="/policy/">Legal</a>
       <a href="https://buy.stripe.com/9B63cu3RE2ouaKgcHLcjS00" target="_blank" rel="noopener noreferrer">Donate</a>
       <span>© 2026</span>
     </footer>
 
+    <div class="page-menu" id="pageMenu" hidden>
+      <button type="button" class="page-menu-close" id="pageMenuClose" aria-label="Close menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="page-nav-meta">
+      <a data-updated href="https://github.com/Delexoo/freeuniversitytools" target="_blank" rel="noopener noreferrer">Last updated: …</a>
+    </div>
+
     <script defer src="/js/tools-list.js"></script>
-    <script defer src="/js/common.js?v=4"></script>
+    <script defer src="/js/common.js?v=6"></script>
   </body>
 </html>

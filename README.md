@@ -17,7 +17,7 @@
 
 ## Overview
 
-**freeuniversitytools** helps students find useful software without digging through endless lists. Browse an [interactive category map](https://freeuniversitytools.com/) on the home page, or search the full [tools index](https://freeuniversitytools.com/tools/). Search, filters, and sorting run in the browser. Each listing links to the original site or repository — nothing is hosted here except the directory itself.
+**freeuniversitytools** helps students find useful software without digging through endless lists. Search the full [tools index](https://freeuniversitytools.com/tools/), or open the optional [category map](https://freeuniversitytools.com/graph.html). Search, filters, and sorting run in the browser. Each listing links to the original site or repository — nothing is hosted here except the directory itself.
 
 | | |
 | --- | --- |
@@ -39,8 +39,9 @@
 
 | Page | Description |
 | --- | --- |
-| [Home](https://freeuniversitytools.com/) | Category graph and search (use `?graph=1` on mobile for the map) |
+| [Home](https://freeuniversitytools.com/) | Simple landing page |
 | [Tools](https://freeuniversitytools.com/tools/) | Searchable list with filters |
+| [Graph](https://freeuniversitytools.com/graph.html) | Optional category map and search |
 | [About](https://freeuniversitytools.com/about/) | Curation, scope, and how to help |
 | [Issues](https://freeuniversitytools.com/issues/) | Report problems or suggest tools (routes to GitHub) |
 | [Legal](https://freeuniversitytools.com/policy/) | Terms, privacy, and disclaimer |

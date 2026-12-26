@@ -137,7 +137,7 @@
 }
 
 /* Legacy bare <main> pages (not home / not site-pages) */
-main:not(.main-content):not(.home-main):not(.site-main) {
+main:not(.main-content):not(.home-main):not(.site-main):not(.plain-main) {
   max-width: var(--narrow-max);
   margin: 0 auto;
   padding: var(--page-top) max(var(--gutter), env(safe-area-inset-left, 0px))

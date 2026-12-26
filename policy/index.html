@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="page-site">
+<html lang="en" class="page-site page-pills">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -41,53 +41,35 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/doc/favicon-32.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;family=Sora:wght@500;600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/nav.css">
     <link rel="stylesheet" href="/css/site-pages.css">
+    <link rel="stylesheet" href="/css/pills.css?v=15">
   </head>
-  <body class="page-site-body">
-    <header class="header header--site" id="header">
+  <body class="page-site-body page-pills">
+    <header class="header header--pills" id="header">
       <div class="header-inner">
-        <a href="/" class="logo" aria-label="freeuniversitytools home">
-          <span class="logo-free">free</span><span class="logo-university">university</span><span class="logo-tools">tools</span>
-        </a>
-        <button
-          class="menu-toggle"
-          id="menuToggle"
-          type="button"
-          aria-label="Open menu"
-          aria-expanded="false"
-          aria-controls="mainNav"
-        >
-          <span class="menu-toggle-label">Menu</span>
-          <svg class="menu-toggle-icon" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
-            <path class="menu-toggle-bars" d="M3 5.5h12M3 9h12M3 12.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <path class="menu-toggle-close" d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <nav class="nav site-menu" id="mainNav" aria-hidden="true">
-          <div class="site-menu-links">
-            <a href="/" class="nav-link">Home</a>
-            <a href="/tools/" class="nav-link">Tools</a>
-            <a href="/about/" class="nav-link">About</a>
-            <a href="/issues/" class="nav-link">Issues</a>
-            <a href="/policy/" class="nav-link" aria-current="page">Legal</a>
-            <a
-              href="https://github.com/Delexoo/freeuniversitytools"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="nav-link"
-            >GitHub</a>
-            <a
-              href="https://buy.stripe.com/9B63cu3RE2ouaKgcHLcjS00"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="nav-link"
-            >Donate</a>
-            <button type="button" class="nav-link" id="menuInstallAppBtn" data-menu-install>Install app</button>
+        <nav class="page-nav" aria-label="Pages">
+          <div class="page-pill-nav">
+            <a class="page-pill" href="/">Home</a>
+            <a class="page-pill" href="/graph.html">Graph</a>
+            <a class="page-pill" href="/tools/">Tools</a>
+            <a class="page-pill" href="/about/">About</a>
+            <a class="page-pill" href="/why/">Why</a>
           </div>
-          <a class="nav-link nav-updated" data-updated href="https://github.com/Delexoo/freeuniversitytools" target="_blank" rel="noopener noreferrer">Last updated: …</a>
+          <div class="page-nav-stack">
+            <div class="page-pill-nav">
+              <a class="page-pill" href="/issues/">Issues</a>
+              <a class="page-pill" href="/policy/" aria-current="page">Legal</a>
+              <a class="page-pill" href="https://github.com/Delexoo/freeuniversitytools" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="page-pill" href="https://buy.stripe.com/9B63cu3RE2ouaKgcHLcjS00" target="_blank" rel="noopener noreferrer">Donate</a>
+              <button type="button" class="page-pill" id="menuInstallAppBtn" data-menu-install>Install app</button>
+            </div>
+          </div>
+          <button type="button" class="page-menu-btn" id="pageMenuBtn" aria-expanded="false" aria-controls="pageMenu" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
         </nav>
       </div>
     </header>
@@ -102,7 +84,7 @@
 
       <aside class="site-callout" role="note">
         <p>
-          freeuniversitytools is a <strong>student-made directory</strong>. The home page is a map of categories and tools. We do not host, run, or control the tools, sites, or GitHub repositories we link to. Opening one takes you to that third party.
+          freeuniversitytools is a <strong>student-made directory</strong>. The optional graph page is a map of categories and tools. We do not host, run, or control the tools, sites, or GitHub repositories we link to. Opening one takes you to that third party.
         </p>
         <p>
           There is <strong>no account</strong>. Search and filters run in your browser. We do not sell personal information and we do not run ads.
@@ -256,7 +238,7 @@
       <section class="site-block" id="privacy-fonts-icons">
         <h2 class="site-heading">Fonts and icons</h2>
         <p>
-          Pages load the Sora typeface from Google Fonts (<span>fonts.googleapis.com</span> and <span>fonts.gstatic.com</span>). Google receives that request, which can include your IP address. See
+          Pages load the Inter and Sora typefaces from Google Fonts (<span>fonts.googleapis.com</span> and <span>fonts.gstatic.com</span>). Google receives that request, which can include your IP address. See
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.
         </p>
         <p>
@@ -348,11 +330,21 @@
       <a href="/">Home</a>
       <a href="/tools/">Tools</a>
       <a href="/about/">About</a>
+      <a href="/why/">Why</a>
       <a href="/issues/">Issues</a>
       <a href="https://buy.stripe.com/9B63cu3RE2ouaKgcHLcjS00" target="_blank" rel="noopener noreferrer">Donate</a>
       <span>© 2026</span>
     </footer>
 
-    <script defer src="/js/common.js?v=4"></script>
+    <div class="page-menu" id="pageMenu" hidden>
+      <button type="button" class="page-menu-close" id="pageMenuClose" aria-label="Close menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="page-nav-meta">
+      <a data-updated href="https://github.com/Delexoo/freeuniversitytools" target="_blank" rel="noopener noreferrer">Last updated: …</a>
+    </div>
+
+    <script defer src="/js/common.js?v=6"></script>
   </body>
 </html>

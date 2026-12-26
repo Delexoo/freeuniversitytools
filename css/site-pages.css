@@ -822,6 +822,57 @@
   }
 }
 
+.page-plain-body {
+  min-height: 100dvh;
+  background: #ffffff;
+}
+
+.page-plain main.plain-main {
+  position: fixed !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 80px 28px !important;
+  box-sizing: border-box !important;
+  pointer-events: none;
+}
+
+.page-plain .plain-line,
+.page-plain .plain-line a {
+  pointer-events: auto;
+}
+
+.page-plain .plain-line {
+  margin: 0;
+  max-width: 16em;
+  color: #111111;
+  font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(24px, 3.6vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.22;
+  text-align: center;
+}
+
+.page-plain .plain-line a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-plain .plain-line a:hover {
+  color: #71717a;
+}
+
+.page-plain .plain-line a:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 @media (max-width: 640px) {
   .site-main {
     padding: calc(var(--header-h, 52px) + 36px) 20px 56px;
