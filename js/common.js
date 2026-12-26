@@ -24,6 +24,7 @@ function mountViewCount() {
   }
 
   document.querySelectorAll("[data-updated]").forEach((btn) => {
+    if (btn.closest(".legal-meta")) return;
     const parent = btn.parentElement;
     if (!parent || parent.querySelector("[data-view-count]")) return;
     const line = document.createElement("p");
@@ -64,12 +65,12 @@ function mountViewCount() {
       : "js/common.js";
   const inSubfolder = scriptSrc.includes("../");
   const root = inSubfolder ? "../" : "";
-  const policyHref = root + "policy.html";
+  const policyHref = root + "legal.html";
   const manifestHref = root + "manifest.webmanifest";
   const iconHref = root + "doc/FreeUniversityTools.webp";
   const swHref = root + "sw.js";
 
-  const onPolicyPage = /policy\.html$/i.test(window.location.pathname);
+  const onPolicyPage = /(policy|legal)\.html$/i.test(window.location.pathname);
   if (onPolicyPage) return;
 
   // PWA head tags (once per page)
@@ -297,7 +298,7 @@ function mountViewCount() {
   }
 })();
 
-// Home is the simple landing page; the map lives on graph.html.
+// Home is the simple landing page; the map lives on legacy.html.
 
 
 // Full-screen hamburger menu
@@ -497,15 +498,48 @@ function mountViewCount() {
   if (!nav || !stack || !menu || !openBtn || !closeBtn) return;
 
   const mobileQuery = window.matchMedia("(max-width: 760px)");
+  let closeTimer = 0;
+
+  function pinMenuBtn(pin) {
+    if (!pin) {
+      openBtn.style.position = "";
+      openBtn.style.top = "";
+      openBtn.style.left = "";
+      openBtn.style.zIndex = "";
+      return;
+    }
+    const rect = openBtn.getBoundingClientRect();
+    openBtn.style.position = "fixed";
+    openBtn.style.top = rect.top + "px";
+    openBtn.style.left = rect.left + "px";
+    openBtn.style.zIndex = "70";
+  }
 
   function setMenuOpen(open) {
     const next = mobileQuery.matches && open;
-    menu.hidden = !next;
-    document.body.classList.toggle("page-menu-open", next);
-    openBtn.setAttribute("aria-expanded", next ? "true" : "false");
-    openBtn.setAttribute("aria-label", next ? "Close menu" : "Open menu");
-    if (next) closeBtn.focus();
-    else if (document.activeElement === closeBtn || menu.contains(document.activeElement)) openBtn.focus();
+    window.clearTimeout(closeTimer);
+    if (next) {
+      pinMenuBtn(true);
+      menu.hidden = false;
+      menu.setAttribute("aria-hidden", "false");
+      void menu.offsetWidth;
+      menu.classList.add("is-open");
+      document.body.classList.add("page-menu-open");
+      openBtn.setAttribute("aria-expanded", "true");
+      openBtn.setAttribute("aria-label", "Close menu");
+      return;
+    }
+    menu.classList.remove("is-open");
+    document.body.classList.remove("page-menu-open");
+    openBtn.setAttribute("aria-expanded", "false");
+    openBtn.setAttribute("aria-label", "Open menu");
+    if (menu.contains(document.activeElement)) openBtn.focus();
+    closeTimer = window.setTimeout(() => {
+      if (document.body.classList.contains("page-menu-open")) return;
+      menu.hidden = true;
+      menu.setAttribute("aria-hidden", "true");
+      pinMenuBtn(false);
+    }, 340);
   }
 
   function syncMenuPlacement() {
@@ -518,20 +552,25 @@ function mountViewCount() {
   }
 
   openBtn.addEventListener("click", () => {
-    setMenuOpen(menu.hidden);
+    setMenuOpen(!document.body.classList.contains("page-menu-open"));
   });
   closeBtn.addEventListener("click", () => setMenuOpen(false));
   menu.addEventListener("click", (event) => {
     if (event.target.closest("a, [data-menu-install]")) setMenuOpen(false);
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !menu.hidden) setMenuOpen(false);
+    if (event.key === "Escape" && document.body.classList.contains("page-menu-open")) setMenuOpen(false);
   });
   if (typeof mobileQuery.addEventListener === "function") {
     mobileQuery.addEventListener("change", syncMenuPlacement);
   } else if (typeof mobileQuery.addListener === "function") {
     mobileQuery.addListener(syncMenuPlacement);
   }
+  window.addEventListener("resize", () => {
+    if (!document.body.classList.contains("page-menu-open")) return;
+    pinMenuBtn(false);
+    pinMenuBtn(true);
+  });
   syncMenuPlacement();
 })();
 

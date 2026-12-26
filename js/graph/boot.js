@@ -856,7 +856,7 @@
       // Frame the spread layout; living gravity keeps dots bumping near their homes
       defaultCamera({ animate: false });
       announce(
-        "Graph ready. " +
+        "Legacy ready. " +
           categories.length +
           " categories, " +
           (Array.isArray(tools) ? tools.length : 0) +

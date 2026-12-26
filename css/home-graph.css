@@ -1,5 +1,5 @@
 /* Home graph. Each section lives in css/graph/. */
-@import url("graph/stage.css");
+@import url("graph/stage.css?v=2");
 @import url("graph/search.css?v=6");
 @import url("graph/controls.css?v=2");
 @import url("graph/focus.css");

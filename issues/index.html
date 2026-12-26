@@ -41,11 +41,11 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/doc/favicon-32.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/site.css?v=3">
     <link rel="stylesheet" href="/css/nav.css">
-    <link rel="stylesheet" href="/css/site-pages.css?v=7">
-    <link rel="stylesheet" href="/css/pills.css?v=15">
+    <link rel="stylesheet" href="/css/site-pages.css?v=18">
+    <link rel="stylesheet" href="/css/pills.css?v=19">
   </head>
   <body class="page-site-body page-pills page-plain">
     <header class="header header--pills" id="header">
@@ -53,15 +53,12 @@
         <nav class="page-nav" aria-label="Pages">
           <div class="page-pill-nav">
             <a class="page-pill" href="/">Home</a>
-            <a class="page-pill" href="/graph.html">Graph</a>
-            <a class="page-pill" href="/tools/">Tools</a>
-            <a class="page-pill" href="/about/">About</a>
-            <a class="page-pill" href="/why/">Why</a>
+            <a class="page-pill" href="/issues/" aria-current="page">Issues</a>
+            <a class="page-pill" href="/legal/">Legal</a>
+            <a class="page-pill" href="/legacy.html">Legacy</a>
           </div>
           <div class="page-nav-stack">
             <div class="page-pill-nav">
-              <a class="page-pill" href="/issues/" aria-current="page">Issues</a>
-              <a class="page-pill" href="/policy/">Legal</a>
               <a class="page-pill" href="https://github.com/Delexoo/freeuniversitytools" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a class="page-pill" href="https://buy.stripe.com/9B63cu3RE2ouaKgcHLcjS00" target="_blank" rel="noopener noreferrer">Donate</a>
               <button type="button" class="page-pill" id="menuInstallAppBtn" data-menu-install>Install app</button>
@@ -76,7 +73,8 @@
 
     <main class="plain-main">
       <h1 class="plain-line">
-        <a href="https://github.com/Delexoo/freeuniversitytools/issues/new/choose" target="_blank" rel="noopener noreferrer">Report a problem or suggest a tool on GitHub.</a>
+        Report a problem or suggest a tool on
+        <span class="plain-line-end">GitHub. <a class="plain-browse" href="https://github.com/Delexoo/freeuniversitytools/issues/new/choose" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub issues">Open<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5.8 3.2 10.6 8 5.8 12.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
       </h1>
     </main>
 
@@ -86,6 +84,6 @@
       </button>
     </div>
 
-    <script defer src="/js/common.js?v=6"></script>
+    <script defer src="/js/common.js?v=10"></script>
   </body>
 </html>

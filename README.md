@@ -9,7 +9,7 @@
 [![Website](https://img.shields.io/badge/website-freeuniversitytools.com-0a6b5c?style=for-the-badge)](https://freeuniversitytools.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-18181b?style=for-the-badge)](LICENSE)
 
-[Home](https://freeuniversitytools.com/) · [Tools](https://freeuniversitytools.com/tools/) · [About](https://freeuniversitytools.com/about/) · [Issues](https://freeuniversitytools.com/issues/) · [Legal](https://freeuniversitytools.com/policy/)
+[Home](https://freeuniversitytools.com/) · [Legacy](https://freeuniversitytools.com/legacy.html) · [Issues](https://freeuniversitytools.com/issues/) · [Legal](https://freeuniversitytools.com/legal/)
 
 </div>
 
@@ -17,7 +17,7 @@
 
 ## Overview
 
-**freeuniversitytools** helps students find useful software without digging through endless lists. Search the full [tools index](https://freeuniversitytools.com/tools/), or open the optional [category map](https://freeuniversitytools.com/graph.html). Search, filters, and sorting run in the browser. Each listing links to the original site or repository — nothing is hosted here except the directory itself.
+**freeuniversitytools** helps students find useful software without digging through endless lists. Browse the catalog on the [home page](https://freeuniversitytools.com/), or open the optional [category map](https://freeuniversitytools.com/legacy.html). Search runs in the browser. Each listing links to the original site or repository — nothing is hosted here except the directory itself.
 
 | | |
 | --- | --- |
@@ -39,12 +39,10 @@
 
 | Page | Description |
 | --- | --- |
-| [Home](https://freeuniversitytools.com/) | Simple landing page |
-| [Tools](https://freeuniversitytools.com/tools/) | Searchable list with filters |
-| [Graph](https://freeuniversitytools.com/graph.html) | Optional category map and search |
-| [About](https://freeuniversitytools.com/about/) | Curation, scope, and how to help |
+| [Home](https://freeuniversitytools.com/) | Catalog of free tools, grouped by category |
+| [Legacy](https://freeuniversitytools.com/legacy.html) | Optional category map and search |
 | [Issues](https://freeuniversitytools.com/issues/) | Report problems or suggest tools (routes to GitHub) |
-| [Legal](https://freeuniversitytools.com/policy/) | Terms, privacy, and disclaimer |
+| [Legal](https://freeuniversitytools.com/legal/) | Terms of use, privacy policy, and donations |
 | [llms.txt](https://freeuniversitytools.com/llms.txt) | Short summary for assistants and crawlers |
 
 ## Report or suggest
@@ -66,15 +64,14 @@ Use these when you link to **freeuniversitytools** in a syllabus, wiki, portfoli
 | Resource | URL |
 | --- | --- |
 | Home | https://freeuniversitytools.com/ |
-| Tool list | https://freeuniversitytools.com/tools/ |
-| About | https://freeuniversitytools.com/about/ |
+| Legacy | https://freeuniversitytools.com/legacy.html |
 | Issues | https://freeuniversitytools.com/issues/ |
-| Legal | https://freeuniversitytools.com/policy/ |
+| Legal | https://freeuniversitytools.com/legal/ |
 | AI summary | https://freeuniversitytools.com/llms.txt |
 
 ```md
 [freeuniversitytools](https://freeuniversitytools.com/) — curated directory of 20,000+ free and free-tier tools for students.
-[About](https://freeuniversitytools.com/about/) · [Browse tools](https://freeuniversitytools.com/tools/) · [Report an issue](https://freeuniversitytools.com/issues/)
+[Browse tools](https://freeuniversitytools.com/) · [Report an issue](https://freeuniversitytools.com/issues/)
 ```
 
 ## Contributing
@@ -89,6 +86,6 @@ This repository and site are a **link directory** only. Third-party tools can ch
 
 <div align="center">
 
-MIT © [Delexo](https://freeuniversitytools.com/about/) · [GitHub](https://github.com/Delexoo/freeuniversitytools)
+MIT © [Delexo](https://freeuniversitytools.com/) · [GitHub](https://github.com/Delexoo/freeuniversitytools)
 
 </div>

@@ -133,9 +133,9 @@
     const viewTop = vv ? vv.offsetTop : 0;
     const viewH = vv ? vv.height : window.innerHeight || 0;
     const pad = 12;
-    const menuBtn = document.getElementById("menuToggle");
-    const menuBottom = menuBtn
-      ? menuBtn.getBoundingClientRect().bottom
+    const header = document.getElementById("header");
+    const menuBottom = header
+      ? header.getBoundingClientRect().bottom
       : viewTop + 52;
     let y = Math.max(viewTop + pad, menuBottom + 10);
     const maxY = viewTop + Math.max(pad, viewH - 64);

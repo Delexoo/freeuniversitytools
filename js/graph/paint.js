@@ -188,7 +188,7 @@
       !!focusedSlug ||
       !!searchQuery ||
       (!mobileTyping && transform.k >= 0.55);
-    const labelPx = (focusedSlug && !exitingFocus ? 22 : 19) / transform.k;
+    const labelPx = (focusedSlug && !exitingFocus ? 24 : 21) / transform.k;
     const viewPad = 48 / transform.k;
     const viewL = -transform.x / transform.k - viewPad;
     const viewT = -transform.y / transform.k - viewPad;

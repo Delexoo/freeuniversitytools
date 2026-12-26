@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script>
-      /* Old map URLs now live on graph.html */
+      /* Old map URLs now live on legacy.html */
       (function () {
         try {
           var hash = location.hash || "";
           var q = new URLSearchParams(location.search);
           if (hash.indexOf("#c/") === 0 || q.get("graph") === "1") {
-            location.replace("/graph.html" + hash);
+            location.replace("/legacy.html" + hash);
           }
         } catch (e) {}
       })();
@@ -47,7 +47,7 @@
       "publisher": {
         "@type": "Person",
         "name": "Delexo",
-        "url": "https://freeuniversitytools.com/about/",
+        "url": "https://freeuniversitytools.com/",
         "sameAs": ["https://github.com/Delexoo"]
       }
     }
@@ -63,26 +63,29 @@
     <link rel="icon" type="image/png" sizes="192x192" href="doc/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/site/dock.css">
-    <link rel="stylesheet" href="css/pills.css?v=15">
-    <link rel="stylesheet" href="css/landing.css?v=45">
+    <link rel="stylesheet" href="css/pills.css?v=19">
+    <link rel="stylesheet" href="css/landing.css?v=75">
   </head>
   <body class="page-landing-body page-pills landing-toc-collapsed">
+    <script>
+      document.documentElement.classList.add("landing-intro-pending");
+      window.setTimeout(function () {
+        document.documentElement.classList.remove("landing-intro-pending");
+      }, 3200);
+    </script>
     <header class="header header--pills" id="header">
       <div class="header-inner">
         <nav class="page-nav" aria-label="Pages">
           <div class="page-pill-nav">
             <a class="page-pill" href="/" aria-current="page">Home</a>
-            <a class="page-pill" href="/graph.html">Graph</a>
-            <a class="page-pill" href="/tools/">Tools</a>
-            <a class="page-pill" href="/about/">About</a>
-            <a class="page-pill" href="/why/">Why</a>
+            <a class="page-pill" href="/issues/">Issues</a>
+            <a class="page-pill" href="/legal/">Legal</a>
+            <a class="page-pill" href="/legacy.html">Legacy</a>
           </div>
           <div class="page-nav-stack">
             <div class="page-pill-nav">
-              <a class="page-pill" href="/issues/">Issues</a>
-              <a class="page-pill" href="/policy/">Legal</a>
               <a class="page-pill" href="https://github.com/Delexoo/freeuniversitytools" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a class="page-pill" href="https://buy.stripe.com/9B63cu3RE2ouaKgcHLcjS00" target="_blank" rel="noopener noreferrer">Donate</a>
               <button type="button" class="page-pill" id="menuInstallAppBtn" data-menu-install>Install app</button>
@@ -108,11 +111,17 @@
     </header>
 
     <main class="landing-main">
-      <section class="landing-intro" id="landingIntro" aria-labelledby="landingTitle">
-        <h1 id="landingTitle" aria-label="freeuniversitytools">freeuniversity<wbr>tools</h1>
-        <p>20,000+ free tools for students.</p>
-        <p class="landing-intro-hint">Scroll for categories</p>
+      <section class="landing-intro" id="landingIntro" aria-label="freeuniversitytools is a collection over 20,000+ free tools for students, so they can find useful free tools in one place.">
+        <div class="landing-intro-copy">
+          <h1 id="landingTitle" aria-label="freeuniversitytools is a collection over 20,000+ free tools for students, so they can find useful free tools in one place.">freeuniversitytools is a collection over 20,000+ free tools for students, so they can find useful free tools in one <span class="landing-intro-end">place. <a class="landing-browse" href="#landingToolsSection">Browse<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5.8 3.2 10.6 8 5.8 12.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></h1>
+        </div>
       </section>
+      <a class="landing-scroll-hint" href="#landingToolsSection">
+        <span>Scroll down</span>
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+          <path d="M3.2 5.8 8 10.6l4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
       <div class="landing-tools-section" id="landingToolsSection">
         <div class="landing-catalog">
           <p class="landing-status" id="landingStatus" hidden></p>
@@ -152,7 +161,7 @@
     <div class="page-nav-meta">
       <a data-updated href="https://github.com/Delexoo/freeuniversitytools" target="_blank" rel="noopener noreferrer">Last updated: …</a>
     </div>
-    <script defer src="js/landing-tools.js?v=28"></script>
-    <script defer src="js/common.js?v=6"></script>
+    <script defer src="js/landing-tools.js?v=37"></script>
+    <script defer src="js/common.js?v=10"></script>
   </body>
 </html>
