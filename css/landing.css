@@ -769,6 +769,8 @@ body.landing-toc-collapsed .landing-toc-title {
 
   .landing-search {
     position: relative;
+    left: auto;
+    top: auto;
     order: 3;
     width: 128px;
     margin: 2px auto 0;
