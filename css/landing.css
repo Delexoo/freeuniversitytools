@@ -436,7 +436,7 @@ body.landing-nav-away .page-menu-btn {
   line-height: 1.3;
   padding: 0.06em 0 0.16em;
   color: #8a8a93;
-  transition: color 0.85s ease-in-out;
+  transition: color 0.4s ease-in-out;
 }
 
 .landing-cat-name:hover,
