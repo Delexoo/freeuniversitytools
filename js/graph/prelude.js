@@ -43,6 +43,7 @@
   const searchWrap = document.getElementById("graphSearchWrap");
   const searchForm = document.getElementById("homeSearchForm");
   const searchInput = document.getElementById("homeSearch");
+  const searchClear = document.getElementById("homeSearchClear");
   const toolsToggle = document.getElementById("graphToolsToggle");
   const iconsToggle = document.getElementById("graphIconsToggle");
   const graphControlsEl = document.getElementById("graphControls");

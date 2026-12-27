@@ -9,6 +9,7 @@
   const tocHead = document.getElementById("landingTocHead");
   const searchForm = document.querySelector(".landing-search");
   const searchInput = document.getElementById("landingSearch");
+  const searchClear = document.getElementById("landingSearchClear");
   const intro = document.getElementById("landingIntro");
   const toolsSection = document.getElementById("landingToolsSection");
   let browseBtn = document.querySelector(".landing-browse");
@@ -229,6 +230,9 @@
           encodeURIComponent(host) +
           "&sz=128"
       );
+      sources.push(
+        "https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico"
+      );
     }
     return sources;
   }
@@ -285,14 +289,18 @@
   function appMarkup(tool) {
     const letter = esc(String(tool.n || "?").trim().charAt(0) || "?");
     const sources = iconSources(tool);
+    const localIcon = Boolean(sources[0] && sources[0].indexOf("/doc/tool-icons/") === 0);
     const icon = sources.length
-      ? '<img class="landing-app-icon" src="' +
+      ? '<img class="landing-app-icon' +
+        (localIcon ? "" : " is-fallback") +
+        '" src="' +
         esc(sources[0]) +
         '" alt="" width="72" height="72" loading="lazy" decoding="async" data-letter="' +
         letter +
         '"' +
-        (sources[1] ? ' data-fallback="' + esc(sources[1]) + '"' : "") +
-        (sources[2] ? ' data-fallback-2="' + esc(sources[2]) + '"' : "") +
+        (sources.length > 1
+          ? ' data-fallbacks="' + esc(sources.slice(1).join(" ")) + '"'
+          : "") +
         ">"
       : '<span class="landing-app-icon landing-app-letter">' + letter + "</span>";
     return (
@@ -306,28 +314,49 @@
     );
   }
 
+  function showIconLetter(img) {
+    const letter = document.createElement("span");
+    letter.className = "landing-app-icon landing-app-letter";
+    letter.textContent = img.dataset.letter || "?";
+    img.replaceWith(letter);
+  }
+
+  function advanceIcon(img) {
+    const failed = img.getAttribute("src") || "";
+    if (img.dataset.iconFailed === failed) return;
+    img.dataset.iconFailed = failed;
+    const rest = String(img.getAttribute("data-fallbacks") || "")
+      .split(" ")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const next = rest.shift() || "";
+    if (!next) {
+      showIconLetter(img);
+      return;
+    }
+    img.setAttribute("data-fallbacks", rest.join(" "));
+    img.classList.add("is-fallback");
+    img.src = next;
+  }
+
   function bindIcons(root) {
     const images = root.querySelectorAll("img.landing-app-icon");
     for (let i = 0; i < images.length; i++) {
       const img = images[i];
-      img.addEventListener("error", function onIconError() {
-        const next = img.dataset.fallback || img.dataset.fallback2 || "";
-        if (img.dataset.fallback) {
-          img.dataset.fallback = img.dataset.fallback2 || "";
-          img.dataset.fallback2 = "";
-        } else {
-          img.dataset.fallback2 = "";
-        }
-        if (next) {
-          img.src = next;
-          return;
-        }
-        img.removeEventListener("error", onIconError);
-        const letter = document.createElement("span");
-        letter.className = "landing-app-icon landing-app-letter";
-        letter.textContent = img.dataset.letter || "?";
-        img.replaceWith(letter);
+      img.addEventListener("error", function () {
+        advanceIcon(img);
       });
+      img.addEventListener("load", function () {
+        const src = img.currentSrc || img.src || "";
+        if (src.indexOf("/doc/tool-icons/") !== -1) return;
+        if (img.naturalWidth >= 32 && img.naturalHeight >= 32) return;
+        advanceIcon(img);
+      });
+      if (!img.complete) continue;
+      if (!img.naturalWidth) advanceIcon(img);
+      else if ((img.currentSrc || img.src || "").indexOf("/doc/tool-icons/") === -1) {
+        if (img.naturalWidth < 32 || img.naturalHeight < 32) advanceIcon(img);
+      }
     }
   }
 
@@ -503,7 +532,9 @@
     tocToggle.setAttribute("aria-expanded", next ? "true" : "false");
     tocToggle.textContent = next ? "Close" : "Contents";
     tocHead.setAttribute("aria-expanded", mobile ? (next ? "true" : "false") : tocHead.getAttribute("aria-expanded"));
-    toc.hidden = mobile && !next;
+    toc.hidden = false;
+    if (mobile) toc.setAttribute("aria-hidden", next ? "false" : "true");
+    else toc.removeAttribute("aria-hidden");
     if (next) {
       const current = tocNav.querySelector('[aria-current="location"]') || tocNav.querySelector("a");
       if (current) current.focus();
@@ -514,6 +545,7 @@
     if (desktopQuery.matches) {
       document.body.classList.remove("landing-toc-open");
       toc.hidden = false;
+      toc.removeAttribute("aria-hidden");
       if (!desktopTocReady) {
         setTocCollapsed(true);
         desktopTocReady = true;
@@ -1024,7 +1056,17 @@
 
   function syncSearchOpen() {
     if (!searchForm || !searchInput) return;
-    searchForm.classList.toggle("is-open", Boolean(searchInput.value.trim()));
+    const hasValue = Boolean(searchInput.value.trim());
+    searchForm.classList.toggle("is-open", hasValue);
+    if (searchClear) searchClear.hidden = !hasValue;
+  }
+
+  function clearSearch() {
+    if (!searchInput) return;
+    searchInput.value = "";
+    syncSearchOpen();
+    if (categories.length) applySearch();
+    searchInput.focus();
   }
 
   if (searchInput) {
@@ -1038,14 +1080,18 @@
     syncSearchOpen();
   }
 
+  if (searchClear) {
+    searchClear.addEventListener("mousedown", (event) => {
+      event.preventDefault();
+    });
+    searchClear.addEventListener("click", clearSearch);
+  }
+
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || !searchInput) return;
     if (document.body.classList.contains("landing-toc-open")) return;
     if (!searchInput.value) return;
-    searchInput.value = "";
-    syncSearchOpen();
-    if (categories.length) applySearch();
-    searchInput.focus();
+    clearSearch();
   });
 
   if (pageNav) {

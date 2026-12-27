@@ -64,7 +64,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Sora:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/home-graph.css?v=15">
+  <link rel="stylesheet" href="css/home-graph.css?v=16">
   <link rel="stylesheet" href="css/pills.css?v=23">
 </head>
 <body class="page-home-body page-pills">
@@ -111,6 +111,11 @@
         enterkeyhint="search"
         spellcheck="false"
       >
+      <button type="button" class="graph-search-clear" id="homeSearchClear" aria-label="Clear search" hidden>
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
     </form>
     <p class="graph-hint" id="graphHint" aria-live="polite" aria-busy="true"><span class="graph-hint-count is-loading" aria-label="Loading tools"><span class="graph-hint-dots" aria-hidden="true"><i></i><i></i><i></i></span></span><a class="graph-hint-link" href="/">View all tools</a></p>
   </div>
@@ -271,6 +276,6 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script defer src="js/common.js?v=12"></script>
-  <script defer src="js/home-graph.js?v=161"></script>
+  <script defer src="js/home-graph.js?v=162"></script>
 </body>
 </html>

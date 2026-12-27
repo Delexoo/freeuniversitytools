@@ -4,9 +4,9 @@
 # Tool blurb enrichment checkpoints / caches
 data/enrichment/
 
-# Per-tool icon downloads. Keep the overview atlas, which the home graph draws.
+# Per-tool icons used by the catalog and the Legacy graph.
 doc/tool-icons/*
-!doc/tool-icons/overview-atlas.webp
+!doc/tool-icons/*.webp
 !doc/tool-icons/overview-atlas.json
 
 # Unused / generated local trees

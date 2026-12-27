@@ -1,14 +1,14 @@
 /* Home graph entry. The implementation is split under js/graph/. */
 (function () {
   var parts = [
-    "js/graph/prelude.js?v=10",
+    "js/graph/prelude.js?v=11",
     "js/graph/device.js?v=14",
     "js/graph/icons.js?v=6",
     "js/graph/catalog.js?v=7",
     "js/graph/layout.js?v=11",
     "js/graph/paint.js?v=11",
     "js/graph/interact.js?v=11",
-    "js/graph/boot.js?v=12"
+    "js/graph/boot.js?v=13"
   ];
 
   function fail(err) {

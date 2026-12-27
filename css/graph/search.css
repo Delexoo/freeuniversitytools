@@ -50,6 +50,7 @@
 }
 
 .graph-search-form {
+  position: relative;
   margin: 0;
 }
 
@@ -218,6 +219,56 @@
 .graph-search-input:focus {
   border-color: #71717a;
   box-shadow: 0 10px 36px rgba(0, 0, 0, 0.08);
+}
+
+.graph-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.graph-search-form.has-value .graph-search-input {
+  padding-right: 40px;
+}
+
+.graph-search.is-docked .graph-search-form.has-value .graph-search-input {
+  padding-right: 30px;
+}
+
+.graph-search-clear {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #71717a;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.graph-search.is-docked .graph-search-clear {
+  right: 4px;
+  width: 24px;
+  height: 24px;
+}
+
+.graph-search-clear[hidden] {
+  display: none;
+}
+
+.graph-search-clear:hover {
+  color: #18181b;
+}
+
+.graph-search-clear:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 1px;
 }
 
 .graph-search.is-docked .graph-search-input:focus {

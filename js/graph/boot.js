@@ -369,6 +369,7 @@
         requestClearFocus();
         if (searchInput && searchQuery) {
           searchInput.value = "";
+          syncSearchClear();
           updateSearch("");
         }
         scheduleRender();
@@ -652,14 +653,38 @@
     }
   }
 
+  function syncSearchClear() {
+    if (!searchForm || !searchInput) return;
+    const hasValue = Boolean(searchInput.value);
+    searchForm.classList.toggle("has-value", hasValue);
+    if (searchClear) searchClear.hidden = !hasValue;
+  }
+
+  function clearGraphSearch() {
+    if (!searchInput) return;
+    searchInput.value = "";
+    syncSearchClear();
+    updateSearch("");
+    searchInput.focus();
+  }
+
   function setupSearch() {
     if (!searchForm || !searchInput) return;
 
     let debounce = null;
     searchInput.addEventListener("input", () => {
+      syncSearchClear();
       window.clearTimeout(debounce);
       debounce = window.setTimeout(() => updateSearch(searchInput.value), 120);
     });
+    syncSearchClear();
+
+    if (searchClear) {
+      searchClear.addEventListener("mousedown", (event) => {
+        event.preventDefault();
+      });
+      searchClear.addEventListener("click", clearGraphSearch);
+    }
 
     searchInput.addEventListener("focus", () => {
       if (focusedSlug || focusPendingSlug) return;
@@ -714,8 +739,7 @@
       if (e.key === "Escape") {
         if (!focusedSlug && searchInput.value) {
           e.stopPropagation();
-          searchInput.value = "";
-          updateSearch("");
+          clearGraphSearch();
         } else if (!focusedSlug && searchDocked === false) {
           // Collapse back to mini if already explored
           searchInput.blur();
