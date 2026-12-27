@@ -14,6 +14,13 @@ body.page-landing-body {
   -ms-overflow-style: none;
 }
 
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  html.page-landing,
+  body.page-landing-body {
+    touch-action: pan-x pan-y;
+  }
+}
+
 html.page-landing::-webkit-scrollbar,
 body.page-landing-body::-webkit-scrollbar {
   display: none;
