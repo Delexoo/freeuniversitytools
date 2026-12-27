@@ -50,8 +50,12 @@
 /* Same pill nav as the landing page, floating over the map */
 .page-home.page-pills .header.header--pills {
   position: fixed !important;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.55) 68%, rgba(255, 255, 255, 0) 100%) !important;
+  background: transparent !important;
   pointer-events: none;
+}
+
+.page-home.page-pills .header.header--pills::before {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.55) 68%, rgba(255, 255, 255, 0) 100%);
 }
 
 .page-home.page-pills .header--pills .page-nav,
@@ -59,11 +63,6 @@
 .page-home.page-pills .page-menu-btn,
 .page-home.page-pills .page-menu-close {
   pointer-events: auto;
-}
-
-.page-home.page-pills .page-nav-meta a,
-.page-home.page-pills .page-nav-meta .nav-view-count {
-  z-index: 55;
 }
 
 .page-home.page-pills .graph-cat-info {

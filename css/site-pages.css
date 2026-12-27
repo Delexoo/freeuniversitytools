@@ -1118,12 +1118,6 @@ body.legal-toc-collapsed .legal-toc-title {
   display: none;
 }
 
-@media (min-width: 761px) and (max-width: 979px) {
-  .page-legal.page-pills .header--pills .header-inner {
-    padding-right: max(164px, calc(env(safe-area-inset-right, 0px) + 156px)) !important;
-  }
-}
-
 @media (max-width: 760px) {
   .page-legal .page-nav > .page-pill-nav {
     gap: 6px 8px;
@@ -1205,7 +1199,8 @@ body.legal-toc-collapsed .legal-toc-title {
     margin: 0;
   }
 
-  body.page-menu-open .legal-toc-toggle {
+  body.page-menu-open .legal-toc-toggle,
+  body.page-menu-closing .legal-toc-toggle {
     visibility: hidden;
     pointer-events: none;
   }

@@ -135,7 +135,9 @@
     const navFocused =
       (pageNav && pageNav.contains(document.activeElement)) ||
       (pageMeta && pageMeta.contains(document.activeElement));
-    const menuOpen = document.body.classList.contains("page-menu-open");
+    const menuOpen =
+      document.body.classList.contains("page-menu-open") ||
+      document.body.classList.contains("page-menu-closing");
 
     if (!inTools || y < 24 || navFocused || menuOpen) {
       setPageNavAway(false);
