@@ -235,10 +235,16 @@ button.page-pill {
     z-index: 70;
   }
 
-  body.page-menu-open .page-nav > .page-pill-nav,
   body.page-menu-open .landing-search {
     opacity: 0;
     pointer-events: none;
+  }
+
+  body.page-menu-open .page-nav > .page-pill-nav {
+    position: relative;
+    z-index: 70;
+    opacity: 1;
+    pointer-events: auto;
   }
 
   body.page-menu-open .page-menu-btn span:nth-child(1) {

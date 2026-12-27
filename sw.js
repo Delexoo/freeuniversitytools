@@ -1,5 +1,5 @@
 /* Minimal service worker, required for installable PWA */
-const CACHE = "fut-shell-v180";
+const CACHE = "fut-shell-v185";
 const SHELL = [
   "./",
   "./index.html",

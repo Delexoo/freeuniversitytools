@@ -52,7 +52,8 @@ body.page-landing-body {
 }
 
 .landing-intro h1 {
-  display: inline;
+  display: block;
+  width: 100%;
   margin: 0;
   color: #111111;
   font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -76,7 +77,9 @@ html.landing-intro-pending .landing-intro h1 {
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin-inline: auto;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
 
 .landing-intro.is-revealing .landing-intro-line::after {
@@ -179,7 +182,6 @@ html:not(.landing-intro-pending) body:not(.landing-past-hero):not(.landing-searc
 .landing-scroll-hint svg {
   display: block;
   flex: 0 0 auto;
-  animation: landing-scroll-bob 1.6s ease-in-out infinite;
 }
 
 .landing-scroll-hint:hover {
@@ -200,16 +202,6 @@ html:not(.landing-intro-pending) body:not(.landing-past-hero):not(.landing-searc
   to {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
-  }
-}
-
-@keyframes landing-scroll-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(3px);
   }
 }
 
@@ -756,6 +748,13 @@ body.landing-toc-collapsed .landing-toc-title {
   .landing-search:focus-within,
   .landing-search.is-open {
     width: min(420px, 100%);
+  }
+}
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .landing-search input,
+  .landing-search input::placeholder {
+    font-size: 16px;
   }
 }
 

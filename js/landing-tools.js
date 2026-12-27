@@ -16,7 +16,8 @@
 
   const PREVIEW = 3;
   const BATCH = 10;
-  const CATEGORY_BATCH = 4;
+  const CATEGORY_BATCH = 2;
+  const CATALOG_LOOKAHEAD = 160;
   const TOC_BATCH = 20;
   const groups = new Map();
   const ranked = new Map();
@@ -34,6 +35,7 @@
   let viewObserver = null;
   let moreObserver = null;
   let moreSentinel = null;
+  let catalogStarted = false;
   const desktopQuery = window.matchMedia("(min-width: 1180px)");
   let desktopTocReady = false;
   const pageNav = document.querySelector(".page-nav");
@@ -572,7 +574,20 @@
     moreSentinel.hidden = mountedCount >= visibleCats.length;
   }
 
+  function catalogApproaching() {
+    if (document.body.classList.contains("landing-searching")) return true;
+    if (!toolsSection) return false;
+    const top = toolsSection.getBoundingClientRect().top;
+    if (window.scrollY < 8) return top < window.innerHeight - 24;
+    return top <= window.innerHeight + CATALOG_LOOKAHEAD;
+  }
+
   function mountMore(count) {
+    if (!catalogStarted && !catalogApproaching()) {
+      syncSentinel();
+      return;
+    }
+    catalogStarted = true;
     const end = Math.min(visibleCats.length, mountedCount + count);
     if (end <= mountedCount) {
       syncSentinel();
@@ -595,8 +610,33 @@
     renderNearby();
   }
 
+  function fillCatalogViewport() {
+    if (!catalogStarted && !catalogApproaching()) return;
+    catalogStarted = true;
+    let guard = 0;
+    while (mountedCount < visibleCats.length && guard < 8) {
+      if (moreSentinel && !moreSentinel.hidden) {
+        const top = moreSentinel.getBoundingClientRect().top;
+        if (top > window.innerHeight + CATALOG_LOOKAHEAD) break;
+      }
+      const before = mountedCount;
+      mountMore(CATEGORY_BATCH);
+      if (mountedCount === before) break;
+      guard += 1;
+    }
+    renderNearby();
+  }
+
+  function startCatalog() {
+    if (!visibleCats.length) return;
+    catalogStarted = true;
+    if (mountedCount === 0) mountMore(CATEGORY_BATCH);
+    fillCatalogViewport();
+  }
+
   function ensureThrough(index) {
     if (index < 0) return;
+    catalogStarted = true;
     if (index >= mountedCount) mountMore(index - mountedCount + 1);
   }
 
@@ -648,8 +688,10 @@
     if (viewObserver) viewObserver.disconnect();
     visibleCats = list;
     mountedCount = 0;
+    catalogStarted = false;
     toolsRoot.innerHTML = "";
-    mountMore(CATEGORY_BATCH);
+    syncSentinel();
+    if (catalogApproaching()) startCatalog();
     resetToc(list);
   }
 
@@ -691,8 +733,24 @@
     return header ? header.getBoundingClientRect().height : 64;
   }
 
+  function ensureCatalogScrollRoom() {
+    if (!visibleCats.length) return;
+    startCatalog();
+    let guard = 0;
+    while (mountedCount < visibleCats.length && guard < 10) {
+      const top = Math.max(0, toolsSection.getBoundingClientRect().top + window.scrollY - headerOffset());
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (maxScroll + 1 >= top) break;
+      const before = mountedCount;
+      mountMore(CATEGORY_BATCH);
+      if (mountedCount === before) break;
+      guard += 1;
+    }
+  }
+
   function scrollToCatalog(smooth) {
     if (!toolsSection) return;
+    ensureCatalogScrollRoom();
     const top = Math.max(0, toolsSection.getBoundingClientRect().top + window.scrollY - headerOffset());
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({
@@ -739,7 +797,7 @@
           if (section.dataset.filled !== "1") renderSection(section);
         }
       },
-      { rootMargin: "280px 0px" }
+      { rootMargin: CATALOG_LOOKAHEAD + "px 0px" }
     );
 
     viewObserver = new IntersectionObserver(
@@ -763,10 +821,10 @@
     moreObserver = new IntersectionObserver(
       (entries) => {
         for (let i = 0; i < entries.length; i++) {
-          if (entries[i].isIntersecting) mountMore(CATEGORY_BATCH);
+          if (entries[i].isIntersecting) fillCatalogViewport();
         }
       },
-      { rootMargin: "280px 0px" }
+      { rootMargin: CATALOG_LOOKAHEAD + "px 0px" }
     );
     moreObserver.observe(moreSentinel);
 
@@ -783,8 +841,10 @@
     if (tocSentinel && tocObserver) tocObserver.observe(tocSentinel);
 
     const hash = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-    if (hash === "landingToolsSection") scrollToCatalog();
-    else if (hash) scrollToSlug(hash);
+    if (hash === "landingToolsSection") {
+      scrollToCatalog();
+      startCatalog();
+    } else if (hash) scrollToSlug(hash);
     else if (visibleCats[0]) markCurrent(visibleCats[0].slug);
     syncPastHero();
     if (hash && window.scrollY > 24) setPageNavAway(true);
@@ -853,12 +913,12 @@
 
   function renderNearby() {
     const sections = toolsRoot.querySelectorAll(".landing-cat");
-    const limit = window.innerHeight + 280;
+    const limit = window.innerHeight + CATALOG_LOOKAHEAD;
     for (let i = 0; i < sections.length; i++) {
       const section = sections[i];
       if (section.hidden) continue;
       const rect = section.getBoundingClientRect();
-      if (rect.bottom >= -280 && rect.top <= limit) renderSection(section);
+      if (rect.bottom >= -CATALOG_LOOKAHEAD && rect.top <= limit) renderSection(section);
     }
   }
 
@@ -887,10 +947,11 @@
         toolsShown += list.length;
       }
     }
+    document.body.classList.toggle("landing-searching", Boolean(query));
     resetMounted(matches);
     setStatus(toolsShown);
-    document.body.classList.toggle("landing-searching", Boolean(query));
     window.scrollTo(0, 0);
+    if (query) startCatalog();
     if (matches[0]) markCurrent(matches[0].slug);
     navAnchorY = 0;
     setPageNavAway(false);
@@ -1101,6 +1162,14 @@
 
   window.addEventListener("resize", syncHeaderHeight);
   window.addEventListener("scroll", syncPastHero, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!catalogStarted && catalogApproaching()) startCatalog();
+      else if (catalogStarted) fillCatalogViewport();
+    },
+    { passive: true }
+  );
   syncHeaderHeight();
   syncTocMode();
   startIntroReveal();
