@@ -61,6 +61,19 @@ body.list-nav-away .header.header--pills {
   }
 }
 
+@media (max-width: 699px) {
+  #listMain {
+    width: min(560px, calc(100% - 16px));
+    --list-axis: 284px;
+  }
+}
+
+@media (max-width: 575px) {
+  #listMain {
+    --list-axis: calc(50vw - 4px);
+  }
+}
+
 .list-status {
   margin: 48px 0 0;
   color: #a1a1aa;
@@ -403,5 +416,13 @@ body.list-nav-away .header.header--pills {
   .list-tool-enter,
   .list-tool-leave {
     animation: none;
+  }
+}
+
+@media (max-width: 699px) {
+  .list-cat-name {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
   }
 }
