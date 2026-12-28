@@ -147,27 +147,60 @@
     if (!cat) return;
     const list = rankedFor(cat);
     const tools = item.querySelector(".list-tools");
-    const more = item.querySelector(".list-more");
     const from = tools.children.length;
-    const end = Math.min(list.length, count);
+    const end = Math.max(0, Math.min(list.length, count));
     if (end > from) {
       const holder = document.createElement("ul");
       holder.innerHTML = list.slice(from, end).map(toolMarkup).join("");
       const images = holder.querySelectorAll("img.list-tool-icon");
       const added = Array.from(holder.children);
+      const frag = document.createDocumentFragment();
       for (let i = 0; i < added.length; i++) {
-        if (from > 0 && !reduceMotion()) {
+        if (from > 0 && i < 10 && !reduceMotion()) {
           added[i].classList.add("list-tool-enter");
           added[i].style.animationDelay = i * 45 + "ms";
         }
-        tools.appendChild(added[i]);
+        frag.appendChild(added[i]);
       }
+      tools.appendChild(frag);
       bindIcons(images);
+    } else {
+      while (tools.children.length > end) tools.lastElementChild.remove();
     }
-    more.hidden = end >= list.length;
-    if (!more.hidden) {
-      more.setAttribute("aria-label", "See 5 more in " + (cat.name || cat.slug));
-    }
+    syncActions(item, cat, end, list.length);
+  }
+
+  function syncActions(item, cat, shown, total) {
+    const name = cat.name || cat.slug;
+    const more = item.querySelector('[data-action="more"]');
+    const less = item.querySelector('[data-action="less"]');
+    const all = item.querySelector('[data-action="all"]');
+    more.hidden = shown >= total;
+    less.hidden = shown <= STEP;
+    all.hidden = total - shown <= STEP;
+    more.setAttribute("aria-label", "See 5 more in " + name);
+    less.setAttribute("aria-label", "See 5 fewer in " + name);
+    all.setAttribute("aria-label", "Open all " + total + " tools in " + name);
+    item.querySelector(".list-actions").hidden = more.hidden && less.hidden && all.hidden;
+  }
+
+  function actionButton(action, label, path) {
+    return (
+      '<button type="button" class="list-action" data-action="' +
+      action +
+      '" hidden>' +
+      '<span class="list-action-icon" aria-hidden="true">' +
+      '<svg viewBox="0 0 16 16" width="11" height="11">' +
+      '<path d="' +
+      path +
+      '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      "</svg>" +
+      "</span>" +
+      "<span>" +
+      label +
+      "</span>" +
+      "</button>"
+    );
   }
 
   function setOpen(item, open) {
@@ -220,14 +253,11 @@
         '" inert aria-hidden="true">' +
         '<div class="list-panel-inner">' +
         '<ul class="list-tools"></ul>' +
-        '<button type="button" class="list-more" hidden>' +
-        '<span class="list-more-icon" aria-hidden="true">' +
-        '<svg viewBox="0 0 16 16" width="11" height="11">' +
-        '<path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
-        "</svg>" +
-        "</span>" +
-        "<span>See more</span>" +
-        "</button>" +
+        '<div class="list-actions" hidden>' +
+        actionButton("more", "See more", "M8 3v10M3 8h10") +
+        actionButton("less", "See less", "M3 8h10") +
+        actionButton("all", "Open all", "M4 3.5 8 7.5l4-4M4 8.5l4 4 4-4") +
+        "</div>" +
         "</div>" +
         "</div>" +
         "</section>";
@@ -236,10 +266,18 @@
   }
 
   root.addEventListener("click", (event) => {
-    const more = event.target.closest(".list-more");
-    if (more) {
-      const item = more.closest(".list-cat");
-      showTools(item, item.querySelector(".list-tools").children.length + STEP);
+    const action = event.target.closest(".list-action");
+    if (action) {
+      const item = action.closest(".list-cat");
+      const cat = categories[Number(item.dataset.index)];
+      if (!cat) return;
+      const shown = item.querySelector(".list-tools").children.length;
+      const kind = action.dataset.action;
+      if (kind === "more") showTools(item, shown + STEP);
+      else if (kind === "less") showTools(item, Math.max(STEP, shown - STEP));
+      else if (kind === "all") showTools(item, rankedFor(cat).length);
+      const next = item.querySelector('.list-action:not([hidden])');
+      if (action.hidden && next) next.focus();
       return;
     }
     const head = event.target.closest(".list-cat-head");

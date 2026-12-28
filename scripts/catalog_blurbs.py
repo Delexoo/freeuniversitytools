@@ -22,6 +22,7 @@ KNOWN_BLURBS = {
     "ollama.com": "Run large language models locally on your machine",
     "ieltswritingchecker.org": "Free monthly IELTS writing preview; full band scores need a paid plan",
     "ieltswritingpractice.app": "Free IELTS question bank, timed drafts, and a writing band calculator",
+    "human-atlas.co": "Free 3D anatomy atlas: rotate, separate, and search 3,432 named structures",
     "orkas.ai": "Open-source desktop AI agents; the app is free, model use may cost",
     "chatgpt.com": "OpenAI chatbot for writing, coding, and questions",
     "openai.com": "OpenAI platform for GPT chat, APIs, and tools",

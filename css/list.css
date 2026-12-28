@@ -65,7 +65,8 @@ body.list-nav-away .header.header--pills {
 
 .list-status[hidden],
 .list-cat[hidden],
-.list-more[hidden] {
+.list-actions[hidden],
+.list-action[hidden] {
   display: none;
 }
 
@@ -231,11 +232,19 @@ body.list-nav-away .header.header--pills {
   }
 }
 
-.list-more {
+.list-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin: 2px 0 10px calc(var(--list-axis) - 44px);
+  gap: 2px 14px;
+  margin: 2px 0 10px calc(var(--list-axis) - 41px);
+}
+
+.list-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
   padding: 3px 0;
   border: 0;
   background: transparent;
@@ -244,27 +253,29 @@ body.list-nav-away .header.header--pills {
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
+  white-space: nowrap;
   cursor: pointer;
+  transition: color 0.15s ease;
 }
 
-.list-more-icon {
+.list-action-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  width: 18px;
+  width: 12px;
   height: 18px;
 }
 
-.list-more-icon svg {
+.list-action-icon svg {
   display: block;
 }
 
-.list-more:hover {
-  color: #71717a;
+.list-action:hover {
+  color: #52525b;
 }
 
-.list-more:focus-visible {
+.list-action:focus-visible {
   outline: 2px solid #111111;
   outline-offset: 2px;
   border-radius: 6px;
