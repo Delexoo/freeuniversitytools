@@ -1,8 +1,11 @@
 # Secrets
 .env
 
-# Tool blurb enrichment checkpoints / caches
+# Tool blurb enrichment checkpoints / caches / Obscura binaries
 data/enrichment/
+.cache/
+obscura/
+obscura*.exe
 
 # Per-tool icons used by the catalog and the Legacy graph.
 doc/tool-icons/*

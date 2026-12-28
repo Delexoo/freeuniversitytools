@@ -8,6 +8,9 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from catalog_filters import REMOVED_URLS  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 HTML_PATH = ROOT / "data" / "student-directory.html"
 STAGING = ROOT / "scripts" / "_staging_new_tools.json"
@@ -78,7 +81,7 @@ def main() -> None:
         sys.exit(1)
 
     html = HTML_PATH.read_text(encoding="utf-8")
-    existing = {norm_url(h) for h in HREF_RE.findall(html)}
+    existing = {norm_url(h) for h in HREF_RE.findall(html)} | set(REMOVED_URLS)
 
     by_slug: dict[str, list[dict]] = {}
     skipped_dup = 0

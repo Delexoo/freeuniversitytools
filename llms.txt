@@ -15,32 +15,90 @@ The home page is the catalog, grouped by category. The optional category map is 
 ## Categories
 
 - [Must Try!](https://freeuniversitytools.com/#must-try): 7 tools
-- [All-IN-One (AI)](https://freeuniversitytools.com/#ai): 747 tools
-- [Generative AI](https://freeuniversitytools.com/#generative-ai): 52 tools
-- [Local AI Models](https://freeuniversitytools.com/#local-ai): 11 tools
+- [Online Courses](https://freeuniversitytools.com/#courses): 675 tools
+- [Free Movies](https://freeuniversitytools.com/#free-movies): 1266 tools
+- [Free Books](https://freeuniversitytools.com/#free-books): 465 tools
+- [PDF Tools](https://freeuniversitytools.com/#pdf): 166 tools
+- [Video Converters](https://freeuniversitytools.com/#video): 264 tools
+- [GIF Converters](https://freeuniversitytools.com/#gif-converters): 10 tools
+- [Compressors](https://freeuniversitytools.com/#compressors): 1 tools
+- [VPN](https://freeuniversitytools.com/#vpn): 5 tools
+- [Note-Taking Apps](https://freeuniversitytools.com/#notepad): 33 tools
+- [Todo List](https://freeuniversitytools.com/#todo-list): 7 tools
+- [Cloud Storage](https://freeuniversitytools.com/#cloud): 9 tools
+- [Music Streaming & Downloads](https://freeuniversitytools.com/#music): 289 tools
+- [Study](https://freeuniversitytools.com/#study): 12 tools
+- [Flashcards](https://freeuniversitytools.com/#flashcards): 18 tools
+- [Homework Help](https://freeuniversitytools.com/#homework-help): 7 tools
+- [SAT Prep](https://freeuniversitytools.com/#sat-prep): 9 tools
+- [Test Prep](https://freeuniversitytools.com/#test-prep): 27 tools
+- [Textbooks](https://freeuniversitytools.com/#textbooks): 4 tools
+- [Image Tools](https://freeuniversitytools.com/#image): 67 tools
+- [Audio Converters](https://freeuniversitytools.com/#audio): 95 tools
+- [Writing](https://freeuniversitytools.com/#writing): 190 tools
+- [Citations](https://freeuniversitytools.com/#citations): 3 tools
+- [Translation Tools](https://freeuniversitytools.com/#translation): 27 tools
+- [Mathematics Tools](https://freeuniversitytools.com/#mathematics): 69 tools
+- [Biology & Anatomy](https://freeuniversitytools.com/#biology): 11 tools
+- [Chemistry](https://freeuniversitytools.com/#chemistry): 30 tools
+- [Physics](https://freeuniversitytools.com/#physics): 12 tools
+- [Astronomy & Space](https://freeuniversitytools.com/#astronomy): 43 tools
+- [Earth & Weather](https://freeuniversitytools.com/#earth-science): 39 tools
+- [Medicine](https://freeuniversitytools.com/#medicine): 12 tools
+- [Engineering & Electronics](https://freeuniversitytools.com/#engineering): 18 tools
+- [Philosophy](https://freeuniversitytools.com/#philosophy): 10 tools
+- [History](https://freeuniversitytools.com/#history): 28 tools
+- [Geography](https://freeuniversitytools.com/#geography): 10 tools
+- [Art & Museums](https://freeuniversitytools.com/#art-museums): 18 tools
+- [Music Learning](https://freeuniversitytools.com/#music-learning): 14 tools
+- [Research Tools](https://freeuniversitytools.com/#research): 18 tools
+- [Productivity](https://freeuniversitytools.com/#productivity): 5 tools
+- [Presentation Tools](https://freeuniversitytools.com/#presentation): 10 tools
+- [Spreadsheets](https://freeuniversitytools.com/#spreadsheets): 10 tools
+- [Resume](https://freeuniversitytools.com/#resume): 12 tools
+- [File Sharing](https://freeuniversitytools.com/#file-sharing): 154 tools
+- [Screen Recording](https://freeuniversitytools.com/#screen-recording): 9 tools
+- [All-in-One Online Tools](https://freeuniversitytools.com/#all-in-one-tools): 11 tools
+- [Everyday Web Utilities](https://freeuniversitytools.com/#utilities): 6855 tools
+- [Calculators](https://freeuniversitytools.com/#calculators): 9 tools
+- [Unit Converters](https://freeuniversitytools.com/#unit-converters): 2 tools
+- [Timers & Clocks](https://freeuniversitytools.com/#timers): 8 tools
+- [Random Pickers](https://freeuniversitytools.com/#random-pickers): 5 tools
+- [QR Codes](https://freeuniversitytools.com/#qr-codes): 8 tools
+- [Temporary Email](https://freeuniversitytools.com/#temp-email): 25 tools
+- [Link Shorteners](https://freeuniversitytools.com/#link-shorteners): 9 tools
+- [Email Tools](https://freeuniversitytools.com/#email): 70 tools
+- [Scholarships](https://freeuniversitytools.com/#scholarships): 5 tools
+- [Student Discounts](https://freeuniversitytools.com/#student-discounts): 5 tools
+- [Focus](https://freeuniversitytools.com/#focus): 6 tools
+- [Calendars](https://freeuniversitytools.com/#calendars): 3 tools
+- [Diagrams](https://freeuniversitytools.com/#diagrams): 15 tools
+- [Mind Mapping](https://freeuniversitytools.com/#mind-mapping): 5 tools
+- [Markdown Editors](https://freeuniversitytools.com/#markdown-tools): 4 tools
+- [Language Learning](https://freeuniversitytools.com/#language-learning): 41 tools
+- [English](https://freeuniversitytools.com/#english): 14 tools
+- [Typing Practice](https://freeuniversitytools.com/#typing-practice): 6 tools
+- [Budgeting](https://freeuniversitytools.com/#budgeting): 3 tools
+- [AI Chatbots & Assistants](https://freeuniversitytools.com/#ai): 819 tools
+- [Generative AI](https://freeuniversitytools.com/#generative-ai): 34 tools
+- [AI Image Generators](https://freeuniversitytools.com/#ai-image-generators): 5 tools
+- [Local AI Models](https://freeuniversitytools.com/#local-ai): 10 tools
 - [AI Voice](https://freeuniversitytools.com/#ai-voice): 8 tools
 - [AI Video Generators](https://freeuniversitytools.com/#ai-video): 8 tools
 - [AI Browser](https://freeuniversitytools.com/#ai-browser): 7 tools
 - [AI Agents](https://freeuniversitytools.com/#ai-agents): 2 tools
 - [AI Flows](https://freeuniversitytools.com/#ai-flows): 4 tools
-- [Study](https://freeuniversitytools.com/#study): 27 tools
-- [Course](https://freeuniversitytools.com/#courses): 356 tools
-- [Language Learning](https://freeuniversitytools.com/#language-learning): 8 tools
-- [English](https://freeuniversitytools.com/#english): 8 tools
-- [Science](https://freeuniversitytools.com/#science): 12 tools
-- [Mathematics Tools](https://freeuniversitytools.com/#mathematics): 12 tools
-- [Research Tools](https://freeuniversitytools.com/#research): 18 tools
-- [Writing](https://freeuniversitytools.com/#writing): 150 tools
-- [Citations](https://freeuniversitytools.com/#citations): 3 tools
-- [Code Learning](https://freeuniversitytools.com/#programming): 193 tools
-- [Programming AI Tools](https://freeuniversitytools.com/#programming-ai): 16 tools
-- [Online Code Editors](https://freeuniversitytools.com/#code-editors): 49 tools
+- [Science](https://freeuniversitytools.com/#science): 4 tools
+- [Programming](https://freeuniversitytools.com/#programming): 273 tools
+- [Programming AI Tools](https://freeuniversitytools.com/#programming-ai): 15 tools
+- [Online Code Editors](https://freeuniversitytools.com/#code-editors): 46 tools
+- [Self-Hosted Apps](https://freeuniversitytools.com/#self-hosted): 3 tools
 - [CSS](https://freeuniversitytools.com/#css): 5 tools
-- [Design Tools](https://freeuniversitytools.com/#design): 446 tools
-- [Drawing](https://freeuniversitytools.com/#drawing): 26 tools
+- [Design Tools](https://freeuniversitytools.com/#design): 452 tools
+- [Drawing](https://freeuniversitytools.com/#drawing): 50 tools
 - [Digital Art](https://freeuniversitytools.com/#digital-art): 2 tools
 - [Logo Makers](https://freeuniversitytools.com/#logo-makers): 4 tools
-- [Branding](https://freeuniversitytools.com/#branding): 1 tool
+- [Branding](https://freeuniversitytools.com/#branding): 1 tools
 - [Fonts](https://freeuniversitytools.com/#fonts): 13 tools
 - [Typography](https://freeuniversitytools.com/#typography): 2 tools
 - [Icons](https://freeuniversitytools.com/#icons): 4 tools
@@ -49,183 +107,164 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [Templates](https://freeuniversitytools.com/#templates): 2 tools
 - [Gradients](https://freeuniversitytools.com/#gradients): 3 tools
 - [CSS Generators](https://freeuniversitytools.com/#css-generators): 15 tools
-- [PDF Tools](https://freeuniversitytools.com/#pdf): 29 tools
-- [Image Tools](https://freeuniversitytools.com/#image): 14 tools
-- [Video Converters](https://freeuniversitytools.com/#video): 89 tools
-- [Audio Converters](https://freeuniversitytools.com/#audio): 13 tools
-- [GIF Converters](https://freeuniversitytools.com/#gif-converters): 9 tools
-- [Compressors](https://freeuniversitytools.com/#compressors): 1 tool
-- [Security](https://freeuniversitytools.com/#security): 51 tools
-- [VPN](https://freeuniversitytools.com/#vpn): 4 tools
-- [Privacy Tools](https://freeuniversitytools.com/#privacy-tools): 260 tools
-- [Cybersecurity Learning](https://freeuniversitytools.com/#cybersecurity): 8 tools
-- [Productivity](https://freeuniversitytools.com/#productivity): 4 tools
-- [Focus](https://freeuniversitytools.com/#focus): 6 tools
+- [Security](https://freeuniversitytools.com/#security): 48 tools
+- [Privacy Tools](https://freeuniversitytools.com/#privacy-tools): 362 tools
+- [Cybersecurity Learning](https://freeuniversitytools.com/#cybersecurity): 118 tools
 - [Time Tracking](https://freeuniversitytools.com/#time-tracking): 2 tools
-- [Todo List](https://freeuniversitytools.com/#todo-list): 8 tools
-- [Notepad](https://freeuniversitytools.com/#notepad): 33 tools
 - [Bookmarks](https://freeuniversitytools.com/#bookmarks): 2 tools
 - [RSS](https://freeuniversitytools.com/#rss): 3 tools
-- [Scheduling](https://freeuniversitytools.com/#scheduling): 10 tools
-- [Presentation Tools](https://freeuniversitytools.com/#presentation): 10 tools
-- [Spreadsheets](https://freeuniversitytools.com/#spreadsheets): 10 tools
+- [Scheduling](https://freeuniversitytools.com/#scheduling): 3 tools
 - [Data Tools](https://freeuniversitytools.com/#data-tools): 3 tools
-- [Data Science](https://freeuniversitytools.com/#data-science): 27 tools
-- [Diagrams](https://freeuniversitytools.com/#diagrams): 15 tools
-- [Flowcharts](https://freeuniversitytools.com/#flowcharts): 1 tool
-- [Mind Mapping](https://freeuniversitytools.com/#mind-mapping): 8 tools
-- [Online Whiteboard](https://freeuniversitytools.com/#online-whiteboard): 3 tools
-- [Resume](https://freeuniversitytools.com/#resume): 12 tools
+- [Data Science](https://freeuniversitytools.com/#data-science): 4 tools
+- [Flowcharts](https://freeuniversitytools.com/#flowcharts): 1 tools
+- [Online Whiteboard](https://freeuniversitytools.com/#online-whiteboard): 4 tools
 - [Career](https://freeuniversitytools.com/#career): 2 tools
 - [Remote Jobs](https://freeuniversitytools.com/#remote-jobs): 14 tools
-- [Internships](https://freeuniversitytools.com/#internships): 5 tools
-- [Scholarships](https://freeuniversitytools.com/#scholarships): 5 tools
-- [Financial Aid](https://freeuniversitytools.com/#financial-aid): 1 tool
-- [Student Discounts](https://freeuniversitytools.com/#student-discounts): 5 tools
-- [Email Tools](https://freeuniversitytools.com/#email): 77 tools
-- [Email Marketing](https://freeuniversitytools.com/#email-marketing): 1 tool
-- [File Sharing](https://freeuniversitytools.com/#file-sharing): 156 tools
-- [Cloud](https://freeuniversitytools.com/#cloud): 9 tools
+- [Internships](https://freeuniversitytools.com/#internships): 4 tools
+- [Financial Aid](https://freeuniversitytools.com/#financial-aid): 1 tools
+- [Email Marketing](https://freeuniversitytools.com/#email-marketing): 1 tools
 - [Backup](https://freeuniversitytools.com/#backup): 3 tools
-- [Music](https://freeuniversitytools.com/#music): 243 tools
 - [Podcasts](https://freeuniversitytools.com/#podcasts): 3 tools
 - [Music Production](https://freeuniversitytools.com/#music-production): 5 tools
-- [Screen Recording](https://freeuniversitytools.com/#screen-recording): 9 tools
 - [Browser Extensions](https://freeuniversitytools.com/#browser-extensions): 95 tools
 - [API Clients](https://freeuniversitytools.com/#api-clients): 3 tools
 - [API Platforms](https://freeuniversitytools.com/#api-platforms): 2 tools
-- [API Mocking](https://freeuniversitytools.com/#api-mocking): 5 tools
-- [Databases](https://freeuniversitytools.com/#databases): 10 tools
-- [Deployment](https://freeuniversitytools.com/#deployment): 25 tools
+- [API Mocking](https://freeuniversitytools.com/#api-mocking): 2 tools
+- [Databases](https://freeuniversitytools.com/#databases): 5 tools
+- [Deployment](https://freeuniversitytools.com/#deployment): 26 tools
 - [DevOps](https://freeuniversitytools.com/#devops): 3 tools
 - [Containers](https://freeuniversitytools.com/#containers): 3 tools
 - [Source Code Repos](https://freeuniversitytools.com/#source-code-repos): 14 tools
 - [Git Tools](https://freeuniversitytools.com/#git-tools): 3 tools
 - [Regex](https://freeuniversitytools.com/#regex): 5 tools
-- [Dev Tools](https://freeuniversitytools.com/#dev-tools): 2 tools
-- [Encode Tools](https://freeuniversitytools.com/#encode): 3 tools
+- [Dev Tools](https://freeuniversitytools.com/#dev-tools): 75 tools
+- [Encoding & Decoding](https://freeuniversitytools.com/#encode): 3 tools
 - [Hash Tools](https://freeuniversitytools.com/#hash-tools): 2 tools
-- [Diff Tools](https://freeuniversitytools.com/#diff-tools): 1 tool
-- [Format Tools](https://freeuniversitytools.com/#format-tools): 4 tools
+- [Diff Tools](https://freeuniversitytools.com/#diff-tools): 1 tools
+- [Code & JSON Formatters](https://freeuniversitytools.com/#format-tools): 4 tools
 - [LaTeX](https://freeuniversitytools.com/#latex): 5 tools
 - [Cheat Sheets](https://freeuniversitytools.com/#cheat-sheets): 5 tools
-- [Dev Docs](https://freeuniversitytools.com/#dev-docs): 1 tool
-- [Markdown Editors](https://freeuniversitytools.com/#markdown-tools): 5 tools
-- [Translation Tools](https://freeuniversitytools.com/#translation): 18 tools
+- [Dev Docs](https://freeuniversitytools.com/#dev-docs): 1 tools
 - [Accessibility Tools](https://freeuniversitytools.com/#accessibility): 5 tools
-- [Typing Practice](https://freeuniversitytools.com/#typing-practice): 6 tools
 - [3D](https://freeuniversitytools.com/#3d): 10 tools
 - [Animation](https://freeuniversitytools.com/#animation): 3 tools
 - [Maps](https://freeuniversitytools.com/#maps): 26 tools
-- [GIS](https://freeuniversitytools.com/#gis): 1 tool
+- [GIS](https://freeuniversitytools.com/#gis): 1 tools
 - [Speed Test](https://freeuniversitytools.com/#speed-test): 3 tools
 - [Network Tools](https://freeuniversitytools.com/#network-tools): 2 tools
 - [CMS](https://freeuniversitytools.com/#cms): 15 tools
-- [Website Builders](https://freeuniversitytools.com/#website-builders): 26 tools
-- [Social Media Tools](https://freeuniversitytools.com/#social-media): 100 tools
-- [Creator Tools](https://freeuniversitytools.com/#creator-tools): 10 tools
-- [Browser Games](https://freeuniversitytools.com/#browser-games): 173 tools
+- [Website Builders](https://freeuniversitytools.com/#website-builders): 4 tools
+- [Social Media Tools](https://freeuniversitytools.com/#social-media): 99 tools
+- [Creator Tools](https://freeuniversitytools.com/#creator-tools): 9 tools
+- [Browser Games](https://freeuniversitytools.com/#browser-games): 412 tools
+- [Subtitles](https://freeuniversitytools.com/#subtitles): 8 tools
 - [Finance](https://freeuniversitytools.com/#finance): 5 tools
-- [Budgeting](https://freeuniversitytools.com/#budgeting): 3 tools
 - [Wellness](https://freeuniversitytools.com/#wellness): 4 tools
-- [Health & Fitness](https://freeuniversitytools.com/#health-fitness): 3 tools
+- [Health & Fitness](https://freeuniversitytools.com/#health-fitness): 23 tools
 - [Automation Tools](https://freeuniversitytools.com/#automation): 3 tools
 - [Hackathons](https://freeuniversitytools.com/#hackathons): 2 tools
 - [Events](https://freeuniversitytools.com/#events): 3 tools
 - [Tech Communities](https://freeuniversitytools.com/#tech-communities): 5 tools
 - [Open Source Discovery](https://freeuniversitytools.com/#open-source): 42 tools
-- [Free Books](https://freeuniversitytools.com/#free-books): 259 tools
-- [Textbooks](https://freeuniversitytools.com/#textbooks): 4 tools
-- [Immersive Reader](https://freeuniversitytools.com/#immersive-reader): 8 tools
-- [Free Movies](https://freeuniversitytools.com/#free-movies): 955 tools
+- [Software Alternatives](https://freeuniversitytools.com/#software-alternatives): 47 tools
+- [Wikis & Encyclopedias](https://freeuniversitytools.com/#wikis-encyclopedias): 3 tools
+- [Text-to-Speech Readers](https://freeuniversitytools.com/#immersive-reader): 8 tools
 - [Live Streaming](https://freeuniversitytools.com/#live-streaming): 11 tools
-- [Free Stuff](https://freeuniversitytools.com/#free-stuff): 879 tools
+- [Free Resource Directories](https://freeuniversitytools.com/#free-stuff): 2482 tools
 - [Stock Photos](https://freeuniversitytools.com/#stock-photos): 3 tools
 - [Stock Video](https://freeuniversitytools.com/#stock-video): 5 tools
 - [Placeholders](https://freeuniversitytools.com/#placeholders): 4 tools
-- [Lorem Ipsum](https://freeuniversitytools.com/#lorem-ipsum): 1 tool
-- [Geography](https://freeuniversitytools.com/#geography): 3 tools
-- [History](https://freeuniversitytools.com/#history): 3 tools
+- [Lorem Ipsum](https://freeuniversitytools.com/#lorem-ipsum): 1 tools
 - [Journaling](https://freeuniversitytools.com/#journaling): 4 tools
-- [All-in-One Online Tools](https://freeuniversitytools.com/#all-in-one-tools): 11 tools
-- [Utilities](https://freeuniversitytools.com/#utilities): 7411 tools
-- [GitHub Powerhouses](https://freeuniversitytools.com/#github-powerhouses): 2045 tools
-- [Research Toolkit](https://freeuniversitytools.com/#osint-tools): 711 tools
-- [AI Research Tools](https://freeuniversitytools.com/#osint-ai-tools): 17 tools
-- [Username Search](https://freeuniversitytools.com/#osint-username): 23 tools
-- [Email Search](https://freeuniversitytools.com/#osint-email-address): 47 tools
-- [Domain Search](https://freeuniversitytools.com/#osint-domain-name): 139 tools
-- [Image Search](https://freeuniversitytools.com/#osint-image-search): 75 tools
-- [Video Search](https://freeuniversitytools.com/#osint-video-search): 15 tools
-- [Document Search](https://freeuniversitytools.com/#osint-document-search): 4 tools
-- [Maps Search](https://freeuniversitytools.com/#osint-maps-search): 78 tools
-- [Location Search](https://freeuniversitytools.com/#osint-location-search): 23 tools
-- [Safety Tools](https://freeuniversitytools.com/#osint-safety-tools): 1 tool
-- [APIs, Data & ML](https://freeuniversitytools.com/#api-data-ml): 141 tools
-- [Social Network Search](https://freeuniversitytools.com/#osint-social-networks): 88 tools
-- [Team Collaboration](https://freeuniversitytools.com/#team-collaboration): 76 tools
-- [Cloud Providers](https://freeuniversitytools.com/#cloud-providers): 73 tools
-- [Search Engines](https://freeuniversitytools.com/#osint-search-engines): 70 tools
-- [IP Address Search](https://freeuniversitytools.com/#osint-ip-mac-address): 60 tools
-- [Issue Tracking](https://freeuniversitytools.com/#issue-tracking): 58 tools
-- [Threat Intelligence](https://freeuniversitytools.com/#osint-cyber-threat-intelligence): 56 tools
+- [Popular GitHub Projects](https://freeuniversitytools.com/#github-powerhouses): 2014 tools
+- [OSINT Investigation Tools](https://freeuniversitytools.com/#osint-tools): 913 tools
+- [OSINT: AI Research Tools](https://freeuniversitytools.com/#osint-ai-tools): 19 tools
+- [OSINT: Username Search](https://freeuniversitytools.com/#osint-username): 23 tools
+- [OSINT: Email Search](https://freeuniversitytools.com/#osint-email-address): 47 tools
+- [OSINT: Domain Search](https://freeuniversitytools.com/#osint-domain-name): 139 tools
+- [OSINT: Image Search](https://freeuniversitytools.com/#osint-image-search): 75 tools
+- [OSINT: Video Search](https://freeuniversitytools.com/#osint-video-search): 15 tools
+- [OSINT: Document Search](https://freeuniversitytools.com/#osint-document-search): 4 tools
+- [OSINT: Maps Search](https://freeuniversitytools.com/#osint-maps-search): 78 tools
+- [OSINT: Location Search](https://freeuniversitytools.com/#osint-location-search): 23 tools
+- [OSINT: Safety Tools](https://freeuniversitytools.com/#osint-safety-tools): 1 tools
+- [Android & iOS Apps](https://freeuniversitytools.com/#mobile-tools): 243 tools
+- [Non-English Sites](https://freeuniversitytools.com/#non-english-tools): 184 tools
+- [APIs, Data & ML](https://freeuniversitytools.com/#api-data-ml): 143 tools
+- [Free Games](https://freeuniversitytools.com/#free-games): 138 tools
+- [Torrenting](https://freeuniversitytools.com/#torrenting): 122 tools
+- [Linux & macOS Tools](https://freeuniversitytools.com/#linux-macos-tools): 111 tools
+- [Anime & Manga](https://freeuniversitytools.com/#anime-manga): 93 tools
+- [OSINT: Social Network Search](https://freeuniversitytools.com/#osint-social-networks): 88 tools
+- [Team Collaboration](https://freeuniversitytools.com/#team-collaboration): 78 tools
+- [Cloud Providers](https://freeuniversitytools.com/#cloud-providers): 75 tools
+- [OSINT: Search Engines](https://freeuniversitytools.com/#osint-search-engines): 70 tools
+- [Emulators & Retro Games](https://freeuniversitytools.com/#emulators): 62 tools
+- [OSINT: IP Address Search](https://freeuniversitytools.com/#osint-ip-mac-address): 60 tools
+- [Issue Tracking](https://freeuniversitytools.com/#issue-tracking): 59 tools
+- [OSINT: Threat Intelligence](https://freeuniversitytools.com/#osint-cyber-threat-intelligence): 56 tools
 - [Monitoring](https://freeuniversitytools.com/#monitoring): 53 tools
-- [Public Records Search](https://freeuniversitytools.com/#osint-public-records): 44 tools
-- [Storage & Media](https://freeuniversitytools.com/#storage-media): 44 tools
+- [Storage & Media](https://freeuniversitytools.com/#storage-media): 48 tools
+- [OSINT: Public Records Search](https://freeuniversitytools.com/#osint-public-records): 44 tools
+- [Chess](https://freeuniversitytools.com/#chess): 41 tools
 - [Analytics](https://freeuniversitytools.com/#analytics): 36 tools
-- [Security & PKI](https://freeuniversitytools.com/#security-pki): 33 tools
-- [Crypto Search](https://freeuniversitytools.com/#osint-blockchain-cryptocurrency): 31 tools
-- [Phone Number Search](https://freeuniversitytools.com/#osint-telephone-numbers): 31 tools
-- [Forms](https://freeuniversitytools.com/#forms): 30 tools
-- [Testing](https://freeuniversitytools.com/#testing-tools): 30 tools
+- [Security & PKI](https://freeuniversitytools.com/#security-pki): 34 tools
+- [Internet Radio](https://freeuniversitytools.com/#radio): 33 tools
+- [Forms](https://freeuniversitytools.com/#forms): 32 tools
+- [OSINT: Crypto Search](https://freeuniversitytools.com/#osint-blockchain-cryptocurrency): 31 tools
+- [OSINT: Phone Number Search](https://freeuniversitytools.com/#osint-telephone-numbers): 31 tools
+- [Testing](https://freeuniversitytools.com/#testing-tools): 31 tools
 - [Authentication](https://freeuniversitytools.com/#authentication): 29 tools
-- [Business Records Search](https://freeuniversitytools.com/#osint-business-records): 29 tools
-- [Messaging Search](https://freeuniversitytools.com/#osint-instant-messaging): 29 tools
-- [Web Archives](https://freeuniversitytools.com/#osint-archives): 29 tools
-- [Cloud Infrastructure Search](https://freeuniversitytools.com/#osint-cloud-infrastructure): 26 tools
-- [Dev Misc Free Tiers](https://freeuniversitytools.com/#dev-misc): 25 tools
-- [Malware Analysis](https://freeuniversitytools.com/#osint-malware-analysis): 25 tools
-- [Mobile Search Tools](https://freeuniversitytools.com/#osint-mobile-osint): 24 tools
+- [OSINT: Business Records Search](https://freeuniversitytools.com/#osint-business-records): 29 tools
+- [OSINT: Messaging Search](https://freeuniversitytools.com/#osint-instant-messaging): 29 tools
+- [OSINT: Web Archives](https://freeuniversitytools.com/#osint-archives): 29 tools
+- [OSINT: Cloud Infrastructure Search](https://freeuniversitytools.com/#osint-cloud-infrastructure): 26 tools
+- [Developer Free Tiers](https://freeuniversitytools.com/#dev-misc): 25 tools
+- [OSINT: Malware Analysis](https://freeuniversitytools.com/#osint-malware-analysis): 25 tools
+- [Web Hosting](https://freeuniversitytools.com/#web-hosting): 25 tools
+- [Managed Data Services](https://freeuniversitytools.com/#managed-data): 24 tools
+- [OSINT: Mobile Search Tools](https://freeuniversitytools.com/#osint-mobile-osint): 24 tools
 - [Code Quality](https://freeuniversitytools.com/#code-quality): 23 tools
-- [People Search](https://freeuniversitytools.com/#osint-people-search-engines): 23 tools
-- [Web Hosting](https://freeuniversitytools.com/#web-hosting): 23 tools
+- [OSINT: People Search](https://freeuniversitytools.com/#osint-people-search-engines): 23 tools
 - [DNS](https://freeuniversitytools.com/#dns): 22 tools
-- [Managed Data Services](https://freeuniversitytools.com/#managed-data): 21 tools
-- [Vehicle Search](https://freeuniversitytools.com/#osint-vehicle-search): 21 tools
+- [OSINT: Vehicle Search](https://freeuniversitytools.com/#osint-vehicle-search): 22 tools
 - [CI/CD](https://freeuniversitytools.com/#ci-cd): 20 tools
-- [Dark Web Search](https://freeuniversitytools.com/#osint-dark-web): 20 tools
-- [Messaging & Streaming](https://freeuniversitytools.com/#messaging): 20 tools
+- [Downloading](https://freeuniversitytools.com/#downloading): 20 tools
+- [Messaging & Notification APIs](https://freeuniversitytools.com/#messaging): 20 tools
+- [OSINT: Dark Web Search](https://freeuniversitytools.com/#osint-dark-web): 20 tools
+- [BaaS](https://freeuniversitytools.com/#baas): 19 tools
+- [Cooking & Food](https://freeuniversitytools.com/#cooking): 19 tools
 - [PaaS](https://freeuniversitytools.com/#paas): 19 tools
-- [BaaS](https://freeuniversitytools.com/#baas): 18 tools
 - [Payment & Billing](https://freeuniversitytools.com/#payment-billing): 18 tools
 - [Tunneling & WebRTC](https://freeuniversitytools.com/#tunneling): 18 tools
 - [CDN & Protection](https://freeuniversitytools.com/#cdn): 17 tools
-- [Compliance Search](https://freeuniversitytools.com/#osint-compliance): 15 tools
 - [Crash Reporting](https://freeuniversitytools.com/#crash-reporting): 15 tools
-- [Forum Search](https://freeuniversitytools.com/#osint-forum-search): 15 tools
+- [Dev Education & Career](https://freeuniversitytools.com/#dev-education): 15 tools
+- [OSINT: Compliance Search](https://freeuniversitytools.com/#osint-compliance): 15 tools
+- [OSINT: Forum Search](https://freeuniversitytools.com/#osint-forum-search): 15 tools
 - [Translation Management](https://freeuniversitytools.com/#translation-management): 15 tools
-- [Fact-Check Tools](https://freeuniversitytools.com/#osint-fact-check): 14 tools
-- [Dating Search](https://freeuniversitytools.com/#osint-dating): 13 tools
-- [Encoding Tools](https://freeuniversitytools.com/#osint-encoding): 12 tools
-- [Classifieds Search](https://freeuniversitytools.com/#osint-classifieds): 11 tools
-- [Dev Education & Career](https://freeuniversitytools.com/#dev-education): 11 tools
+- [OSINT: Fact-Check Tools](https://freeuniversitytools.com/#osint-fact-check): 14 tools
+- [OSINT: Dating Search](https://freeuniversitytools.com/#osint-dating): 13 tools
+- [OSINT: Encoding Tools](https://freeuniversitytools.com/#osint-encoding): 13 tools
 - [Dev Free Resources](https://freeuniversitytools.com/#dev-resources): 11 tools
-- [Evidence Collection](https://freeuniversitytools.com/#osint-documentation-evidence-capture): 11 tools
+- [OSINT: Classifieds Search](https://freeuniversitytools.com/#osint-classifieds): 11 tools
+- [OSINT: Evidence Collection](https://freeuniversitytools.com/#osint-documentation-evidence-capture): 11 tools
 - [Low-Code Platforms](https://freeuniversitytools.com/#low-code): 10 tools
 - [Session Recording](https://freeuniversitytools.com/#session-recording): 10 tools
+- [Live Sports](https://freeuniversitytools.com/#live-sports): 9 tools
 - [Color Tools](https://freeuniversitytools.com/#color-tools): 8 tools
 - [Feature Flags](https://freeuniversitytools.com/#feature-flags): 8 tools
 - [Log Management](https://freeuniversitytools.com/#log-management): 8 tools
-- [Management Systems](https://freeuniversitytools.com/#management-systems): 8 tools
+- [Paywall Bypass & Web Archives](https://freeuniversitytools.com/#secret): 8 tools
 - [Screenshot APIs](https://freeuniversitytools.com/#screenshot-apis): 8 tools
-- [Secret](https://freeuniversitytools.com/#secret): 8 tools
+- [Server & Device Management](https://freeuniversitytools.com/#management-systems): 8 tools
 - [Online Poll](https://freeuniversitytools.com/#online-poll): 7 tools
-- [Research Training](https://freeuniversitytools.com/#osint-training): 7 tools
+- [OSINT: Research Training](https://freeuniversitytools.com/#osint-training): 7 tools
+- [AI Companion Chat](https://freeuniversitytools.com/#conversation): 6 tools
 - [Artifact Repos](https://freeuniversitytools.com/#artifact-repos): 6 tools
 - [Code Generation](https://freeuniversitytools.com/#code-generation): 6 tools
-- [Conversation Tools](https://freeuniversitytools.com/#conversation): 6 tools
 - [Dev Blogging](https://freeuniversitytools.com/#dev-blogging): 6 tools
-- [File Analysis](https://freeuniversitytools.com/#osint-file-analysis): 6 tools
+- [OSINT: File Analysis](https://freeuniversitytools.com/#osint-file-analysis): 6 tools
 - [AI Image Editing](https://freeuniversitytools.com/#ai-image-editing): 5 tools
 - [Cloud Management](https://freeuniversitytools.com/#cloud-management): 5 tools
 - [Mobile Distribution](https://freeuniversitytools.com/#mobile-distribution): 5 tools
@@ -237,10 +276,10 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [IaaS](https://freeuniversitytools.com/#iaas): 4 tools
 - [Remote Desktop](https://freeuniversitytools.com/#remote-desktop): 4 tools
 - [Search Tools](https://freeuniversitytools.com/#search-tools): 4 tools
-- [Community Search](https://freeuniversitytools.com/#osint-community-search): 3 tools
-- [Media Verification](https://freeuniversitytools.com/#osint-media-verification): 3 tools
+- [OSINT: Community Search](https://freeuniversitytools.com/#osint-community-search): 3 tools
+- [OSINT: Media Verification](https://freeuniversitytools.com/#osint-media-verification): 3 tools
 - [Package Build](https://freeuniversitytools.com/#package-build): 3 tools
+- [OSINT: Transport Search](https://freeuniversitytools.com/#osint-transport-search): 2 tools
 - [Phone Number APIs](https://freeuniversitytools.com/#phone-apis): 2 tools
-- [Transport Search](https://freeuniversitytools.com/#osint-transport-search): 2 tools
-- [Decoding Tools](https://freeuniversitytools.com/#osint-decoding): 1 tool
-- [Flutter Tools](https://freeuniversitytools.com/#flutter-tools): 1 tool
+- [Flutter Tools](https://freeuniversitytools.com/#flutter-tools): 1 tools
+- [OSINT: Decoding Tools](https://freeuniversitytools.com/#osint-decoding): 1 tools

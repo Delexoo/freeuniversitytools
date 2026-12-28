@@ -1,6 +1,7 @@
 """Build compact tools index for the home search from data/student-directory.html."""
 import json
 import re
+from html import unescape
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -8,13 +9,19 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_blurbs import KNOWN_BLURBS, SHORT_CAT
-from catalog_filters import UTILITY_ACTIONS, is_junk_utility
-from catalog_subjects import subject_for
+from catalog_categories import MIN_NEW_CATEGORY_SIZE, NEW_SLUGS, NEW_TITLES, display_title
+from catalog_filters import UTILITY_ACTIONS, is_junk_utility, is_removed
+from catalog_subjects import TITLES as SUBJECT_TITLES
+from catalog_subjects import placement_for, subject_for
 from catalog_top3 import CATEGORY_TOP3
 
 ROOT = Path(__file__).resolve().parent.parent
 HTML_PATH = ROOT / "data" / "student-directory.html"
 OUT_PATH = ROOT / "data" / "scroll-tools.json"
+# Scraped descriptions / site names (apply_tool_blurbs.py)
+ENRICH_PATH = ROOT / "data" / "tool-enrichment.json"
+# Scraped-text category moves (classify_tools.py)
+OVERRIDES_PATH = ROOT / "data" / "category-overrides.json"
 
 LINK_RE = re.compile(
     r'<a\s+href="([^"]+)"[^>]*class="tool-link"[^>]*data-pricing="([^"]*)"[^>]*>'
@@ -900,26 +907,74 @@ def assign_category_ranks(tools: list[dict]) -> None:
     print(f"Top 3 assigned in {ranked_cats} categories")
 
 
+def load_json(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"warn: could not read {path.name}: {exc}")
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def load_overrides() -> dict[str, dict]:
+    """Approved review rows beat automatic moves for the same tool."""
+    data = load_json(OVERRIDES_PATH)
+    merged: dict[str, dict] = {}
+    for bucket in ("auto", "approved"):
+        for tid, row in (data.get(bucket) or {}).items():
+            if isinstance(row, dict) and row.get("s"):
+                merged[str(tid)] = row
+    return merged
+
+
+def has_known_blurb(key: str, domain: str) -> bool:
+    d = (domain or "").lower()
+    return key in KNOWN_BLURBS or (d in KNOWN_BLURBS and d not in SHARED_HOST_DOMAINS)
+
+
+def looks_generated_name(name: str, domain: str) -> bool:
+    """Importer names built from the domain ("Ktimusic" for ktimusic.blogspot.com)."""
+    parts = (domain or "").lower().split(".")
+    if len(parts) >= 3 and parts[0] in {"app", "en", "web", "m", "my"}:
+        parts = parts[1:]
+    brand = re.sub(r"[^a-z0-9]", "", parts[0] if parts else "")
+    squashed = re.sub(r"[^a-z0-9]", "", (name or "").lower())
+    return bool(brand) and squashed == brand
+
+
 def main():
     html = HTML_PATH.read_text(encoding="utf-8")
     tools = []
     seen: set[str] = set()
     kind_counts: dict[str, int] = {}
     external = load_external_blurbs()
+    enrichment = load_json(ENRICH_PATH)
+    overrides = load_overrides()
+    moved_from: dict[int, tuple[str, str]] = {}
+    sections = SECTION_RE.findall(html)
 
-    for cat_slug, cat_title, block in SECTION_RE.findall(html):
+    slug_titles: dict[str, str] = {}
+    for cat_slug, cat_title, _ in sections:
+        canon_slug, canon_title, _ = resolve_category(cat_slug, cat_title.strip())
+        slug_titles.setdefault(canon_slug, canon_title)
+    slug_titles.update(SUBJECT_TITLES)
+    slug_titles.update(NEW_TITLES)
+
+    for cat_slug, cat_title, block in sections:
         orig_slug = cat_slug
         orig_title = cat_title.strip()
         canon_slug, canon_title, force_kind = resolve_category(orig_slug, orig_title)
         for href, pricing, icon, fallback, name in LINK_RE.findall(block):
             href = href.strip()
-            if not href.startswith("http"):
+            if not href.startswith("http") or is_removed(href):
                 continue
             key = norm_url(href)
             if key in seen:
                 continue
             seen.add(key)
-            clean_name = name.strip() or domain_of(href)
+            clean_name = unescape(name).strip() or domain_of(href)
             if is_bad_name(clean_name):
                 continue
             domain = domain_of(href)
@@ -932,10 +987,21 @@ def main():
             elif force_kind == "extension" and kind == "website":
                 kind = "extension"
 
+            # Hand placements, then scraped-text overrides, then keyword rules
             tool_slug, tool_title = subject_for(canon_slug, clean_name, href, domain) or (
                 canon_slug,
                 canon_title,
             )
+            override = overrides.get(key)
+            if (
+                override
+                and not placement_for(href, domain)
+                and override.get("from") == tool_slug
+                and override["s"] != tool_slug
+            ):
+                moved_from[len(tools)] = (tool_slug, tool_title)
+                tool_slug = override["s"]
+                tool_title = slug_titles.get(tool_slug) or override.get("c") or tool_slug
 
             display_name = clean_name
             blurb = None
@@ -943,6 +1009,20 @@ def main():
                 display_name, blurb = utility_label_and_blurb(
                     clean_name, domain, href, kind
                 )
+
+            enriched = enrichment.get(key) or {}
+            real_name = (enriched.get("name") or "").strip()
+            if real_name and (
+                tool_slug == "utilities" or looks_generated_name(clean_name, domain)
+            ):
+                display_name = real_name
+            if enriched.get("x") and not has_known_blurb(key, domain):
+                blurb = brief(enriched["x"], 140)
+            # "Microsoft Visio" alone reads like the paid app itself
+            if domain == "openalternative.co" and re.match(
+                r"^/alternatives/[^/]+/?$", urlparse(href).path
+            ) and not display_name.lower().startswith("alternatives"):
+                display_name = f"Alternatives to {display_name}"
 
             kind_counts[kind] = kind_counts.get(kind, 0) + 1
             tools.append(
@@ -970,6 +1050,20 @@ def main():
                     ),
                 }
             )
+
+    sizes: dict[str, int] = {}
+    for tool in tools:
+        sizes[tool["s"]] = sizes.get(tool["s"], 0) + 1
+    reverted = 0
+    for idx, (prev_slug, prev_title) in moved_from.items():
+        tool = tools[idx]
+        if tool["s"] in NEW_SLUGS and sizes[tool["s"]] < MIN_NEW_CATEGORY_SIZE:
+            tool["s"], tool["c"] = prev_slug, prev_title
+            reverted += 1
+    for tool in tools:
+        tool["c"] = display_title(tool["s"], tool["c"])
+    print(f"Scraped-text overrides applied: {len(moved_from) - reverted} (reverted {reverted})")
+    print(f"Enrichment entries: {len(enrichment)}")
 
     assign_category_ranks(tools)
 

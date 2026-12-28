@@ -18,6 +18,7 @@ TITLES: dict[str, str] = {
     "art-museums": "Art & Museums",
     "music-learning": "Music Learning",
     "chess": "Chess",
+    "sat-prep": "SAT Prep",
     "test-prep": "Test Prep",
     "flashcards": "Flashcards",
     "homework-help": "Homework Help",
@@ -38,7 +39,7 @@ TITLES: dict[str, str] = {
     "language-learning": "Language Learning",
     "english": "English",
     "mathematics": "Mathematics Tools",
-    "programming": "Code Learning",
+    "programming": "Programming",
     "cybersecurity": "Cybersecurity Learning",
     "drawing": "Drawing",
     "focus": "Focus",
@@ -119,14 +120,22 @@ PLACEMENTS: dict[str, str] = {
     "quizgecko.com": "flashcards",
     "revisely.com": "flashcards",
     "rosettastone.com/flashcards": "flashcards",
+    "1600.lol": "sat-prep",
+    "bluebooky.org": "sat-prep",
+    "satsuite.collegeboard.org": "sat-prep",
+    "khanacademy.org/sat": "sat-prep",
+    "mcelroytutoring.com/lower.php": "sat-prep",
+    "satslayer.org": "sat-prep",
+    "satslayer.vercel.app": "sat-prep",
+    "satdbfor.me": "sat-prep",
+    "satarchive.com": "sat-prep",
+    "discourse.32bit.cafe/t/resources-list-for-the-personal-web": "programming",
     "collegeboard.org": "test-prep",
-    "khanacademy.org/sat": "test-prep",
     "magoosh.com": "test-prep",
     "240tutoring.com": "test-prep",
     "testprepreview.com": "test-prep",
     "examsnet.com": "test-prep",
     "apfrqs.com": "test-prep",
-    "bluebooky.org": "test-prep",
     "ieltswritingpractice.app": "test-prep",
     "ieltswritingchecker.org": "test-prep",
     "reddit.com/r/catpreparation": "test-prep",
@@ -165,6 +174,9 @@ RULES: list[tuple[str, re.Pattern[str], set[str]]] = [
     ("cybersecurity", re.compile(
         r"\b(ctf\w*|capture the flag|cyber ?security|ethical hacking|pentest\w*|"
         r"penetration testing|hack ?the ?box|tryhackme|overthewire|picoctf)\b"), NOT_GITHUB),
+    ("sat-prep", re.compile(
+        r"\b(digital sat|official sat|psat\w*|bluebook|sat (prep|practice|pdfs?|tests?|questions?|"
+        r"question ?bank|math|reading|writing|vocab\w*|scores?|study))\b"), NOT_GITHUB),
     ("test-prep", re.compile(
         r"\b(ielts|toefl|gre|gmat|lsat|mcat|igcse|gcse|a ?levels?|jee|neet|upsc|"
         r"sat (prep|practice|pdfs?|tests?)|official sat|digital sat|act (prep|practice)|"
@@ -313,11 +325,21 @@ def _placement(url: str, domain: str) -> str | None:
     return PLACEMENTS.get(d)
 
 
-def subject_for(slug: str, name: str, url: str, domain: str) -> tuple[str, str] | None:
-    """Return (slug, title) when a tool on a broad shelf belongs somewhere specific."""
-    if slug not in BROAD:
-        return None
+def placement_for(url: str, domain: str) -> tuple[str, str] | None:
+    """Hand placement for this URL, if any."""
     target = _placement(url, domain)
+    return (target, TITLES[target]) if target else None
+
+
+def subject_for(slug: str, name: str, url: str, domain: str) -> tuple[str, str] | None:
+    """Return (slug, title) when a tool belongs somewhere more specific.
+
+    Hand placements apply on every shelf; keyword rules only re-home tools
+    that sit on a broad shelf.
+    """
+    target = _placement(url, domain)
+    if not target and slug not in BROAD:
+        return None
     if not target:
         text = _text(name, url, domain)
         for rule_slug, pattern, sources in RULES:

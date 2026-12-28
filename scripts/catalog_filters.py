@@ -2,6 +2,29 @@
 from __future__ import annotations
 
 import re
+from urllib.parse import urlparse
+
+# Links removed on purpose. Stored as host + path (no scheme, "www.", or
+# trailing slash) so source rescrapes and staging imports can't re-add them.
+REMOVED_URLS: frozenset[str] = frozenset(
+    {
+        "websites.umich.edu/~archive",
+        "2012books.lardbucket.org",
+        "schmitztimo.wordpress.com/2026/04/07/a-brief-cantonese-manual",
+        "abookofcreatures.com",
+    }
+)
+
+
+def removed_key(url: str) -> str:
+    p = urlparse((url or "").strip().rstrip("/"))
+    host = (p.netloc or "").lower().replace("www.", "")
+    return f"{host}{p.path.rstrip('/')}".lower()
+
+
+def is_removed(url: str) -> bool:
+    return removed_key(url) in REMOVED_URLS
+
 
 def is_junk_utility(name: str, url: str, domain: str) -> bool:
     """Drop invite links, CDN files, and other non-tool Utilities junk."""

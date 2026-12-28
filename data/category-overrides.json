@@ -1,0 +1,2868 @@
+{
+ "auto": {
+  "github.com/cipher387": {
+   "s": "osint-tools",
+   "c": "OSINT Investigation Tools",
+   "from": "github-powerhouses",
+   "score": 6
+  },
+  "github.com/animethemes": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "github-powerhouses",
+   "score": 6
+  },
+  "github.com/theintrodb": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "github-powerhouses",
+   "score": 6
+  },
+  "github.com/freeciv": {
+   "s": "history",
+   "c": "History",
+   "from": "github-powerhouses",
+   "score": 6
+  },
+  "edumail.su": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "courses",
+   "score": 12
+  },
+  "games.digipen.edu": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "courses",
+   "score": 7
+  },
+  "pcsx-redux.consoledev.net": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "courses",
+   "score": 7
+  },
+  "puzzlemaker.discoveryeducation.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "courses",
+   "score": 11
+  },
+  "cognitoedu.org": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "courses",
+   "score": 9
+  },
+  "numberfields.asu.edu/numberfields": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "courses",
+   "score": 6
+  },
+  "cemc.uwaterloo.ca/resources/courseware": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "courses",
+   "score": 6
+  },
+  "mathnet.mit.edu": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "courses",
+   "score": 6
+  },
+  "radiologyeducation.com": {
+   "s": "medicine",
+   "c": "Medicine",
+   "from": "courses",
+   "score": 6
+  },
+  "meded.ucsd.edu/clinicalmed/introduction.html": {
+   "s": "medicine",
+   "c": "Medicine",
+   "from": "courses",
+   "score": 12
+  },
+  "exoplanetarchive.ipac.caltech.edu": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "courses",
+   "score": 9
+  },
+  "plato.stanford.edu/index.html": {
+   "s": "philosophy",
+   "c": "Philosophy",
+   "from": "courses",
+   "score": 9
+  },
+  "iep.utm.edu": {
+   "s": "philosophy",
+   "c": "Philosophy",
+   "from": "courses",
+   "score": 6
+  },
+  "logitext.mit.edu/tutorial": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "courses",
+   "score": 6
+  },
+  "drawingtutorials101.com": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "courses",
+   "score": 8
+  },
+  "learnnatively.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "courses",
+   "score": 11
+  },
+  "livelingua.com/courses/cantonese": {
+   "s": "language-learning",
+   "c": "Language Learning",
+   "from": "courses",
+   "score": 9
+  },
+  "learnpython.org": {
+   "s": "programming",
+   "c": "Programming",
+   "from": "courses",
+   "score": 9
+  },
+  "cognito.org": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "courses",
+   "score": 6
+  },
+  "lingual-ninja.com": {
+   "s": "language-learning",
+   "c": "Language Learning",
+   "from": "courses",
+   "score": 6
+  },
+  "ten.guide": {
+   "s": "language-learning",
+   "c": "Language Learning",
+   "from": "courses",
+   "score": 9
+  },
+  "openalternative.co": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "switching.software": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/self-hosted": {
+   "s": "self-hosted",
+   "c": "Self-Hosted Apps",
+   "from": "free-stuff",
+   "score": 9
+  },
+  "openalternative.co/about": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "bsky.app/profile/openalternative.co": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "mastodon.social/@openalternative": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/customer-io": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/dub-partners": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/affonso": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/screen-studio": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/voiceflow": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/clerk": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/google-analytics": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/tolgee": {
+   "s": "translation",
+   "c": "Translation Tools",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/crowdin": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/vanta": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/life360": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/zo-computer": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/make": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/glide": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/browserbase": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/microsoft-visio": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/rustdesk": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/anydesk": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/unreal-engine": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/google-photos": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/firebase": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/homekit": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "wotaku.wiki/websites": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "subs4free.info": {
+   "s": "subtitles",
+   "c": "Subtitles",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "freegogpcgames.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "freeciv.org": {
+   "s": "history",
+   "c": "History",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "ifwiki.org": {
+   "s": "history",
+   "c": "History",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "freeguessr.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "wikipedia.org/wiki/list_of_online_encyclopedias": {
+   "s": "wikis-encyclopedias",
+   "c": "Wikis & Encyclopedias",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "wikipedia.org": {
+   "s": "wikis-encyclopedias",
+   "c": "Wikis & Encyclopedias",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "wiki-timeline.com": {
+   "s": "history",
+   "c": "History",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "vostfree.ws": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "subs4free.club": {
+   "s": "subtitles",
+   "c": "Subtitles",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/opsgenie": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/daytona": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/sprites": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/algolia": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/n8n": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/capcut": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/postman": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/power-bi": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/notion": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/spotify": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/wisprflow": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 9
+  },
+  "openalternative.co/alternatives/lovable": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/discord": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/cursor": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "openalternative.co/alternatives/microsoft-word": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "phantom.lol": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "free-stuff",
+   "score": 9
+  },
+  "promptomania.com": {
+   "s": "ai-image-generators",
+   "c": "AI Image Generators",
+   "from": "free-stuff",
+   "score": 9
+  },
+  "imagepromptguru.net": {
+   "s": "ai-image-generators",
+   "c": "AI Image Generators",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "dockge.kuma.pet": {
+   "s": "self-hosted",
+   "c": "Self-Hosted Apps",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "coorenlabs.com": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "sub.wyzie.io": {
+   "s": "subtitles",
+   "c": "Subtitles",
+   "from": "free-stuff",
+   "score": 6
+  },
+  "cp-algorithms.com": {
+   "s": "programming",
+   "c": "Programming",
+   "from": "free-stuff",
+   "score": 9
+  },
+  "qrcodly.de": {
+   "s": "link-shorteners",
+   "c": "Link Shorteners",
+   "from": "utilities",
+   "score": 6
+  },
+  "oceanhero.today": {
+   "s": "earth-science",
+   "c": "Earth & Weather",
+   "from": "utilities",
+   "score": 6
+  },
+  "shortshare.app": {
+   "s": "link-shorteners",
+   "c": "Link Shorteners",
+   "from": "utilities",
+   "score": 6
+  },
+  "unshorten.me": {
+   "s": "link-shorteners",
+   "c": "Link Shorteners",
+   "from": "utilities",
+   "score": 6
+  },
+  "h1.nu": {
+   "s": "link-shorteners",
+   "c": "Link Shorteners",
+   "from": "utilities",
+   "score": 6
+  },
+  "temptom.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "utilities",
+   "score": 6
+  },
+  "ghostinbox.net": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "utilities",
+   "score": 6
+  },
+  "minuteinbox.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "utilities",
+   "score": 6
+  },
+  "cybdetective.com": {
+   "s": "osint-tools",
+   "c": "OSINT Investigation Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "keygenmusic.tk": {
+   "s": "music",
+   "c": "Music Streaming & Downloads",
+   "from": "utilities",
+   "score": 6
+  },
+  "tunein.com": {
+   "s": "radio",
+   "c": "Internet Radio",
+   "from": "utilities",
+   "score": 6
+  },
+  "kuasark.com/en": {
+   "s": "radio",
+   "c": "Internet Radio",
+   "from": "utilities",
+   "score": 6
+  },
+  "accuradio.com": {
+   "s": "radio",
+   "c": "Internet Radio",
+   "from": "utilities",
+   "score": 6
+  },
+  "radioside.com": {
+   "s": "radio",
+   "c": "Internet Radio",
+   "from": "utilities",
+   "score": 6
+  },
+  "onlineradiobox.com": {
+   "s": "radio",
+   "c": "Internet Radio",
+   "from": "utilities",
+   "score": 6
+  },
+  "theonestopradio.com": {
+   "s": "radio",
+   "c": "Internet Radio",
+   "from": "utilities",
+   "score": 6
+  },
+  "ukradiolive.com": {
+   "s": "radio",
+   "c": "Internet Radio",
+   "from": "utilities",
+   "score": 6
+  },
+  "flacmusic.info": {
+   "s": "music",
+   "c": "Music Streaming & Downloads",
+   "from": "utilities",
+   "score": 6
+  },
+  "vgmrips.net/packs": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "midloop.net": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "rate.house": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "lyricstranslate.com": {
+   "s": "translation",
+   "c": "Translation Tools",
+   "from": "utilities",
+   "score": 9
+  },
+  "chordly.co.uk": {
+   "s": "music-learning",
+   "c": "Music Learning",
+   "from": "utilities",
+   "score": 6
+  },
+  "watch.corsflix.net": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "watch.corsflix.dpdns.org": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "hexa.su": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "cinezo.net": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "flikhub.net": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "chillflix.lol": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "web.nxsha.app": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "vidplay.to": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "bingr.one": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "showbox.media": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "ww1.goojara.to": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "primewire.mov": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "primewire.zip": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "primeshows.org": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "anixx.fun": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "1flex.org": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "1tube.org": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "watch.filmu.in": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "fireflix.pages.dev": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "vidbox.dev": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "cinehd.app": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "flyflix.net": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "cinevibe.to": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "zynema.co": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "flickerminiproxy.pages.dev": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "amberflix.xyz": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "cinego.co": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "popcornflix.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "viddsee.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "zero1cine.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "0xdb.org": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "everythingmoe.com": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "everythingmoe.org": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "anymex.vercel.app": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "aninami.site": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "nekowatch.xyz": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "luciferdonghua.in": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 9
+  },
+  "cksub.org": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "bstsrs.in": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "topsrs.day": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "srstop.link": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "vidbox.dev/asian-drama": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "retroflix.org": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "thewutangcollection.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "nukkard.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "cinetimes.org/en": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "europeanfilmgateway.eu": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "russianfilmhub.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "strumyk.pk": {
+   "s": "live-sports",
+   "c": "Live Sports",
+   "from": "utilities",
+   "score": 6
+  },
+  "mlblive.net": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "sozo.azamov.me": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "medeberiya.net": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "4khdhub.link": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "filmgo.live": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "hdencode.org": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "rmz.cr": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "sub.wyzie.ru": {
+   "s": "subtitles",
+   "c": "Subtitles",
+   "from": "utilities",
+   "score": 6
+  },
+  "instant.io": {
+   "s": "torrenting",
+   "c": "Torrenting",
+   "from": "utilities",
+   "score": 6
+  },
+  "nyaa.si": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "nyaa.iss.one": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "nyaa.iss.ink": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "greasyfork.org/en/scripts/15222": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "foundfootagecritic.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "anilist.co": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "anisearch.com": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "ratingraph.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "phi-phenomenon.org": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "nothing-to-watch.port80.ch": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "cinetrii.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "syedgakbar.com/projects/dst": {
+   "s": "translation",
+   "c": "Translation Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "subshifter.bitsnbites.eu": {
+   "s": "subtitles",
+   "c": "Subtitles",
+   "from": "utilities",
+   "score": 6
+  },
+  "veed.io/tools/auto-subtitle-generator-online": {
+   "s": "subtitles",
+   "c": "Subtitles",
+   "from": "utilities",
+   "score": 6
+  },
+  "justsubtitles.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "yifysubtitles.ch": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "yts-subs.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "kitsunekko.net": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "downsub.com": {
+   "s": "subtitles",
+   "c": "Subtitles",
+   "from": "utilities",
+   "score": 6
+  },
+  "bingeclock.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "theintrodb.org": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "greasyfork.org/en/scripts/407284": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "imsdb.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "transcripts.foreverdreaming.org": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "runpee.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "shotonwhat.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "bechdeltest.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "atlasofwonders.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 9
+  },
+  "steamora.net": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "triahgames.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "worldofpcgames.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "stevvgame.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "bluemaxima.org/kahvibreak": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "thegamingemporium.com/categories/decompilations-recompilations": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "yavsrg.net": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "osudroid.moe": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "sonolus.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "planetemu.net": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "emucr.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "savefileconverter.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "romheaven.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "cdromance.org": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "wowroms.com/en": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "romstime.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "zophar.net": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "blueroms.ws": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "roms2000.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "retrostic.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "romshq.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "emu-land.net/en": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "player1.eu": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "hexrom.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "theoldcomputer.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "emuparadise.me": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "romslab.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "nswtl.info": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "nopaystation.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "superpsx.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "gam.onl": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "afterplay.io/play/recently-played": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "playgames.onl": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "vizzed.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "classicgames.me": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "bestoldgames.net": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "classicdosgames.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "sega-play.online": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "c64online.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "arkadium.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "crosshare.org": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "bestcrosswords.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "hovercats.gg": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "regexcrossword.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "crosswordlabs.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "xwords-generator.de/en": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "dles.gg": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "dles.aukspot.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "alldle.net": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "infinitewordles.org": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "thewordsearch.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "playwordsmyth.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "crosswordle.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "boardgameplay.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "classic-mahjong.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "play.fancade.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "y8.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "quenq.com/arcade": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "gamezhero.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "gamepuma.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "flashlegacy.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "iogames.party": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "dan-ball.jp/en": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "selenite.cc": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 9
+  },
+  "selenite.skysthelimit.dev": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 9
+  },
+  "selenite.skys.day": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 9
+  },
+  "skribbl.io": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "utilities",
+   "score": 6
+  },
+  "drawbattle.io": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "utilities",
+   "score": 6
+  },
+  "drawwars.io": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "utilities",
+   "score": 6
+  },
+  "drawize.com": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "utilities",
+   "score": 6
+  },
+  "gamingcouch.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "koalabeast.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "yucata.de/en": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "gpop.io": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "mk48.io": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "aberoth.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "territorial.io": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "buzzinga.io": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "actorle.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "scenewise.io": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "aniguessr.com": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "factorday.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "akouzoukos.com/apotris/play": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "akouzoukos.com/apotris": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "geohub.gg": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "worldguessr.com": {
+   "s": "geography",
+   "c": "Geography",
+   "from": "utilities",
+   "score": 6
+  },
+  "timeguessr.com": {
+   "s": "history",
+   "c": "History",
+   "from": "utilities",
+   "score": 6
+  },
+  "artifactguesser.com": {
+   "s": "art-museums",
+   "c": "Art & Museums",
+   "from": "utilities",
+   "score": 6
+  },
+  "grimmory.org": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "wtr-lab.com": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "novelbuddy.io": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "novelbuddy.com": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "novgo.net": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 9
+  },
+  "wuxiaworld.com": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "wuxiadreams.com": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "asianhobbyist.com": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "oceanofepub.net": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "audioaz.com": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "natomanga.com": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "tobari.moe": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 9
+  },
+  "mgeko.cc": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 9
+  },
+  "retromags.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "taleem360.com": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "utilities",
+   "score": 6
+  },
+  "medicalstudyzone.com": {
+   "s": "medicine",
+   "c": "Medicine",
+   "from": "utilities",
+   "score": 6
+  },
+  "earlymoderntexts.com": {
+   "s": "philosophy",
+   "c": "Philosophy",
+   "from": "utilities",
+   "score": 6
+  },
+  "celt.ucc.ie": {
+   "s": "history",
+   "c": "History",
+   "from": "utilities",
+   "score": 6
+  },
+  "deremilitari.org/articles": {
+   "s": "history",
+   "c": "History",
+   "from": "utilities",
+   "score": 6
+  },
+  "targum.info/targumic-texts": {
+   "s": "translation",
+   "c": "Translation Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "ranobedb.org": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "kenmei.co": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 9
+  },
+  "spin.moe": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "libbyapp.com": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "gitlab.com/lazylibrarian/lazylibrarian": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "1ddl.org": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "ddlspot.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "debridmediamanager.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "borr.dev": {
+   "s": "programming",
+   "c": "Programming",
+   "from": "utilities",
+   "score": 6
+  },
+  "sourceforge.net/projects/avogadro": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 6
+  },
+  "planetmath.org": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 9
+  },
+  "mathcha.io": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 9
+  },
+  "algebrarules.com": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 9
+  },
+  "stitz-zeager.com": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "mathigon.org": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "3blue1brown.com": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 9
+  },
+  "madasmaths.com": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "coolmath.com": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 9
+  },
+  "cut-the-knot.org": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "stattrek.com": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "engineersedge.com": {
+   "s": "engineering",
+   "c": "Engineering & Electronics",
+   "from": "utilities",
+   "score": 6
+  },
+  "cesdb.com": {
+   "s": "engineering",
+   "c": "Engineering & Electronics",
+   "from": "utilities",
+   "score": 6
+  },
+  "wokwi.com": {
+   "s": "engineering",
+   "c": "Engineering & Electronics",
+   "from": "utilities",
+   "score": 6
+  },
+  "pinouts.org": {
+   "s": "engineering",
+   "c": "Engineering & Electronics",
+   "from": "utilities",
+   "score": 6
+  },
+  "webqc.org": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 9
+  },
+  "chm.bris.ac.uk/motm/motm.htm": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 6
+  },
+  "video-tutor.net": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 9
+  },
+  "periodicvideos.com": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 6
+  },
+  "chemtube3d.com": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 6
+  },
+  "organicchemistrydata.org": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 6
+  },
+  "webqc.org/balance.php": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 6
+  },
+  "chemexper.com": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 9
+  },
+  "zperiod.app": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 6
+  },
+  "images-of-elements.com": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 6
+  },
+  "webelements.com": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 6
+  },
+  "periodictable.com": {
+   "s": "chemistry",
+   "c": "Chemistry",
+   "from": "utilities",
+   "score": 6
+  },
+  "ocearch.org": {
+   "s": "earth-science",
+   "c": "Earth & Weather",
+   "from": "utilities",
+   "score": 6
+  },
+  "radiologyassistant.nl": {
+   "s": "medicine",
+   "c": "Medicine",
+   "from": "utilities",
+   "score": 6
+  },
+  "emergencymedicinecases.com": {
+   "s": "medicine",
+   "c": "Medicine",
+   "from": "utilities",
+   "score": 6
+  },
+  "tccc.org.ua/en": {
+   "s": "medicine",
+   "c": "Medicine",
+   "from": "utilities",
+   "score": 6
+  },
+  "space.com": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "utilities",
+   "score": 6
+  },
+  "astronautix.com": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "utilities",
+   "score": 6
+  },
+  "in-the-sky.org": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "utilities",
+   "score": 6
+  },
+  "atlasof.space": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "utilities",
+   "score": 6
+  },
+  "omgspace.net": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "utilities",
+   "score": 6
+  },
+  "worldwidetelescope.org": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "utilities",
+   "score": 6
+  },
+  "esahubble.org": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "utilities",
+   "score": 6
+  },
+  "spacetelescopelive.org": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "utilities",
+   "score": 6
+  },
+  "esawebb.org": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "utilities",
+   "score": 6
+  },
+  "iss-sim.spacex.com": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "utilities",
+   "score": 6
+  },
+  "james.darpinian.com/satellites": {
+   "s": "astronomy",
+   "c": "Astronomy & Space",
+   "from": "utilities",
+   "score": 6
+  },
+  "onthisday.com": {
+   "s": "history",
+   "c": "History",
+   "from": "utilities",
+   "score": 6
+  },
+  "seademons.weebly.com": {
+   "s": "earth-science",
+   "c": "Earth & Weather",
+   "from": "utilities",
+   "score": 6
+  },
+  "flagdoku.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "visualizingsep.com": {
+   "s": "philosophy",
+   "c": "Philosophy",
+   "from": "utilities",
+   "score": 6
+  },
+  "muted.io": {
+   "s": "music-learning",
+   "c": "Music Learning",
+   "from": "utilities",
+   "score": 6
+  },
+  "muted.io/circle-of-fifths": {
+   "s": "music-learning",
+   "c": "Music Learning",
+   "from": "utilities",
+   "score": 6
+  },
+  "hooktheory.com/trends": {
+   "s": "music-learning",
+   "c": "Music Learning",
+   "from": "utilities",
+   "score": 6
+  },
+  "jamstart.app": {
+   "s": "music-learning",
+   "c": "Music Learning",
+   "from": "utilities",
+   "score": 6
+  },
+  "911tabs.com": {
+   "s": "music-learning",
+   "c": "Music Learning",
+   "from": "utilities",
+   "score": 6
+  },
+  "drawingnow.com": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "utilities",
+   "score": 6
+  },
+  "artist-reference.com": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "utilities",
+   "score": 6
+  },
+  "ranartblog.com": {
+   "s": "art-museums",
+   "c": "Art & Museums",
+   "from": "utilities",
+   "score": 6
+  },
+  "hypercubing.xyz": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "tacticornot.com": {
+   "s": "browser-games",
+   "c": "Browser Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "openingtree.com": {
+   "s": "chess",
+   "c": "Chess",
+   "from": "utilities",
+   "score": 6
+  },
+  "365chess.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "danobang.com": {
+   "s": "language-learning",
+   "c": "Language Learning",
+   "from": "utilities",
+   "score": 6
+  },
+  "sounter.com": {
+   "s": "language-learning",
+   "c": "Language Learning",
+   "from": "utilities",
+   "score": 6
+  },
+  "verbix.com": {
+   "s": "language-learning",
+   "c": "Language Learning",
+   "from": "utilities",
+   "score": 6
+  },
+  "elllo.org": {
+   "s": "english",
+   "c": "English",
+   "from": "utilities",
+   "score": 6
+  },
+  "talkenglish.com": {
+   "s": "english",
+   "c": "English",
+   "from": "utilities",
+   "score": 6
+  },
+  "ielts69.com": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "utilities",
+   "score": 6
+  },
+  "dethitiengnhat.com/en": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "utilities",
+   "score": 6
+  },
+  "realkana.com": {
+   "s": "language-learning",
+   "c": "Language Learning",
+   "from": "utilities",
+   "score": 9
+  },
+  "digmandarin.com": {
+   "s": "language-learning",
+   "c": "Language Learning",
+   "from": "utilities",
+   "score": 6
+  },
+  "archchinese.com": {
+   "s": "language-learning",
+   "c": "Language Learning",
+   "from": "utilities",
+   "score": 6
+  },
+  "laoshi.io": {
+   "s": "flashcards",
+   "c": "Flashcards",
+   "from": "utilities",
+   "score": 6
+  },
+  "checkio.org": {
+   "s": "programming",
+   "c": "Programming",
+   "from": "utilities",
+   "score": 6
+  },
+  "codingame.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 6
+  },
+  "studyplan.dev": {
+   "s": "programming",
+   "c": "Programming",
+   "from": "utilities",
+   "score": 6
+  },
+  "skilled.dev": {
+   "s": "programming",
+   "c": "Programming",
+   "from": "utilities",
+   "score": 6
+  },
+  "toph.co": {
+   "s": "programming",
+   "c": "Programming",
+   "from": "utilities",
+   "score": 9
+  },
+  "prashantbarahi.com.np/docs/algorithms/intro": {
+   "s": "programming",
+   "c": "Programming",
+   "from": "utilities",
+   "score": 6
+  },
+  "visualgo.net": {
+   "s": "programming",
+   "c": "Programming",
+   "from": "utilities",
+   "score": 6
+  },
+  "algorithm-visualizer.org": {
+   "s": "programming",
+   "c": "Programming",
+   "from": "utilities",
+   "score": 6
+  },
+  "savemyexams.com": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "utilities",
+   "score": 9
+  },
+  "papers.xtremepape.rs": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "utilities",
+   "score": 6
+  },
+  "crackap.com": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "utilities",
+   "score": 9
+  },
+  "exam-mate.com/pastpapers": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "utilities",
+   "score": 9
+  },
+  "studyhatch.com": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "utilities",
+   "score": 6
+  },
+  "revisionscience.com": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "utilities",
+   "score": 6
+  },
+  "pw.live": {
+   "s": "test-prep",
+   "c": "Test Prep",
+   "from": "utilities",
+   "score": 6
+  },
+  "wbo.ophir.dev": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "utilities",
+   "score": 6
+  },
+  "mathnotepad.com": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "mathdf.com": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "maxima.sourceforge.io": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "ht.ac.uk": {
+   "s": "history",
+   "c": "History",
+   "from": "utilities",
+   "score": 6
+  },
+  "encyclosearch.org": {
+   "s": "wikis-encyclopedias",
+   "c": "Wikis & Encyclopedias",
+   "from": "utilities",
+   "score": 6
+  },
+  "lutris.net": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "gamingonlinux.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "gitlab.com/cyber5k/mistborn": {
+   "s": "vpn",
+   "c": "VPN",
+   "from": "utilities",
+   "score": 6
+  },
+  "dashy.to": {
+   "s": "self-hosted",
+   "c": "Self-Hosted Apps",
+   "from": "utilities",
+   "score": 6
+  },
+  "gopeed.com": {
+   "s": "torrenting",
+   "c": "Torrenting",
+   "from": "utilities",
+   "score": 6
+  },
+  "m.filmcity12.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "worldmets.com": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "aniworld.to": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "subs4series.com": {
+   "s": "subtitles",
+   "c": "Subtitles",
+   "from": "utilities",
+   "score": 6
+  },
+  "cloudy.pk": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "softkomik.com": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 9
+  },
+  "raw1001.net": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 9
+  },
+  "imvbox.com": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "utilities",
+   "score": 6
+  },
+  "novelmania.com.br": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "tsundoku.com.br": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "utilities",
+   "score": 6
+  },
+  "anilabx.xyz": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "romsenespanol.com": {
+   "s": "emulators",
+   "c": "Emulators & Retro Games",
+   "from": "utilities",
+   "score": 9
+  },
+  "wolfmax4k.com": {
+   "s": "torrenting",
+   "c": "Torrenting",
+   "from": "utilities",
+   "score": 6
+  },
+  "akiba-team.org": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "heavenmanga.com": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "inmanga.com": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "skymangas.com": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "kingsmanga.net": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 6
+  },
+  "trwebtoon.com": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "utilities",
+   "score": 9
+  },
+  "oss.gallery/projects/typesense": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "utilities",
+   "score": 6
+  },
+  "mumarshahbaz.github.io/oscilloscope-online-v2/setup.html": {
+   "s": "engineering",
+   "c": "Engineering & Electronics",
+   "from": "utilities",
+   "score": 6
+  },
+  "translatedlabs.com": {
+   "s": "translation",
+   "c": "Translation Tools",
+   "from": "utilities",
+   "score": 6
+  },
+  "openalternative.co/alternatives/airtable": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "ai",
+   "score": 6
+  },
+  "openalternative.co/alternatives/claude-code": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "ai",
+   "score": 6
+  },
+  "openalternative.co/alternatives/claude": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "ai",
+   "score": 6
+  },
+  "zemail.me": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 9
+  },
+  "emailnator.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "tempr.email/en": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "mail.tm": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "etempmail.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "guerrillamail.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "tempemail.cc": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "temp-gmail.ghostinbox.net": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "yopmail.com/email-generator": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "trashmail.ws": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "disposablemail.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "fakemail.net": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "adguard.com/adguard-temp-mail/overview.html": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 9
+  },
+  "tempmailo.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 9
+  },
+  "xeramail.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 9
+  },
+  "tempmail.altmails.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 9
+  },
+  "mail.cx": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "tempail.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "mail-temp.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 9
+  },
+  "emailfake.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "emailondeck.com": {
+   "s": "temp-email",
+   "c": "Temporary Email",
+   "from": "ai",
+   "score": 6
+  },
+  "entertainme.fun": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "ai",
+   "score": 6
+  },
+  "netnaija.film": {
+   "s": "free-movies",
+   "c": "Free Movies",
+   "from": "ai",
+   "score": 9
+  },
+  "allmanga.to": {
+   "s": "anime-manga",
+   "c": "Anime & Manga",
+   "from": "ai",
+   "score": 6
+  },
+  "mainportal66.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "ai",
+   "score": 6
+  },
+  "ai-bingo.lipsumar.io": {
+   "s": "ai-image-generators",
+   "c": "AI Image Generators",
+   "from": "ai",
+   "score": 6
+  },
+  "apps.microsoft.com/detail/9p08t4jltqnk": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "ai",
+   "score": 9
+  },
+  "audiozaic.com": {
+   "s": "free-books",
+   "c": "Free Books",
+   "from": "ai",
+   "score": 9
+  },
+  "betterexplained.com": {
+   "s": "mathematics",
+   "c": "Mathematics Tools",
+   "from": "ai",
+   "score": 9
+  },
+  "flashka.ai": {
+   "s": "flashcards",
+   "c": "Flashcards",
+   "from": "ai",
+   "score": 6
+  },
+  "gizmo.ai": {
+   "s": "flashcards",
+   "c": "Flashcards",
+   "from": "ai",
+   "score": 6
+  },
+  "openalternative.co/alternatives/apple-airdrop": {
+   "s": "software-alternatives",
+   "c": "Software Alternatives",
+   "from": "ai",
+   "score": 6
+  },
+  "opensourcegen.com": {
+   "s": "ai-image-generators",
+   "c": "AI Image Generators",
+   "from": "ai",
+   "score": 6
+  },
+  "modelscope.ai/civision/imagegeneration": {
+   "s": "ai-image-generators",
+   "c": "AI Image Generators",
+   "from": "ai",
+   "score": 6
+  },
+  "chat.sakana.ai/translate": {
+   "s": "translation",
+   "c": "Translation Tools",
+   "from": "ai",
+   "score": 6
+  },
+  "ml-visualized.com": {
+   "s": "programming",
+   "c": "Programming",
+   "from": "ai",
+   "score": 6
+  },
+  "samurai-gamers.com": {
+   "s": "free-games",
+   "c": "Free Games",
+   "from": "ai",
+   "score": 6
+  },
+  "magma.com": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "ai",
+   "score": 6
+  },
+  "malmal.app": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "ai",
+   "score": 6
+  },
+  "drawpile.net": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "ai",
+   "score": 9
+  },
+  "sketchtoy.com": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "ai",
+   "score": 6
+  },
+  "sketchbook.com": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "ai",
+   "score": 9
+  },
+  "monstermash.zone": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "ai",
+   "score": 6
+  },
+  "docs.thesevenpens.com/drawtab": {
+   "s": "drawing",
+   "c": "Drawing",
+   "from": "ai",
+   "score": 6
+  }
+ },
+ "approved": {},
+ "rejected": {}
+}

@@ -7,6 +7,15 @@ KNOWN_BLURBS = {
     "orbint.net": "OSINT research toolkit for open-source investigations",
     "eye2.ai": "Compare replies from multiple AI models side by side",
     "vocalremover.org": "Separate vocals and instrumentals from any song",
+    "1600.lol": "SAT practice questions, timed practice tests, score planning, and study guides",
+    "bluebooky.org": "Practice in a replica of the College Board Bluebook digital SAT app",
+    "satslayer.org": "Free SAT question bank with 3,000+ questions and custom practice tests",
+    "satdbfor.me": "Searchable bank of official SAT practice questions by skill and difficulty",
+    "satarchive.com": "Archive of SAT, SAT Subject Test, and PSAT practice tests and study material",
+    "khanacademy.org/sat": "Khan Academy's free official SAT prep lessons and practice",
+    "discourse.32bit.cafe/t/resources-list-for-the-personal-web/49": (
+        "Curated list of HTML, CSS, and hosting resources for building your own website"
+    ),
     "uncensored.chat": "Unfiltered AI chat with fewer content limits",
     "uncensored.ai": "Unfiltered AI chat with fewer content limits",
     "cluely.com": "Live AI helper that can see your screen and meetings",

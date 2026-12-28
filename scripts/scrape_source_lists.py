@@ -19,7 +19,7 @@ import httpx
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalog_filters import is_junk_utility
+from catalog_filters import REMOVED_URLS, is_junk_utility
 
 ROOT = Path(__file__).resolve().parent.parent
 SCROLL = ROOT / "data" / "scroll-tools.json"
@@ -111,7 +111,7 @@ def clean_name(text: str) -> str:
 
 
 def load_existing_ids() -> set[str]:
-    seen: set[str] = set()
+    seen: set[str] = set(REMOVED_URLS)
     if SCROLL.exists():
         try:
             tools = json.loads(SCROLL.read_text(encoding="utf-8"))

@@ -26,7 +26,7 @@ For a security problem in this repository or on freeuniversitytools.com, follow 
 
 1. Fork the repository and create a branch.
 2. Keep the change focused. A new listing and a redesign should not share one pull request.
-3. Match the surrounding code. The catalog source is `data/student-directory.html`. Search and the home graph read `data/scroll-tools.json`, `data/home-graph-tools.json`, and `data/home-categories.json`.
+3. Match the surrounding code. The catalog source is `data/student-directory.html`. Search and the home graph read `data/scroll-tools.json`, `data/home-graph-tools.json`, and `data/home-categories.json`. Scraped descriptions and category moves come from the Obscura pipeline in [scripts/enrich_tool_blurbs.md](scripts/enrich_tool_blurbs.md).
 4. Preview locally:
 
 ```bash

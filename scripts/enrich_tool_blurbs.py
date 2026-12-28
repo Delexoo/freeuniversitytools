@@ -3,8 +3,10 @@
 
 Sources (priority):
   1. GitHub REST API description + topics for github.com/owner/repo
-  2. Site meta / Open Graph / Twitter description (HTTP)
-  3. First meaningful paragraph as a last resort
+  2. Obscura scrape cache (JS-rendered meta / Open Graph / body text),
+     written by scripts/obscura_scrape.py
+  3. Site meta / Open Graph / Twitter description (plain HTTP)
+  4. First meaningful paragraph as a last resort
 
 Writes JSONL checkpoints outside the web root (safe to interrupt/restart).
 Apply results with: python scripts/apply_tool_blurbs.py
@@ -44,6 +46,7 @@ from enrichment_paths import (  # noqa: E402
     results_path,
     summary_path,
 )
+from obscura_scrape import best_description, load_scrape_cache  # noqa: E402
 
 TOOLS_PATH = ROOT / "data" / "scroll-tools.json"
 OUT_DIR = enrichment_dir()
@@ -404,6 +407,7 @@ async def enrich_one(
     token: str | None,
     gh_gate: HostGate,
     web_gate: HostGate,
+    scraped: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     tid = str(tool.get("id") or "")
     url = str(tool.get("u") or "")
@@ -425,6 +429,12 @@ async def enrich_one(
         "fetched_at": utc_now(),
     }
 
+    snap = (scraped or {}).get(tid) or {}
+    obscura_raw = best_description(snap) if snap.get("ok") else ""
+    if snap.get("ok"):
+        row["site_name"] = (snap.get("site") or "").strip() or None
+        row["title"] = (snap.get("title") or "").strip() or None
+
     try:
         repo = parse_github_repo(url)
         raw = ""
@@ -436,14 +446,18 @@ async def enrich_one(
             raw, topics, source = await fetch_github(
                 client, owner, name, token, gh_gate
             )
-            if source == "github_rate_limit":
+            if source == "github_rate_limit" and not obscura_raw:
                 row["error"] = source
                 return row
-            if not raw:
+            if not raw and obscura_raw:
+                raw, source = obscura_raw, "obscura"
+            elif not raw:
                 # Fall through to HTML scrape of the repo page
                 raw2, source2 = await fetch_site(client, url, web_gate)
                 if raw2:
                     raw, source = raw2, source2
+        elif obscura_raw and not is_junk(obscura_raw):
+            raw, source = obscura_raw, "obscura"
         else:
             raw, source = await fetch_site(client, url, web_gate)
 
@@ -489,6 +503,8 @@ async def run(args: argparse.Namespace) -> None:
     )
     done = {} if args.force else load_checkpoint(RESULTS_PATH)
     token = args.token or os.environ.get("GITHUB_TOKEN") or None
+    scraped = load_scrape_cache()
+    print(f"Obscura scrape cache: {len(scraped)} records")
 
     pending = [
         t
@@ -530,7 +546,9 @@ async def run(args: argparse.Namespace) -> None:
         async def worker(tool: dict[str, Any]) -> None:
             nonlocal ok_n, fail_n
             async with sem:
-                row = await enrich_one(client, tool, token, gh_gate, web_gate)
+                row = await enrich_one(
+                    client, tool, token, gh_gate, web_gate, scraped
+                )
             async with lock:
                 writer.append(row)
                 if row.get("ok"):

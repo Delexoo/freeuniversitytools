@@ -21,6 +21,15 @@ def enrichment_dir() -> Path:
     return path
 
 
+def obscura_dir() -> Path:
+    """Default install folder for the Obscura binaries (never committed)."""
+    return enrichment_dir().parent / "obscura"
+
+
+def scrape_path() -> Path:
+    return enrichment_dir() / "scrape.jsonl"
+
+
 def results_path() -> Path:
     return enrichment_dir() / "blurbs.jsonl"
 

@@ -1,0 +1,161 @@
+{
+ "note": "Report only. Nothing here is removed automatically; check each link by hand. likely_dead = parked domains, 404 pages, and DNS/connection/TLS failures seen on two checks in a row. unverified = a single failed check (run --retry-errors to confirm) or a page that loaded but rendered nothing readable (often a JavaScript app). Timeouts, robots.txt blocks, and bot walls are counted in errors but not listed.",
+ "likely_dead_count": 1,
+ "unverified_count": 12,
+ "errors": {
+  "bot_challenge": 22,
+  "timeout": 20,
+  "robots_blocked": 7,
+  "tls_error": 4,
+  "dns_not_found": 2,
+  "other_error": 1,
+  "connection_failed": 1
+ },
+ "likely_dead": [
+  {
+   "id": "learnedeasy.com",
+   "name": "Learnedeasy",
+   "url": "https://learnedeasy.com",
+   "category": "Online Courses",
+   "reason": "soft_404",
+   "title": "404 Not Found",
+   "detail": "",
+   "checked_at": "2026-12-28T12:08:11.048727+00:00",
+   "failed_checks": 1
+  }
+ ],
+ "unverified": [
+  {
+   "id": "www-cs-students.stanford.edu/~amitp/gameprog.html",
+   "name": "Gameprog.Html",
+   "url": "http://www-cs-students.stanford.edu/~amitp/gameprog.html",
+   "category": "Online Courses",
+   "reason": "connection_failed",
+   "title": "",
+   "detail": "Network error: Network error: http://www-cs-students.stanford.edu/~amitp/gameprog.html: error sending request for url (http://www-cs-students.stanford.edu/~amitp/gameprog.html): client error (SendRequ",
+   "checked_at": "2026-12-28T12:08:11.048727+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "learningdl.net",
+   "name": "Learningdl",
+   "url": "https://learningdl.net",
+   "category": "Online Courses",
+   "reason": "dns_not_found",
+   "title": "",
+   "detail": "Network error: Network error: https://learningdl.net/: error sending request for url (https://learningdl.net/): client error (Connect): dns error: No such host is known. (os error 11001)",
+   "checked_at": "2026-12-28T12:06:42.229390+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "stackoverflow.com",
+   "name": "Stack Overflow",
+   "url": "https://stackoverflow.com/",
+   "category": "Online Courses",
+   "reason": "dns_not_found",
+   "title": "",
+   "detail": "Network error: Request blocked: https://stackoverflow.com/: error sending request for url (https://stackoverflow.com/): client error (Connect): dns error: Request blocked: SSRF blocked: 'stackoverflow",
+   "checked_at": "2026-12-28T12:06:42.229390+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "educationalhub.in",
+   "name": "Educationalhub",
+   "url": "https://educationalhub.in",
+   "category": "Online Courses",
+   "reason": "empty_page",
+   "title": "",
+   "detail": "",
+   "checked_at": "2026-12-28T12:06:42.229390+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "phet.colorado.edu/en/simulations/filter",
+   "name": "Filter",
+   "url": "https://phet.colorado.edu/en/simulations/filter?subjects=chemistry&type=html%2Cprototype",
+   "category": "Online Courses",
+   "reason": "empty_page",
+   "title": "",
+   "detail": "",
+   "checked_at": "2026-12-28T12:08:11.048727+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "globaledge.msu.edu",
+   "name": "Globaledge",
+   "url": "https://globaledge.msu.edu",
+   "category": "Online Courses",
+   "reason": "empty_page",
+   "title": "",
+   "detail": "",
+   "checked_at": "2026-12-28T12:08:11.048727+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "learn.nzsl.nz",
+   "name": "Learn",
+   "url": "https://learn.nzsl.nz",
+   "category": "Online Courses",
+   "reason": "empty_page",
+   "title": "",
+   "detail": "",
+   "checked_at": "2026-12-28T12:08:11.048727+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "ilc.cuhk.edu.hk/workshop/chinese/cantonese/onlinecantonese",
+   "name": "Onlinecantonese",
+   "url": "https://www.ilc.cuhk.edu.hk/workshop/Chinese/Cantonese/OnlineCantonese",
+   "category": "Online Courses",
+   "reason": "empty_page",
+   "title": "",
+   "detail": "",
+   "checked_at": "2026-12-28T12:08:11.048727+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "uncensored.chat",
+   "name": "Uncensored AI",
+   "url": "https://uncensored.chat",
+   "category": "Must Try!",
+   "reason": "tls_error",
+   "title": "",
+   "detail": "Network error: Network error: https://uncensored.chat/: error sending request for url (https://uncensored.chat/): client error (Connect): tls handshake eof",
+   "checked_at": "2026-12-28T11:52:03.945380+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "tech2.npm.edu.tw/720vr/enhome.html",
+   "name": "Enhome.Html",
+   "url": "https://tech2.npm.edu.tw/720vr/enHome.html",
+   "category": "Online Courses",
+   "reason": "tls_error",
+   "title": "",
+   "detail": "Network error: Network error: https://tech2.npm.edu.tw/720vr/enHome.html: error sending request for url (https://tech2.npm.edu.tw/720vr/enHome.html): client error (Connect): tls handshake eof",
+   "checked_at": "2026-12-28T12:08:11.048727+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "ecg.bidmc.harvard.edu/maven/mavenmain.asp",
+   "name": "Mavenmain.Asp",
+   "url": "https://ecg.bidmc.harvard.edu/maven/mavenmain.asp",
+   "category": "Online Courses",
+   "reason": "tls_error",
+   "title": "",
+   "detail": "Network error: Network error: https://ecg.bidmc.harvard.edu/maven/mavenmain.asp: error sending request for url (https://ecg.bidmc.harvard.edu/maven/mavenmain.asp): client error (Connect): tls handshak",
+   "checked_at": "2026-12-28T12:08:11.048727+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "talkingdictionary.swarthmore.edu",
+   "name": "Talkingdictionary",
+   "url": "https://talkingdictionary.swarthmore.edu",
+   "category": "Online Courses",
+   "reason": "tls_error",
+   "title": "",
+   "detail": "Network error: Network error: https://talkingdictionary.swarthmore.edu/: error sending request for url (https://talkingdictionary.swarthmore.edu/): client error (Connect): invalid peer certificate: Un",
+   "checked_at": "2026-12-28T12:08:11.048727+00:00",
+   "failed_checks": 1
+  }
+ ]
+}
