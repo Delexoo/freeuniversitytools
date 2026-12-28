@@ -1,17 +1,28 @@
 {
  "note": "Report only. Nothing here is removed automatically; check each link by hand. likely_dead = parked domains, 404 pages, and DNS/connection/TLS failures seen on two checks in a row. unverified = a single failed check (run --retry-errors to confirm) or a page that loaded but rendered nothing readable (often a JavaScript app). Timeouts, robots.txt blocks, and bot walls are counted in errors but not listed.",
- "likely_dead_count": 1,
- "unverified_count": 12,
+ "likely_dead_count": 2,
+ "unverified_count": 16,
  "errors": {
-  "bot_challenge": 22,
-  "timeout": 20,
-  "robots_blocked": 7,
-  "tls_error": 4,
-  "dns_not_found": 2,
+  "timeout": 86,
+  "bot_challenge": 30,
+  "robots_blocked": 9,
+  "tls_error": 5,
+  "dns_not_found": 5,
   "other_error": 1,
   "connection_failed": 1
  },
  "likely_dead": [
+  {
+   "id": "github.com/kalyan-deva/hacking-bug-bounty-books",
+   "name": "Hacking-Bug-Bounty-Books",
+   "url": "https://github.com/Kalyan-Deva/Hacking-Bug-Bounty-Books",
+   "category": "Cybersecurity Learning",
+   "reason": "soft_404",
+   "title": "Page not found · GitHub · GitHub",
+   "detail": "",
+   "checked_at": "2026-12-28T15:10:01.534614+00:00",
+   "failed_checks": 1
+  },
   {
    "id": "learnedeasy.com",
    "name": "Learnedeasy",
@@ -37,6 +48,17 @@
    "failed_checks": 1
   },
   {
+   "id": "picoctf.org",
+   "name": "picoCTF",
+   "url": "https://www.picoctf.org/",
+   "category": "Cybersecurity Learning",
+   "reason": "dns_not_found",
+   "title": "",
+   "detail": "Network error: Network error: https://www.picoctf.org/: error sending request for url (https://www.picoctf.org/): client error (Connect): dns error: No such host is known. (os error 11001)",
+   "checked_at": "2026-12-28T15:05:33.803207+00:00",
+   "failed_checks": 1
+  },
+  {
    "id": "learningdl.net",
    "name": "Learningdl",
    "url": "https://learningdl.net",
@@ -56,6 +78,28 @@
    "title": "",
    "detail": "Network error: Request blocked: https://stackoverflow.com/: error sending request for url (https://stackoverflow.com/): client error (Connect): dns error: Request blocked: SSRF blocked: 'stackoverflow",
    "checked_at": "2026-12-28T12:06:42.229390+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "codeweb.chat",
+   "name": "Code Web Chat",
+   "url": "https://codeweb.chat/",
+   "category": "Programming",
+   "reason": "dns_not_found",
+   "title": "",
+   "detail": "Network error: Network error: https://codeweb.chat/: error sending request for url (https://codeweb.chat/): client error (Connect): dns error: No such host is known. (os error 11001)",
+   "checked_at": "2026-12-28T15:04:22.088799+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "gitstar-ranking.com",
+   "name": "Gitstar Ranking",
+   "url": "https://gitstar-ranking.com/",
+   "category": "Programming",
+   "reason": "dns_not_found",
+   "title": "",
+   "detail": "Network error: Network error: https://gitstar-ranking.com/: error sending request for url (https://gitstar-ranking.com/): client error (Connect): dns error: No such host is known. (os error 11001)",
+   "checked_at": "2026-12-28T15:03:06.178810+00:00",
    "failed_checks": 1
   },
   {
@@ -155,6 +199,17 @@
    "title": "",
    "detail": "Network error: Network error: https://talkingdictionary.swarthmore.edu/: error sending request for url (https://talkingdictionary.swarthmore.edu/): client error (Connect): invalid peer certificate: Un",
    "checked_at": "2026-12-28T12:08:11.048727+00:00",
+   "failed_checks": 1
+  },
+  {
+   "id": "jmcrafter26.github.io/badges",
+   "name": "⁠Fancy Badges",
+   "url": "https://jmcrafter26.github.io/badges/",
+   "category": "Programming",
+   "reason": "tls_error",
+   "title": "",
+   "detail": "Network error: Network error: https://jmcrafter26.github.io/badges/: error sending request for url (https://jmcrafter26.github.io/badges/): client error (Connect): tls handshake eof",
+   "checked_at": "2026-12-28T15:03:06.178810+00:00",
    "failed_checks": 1
   }
  ]

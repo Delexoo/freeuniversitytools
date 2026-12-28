@@ -421,6 +421,8 @@
     radio: "Live internet radio stations from around the world.",
     "anime-manga": "Manga readers, anime news, and anime search.",
     "live-sports": "Live sports streams and scores.",
+    "video-editors": "Video editors for cutting and exporting clips.",
+    "video-tools": "YouTube helpers, upscalers, players, and other video utilities.",
     emulators: "Emulators, ROM tools, and retro game archives.",
     cooking: "Recipes, cooking communities, and drink guides.",
   };

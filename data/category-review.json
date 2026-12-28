@@ -1,6 +1,6 @@
 {
  "note": "Set approve to true, false, or another category slug, then run python scripts/classify_tools.py --apply-review",
- "count": 1891,
+ "count": 1894,
  "rows": [
   {
    "id": "adguard.com/en/adguard-safari/overview.html",
@@ -2162,7 +2162,7 @@
   },
   {
    "id": "tothemoon.ser.asu.edu",
-   "name": "Tothemoon",
+   "name": "March to the Moon",
    "url": "https://tothemoon.ser.asu.edu",
    "from": "courses",
    "from_title": "Online Courses",
@@ -2630,7 +2630,7 @@
   },
   {
    "id": "anatomylearning.com",
-   "name": "Anatomylearning",
+   "name": "Anatomy Learning",
    "url": "https://anatomylearning.com",
    "from": "courses",
    "from_title": "Online Courses",
@@ -2638,7 +2638,7 @@
    "suggest_title": "Biology & Anatomy",
    "score": 5,
    "runner_up": 1,
-   "evidence": "anatomylearning anatomylearning com anatomy learning by dr r blanco salado anatomy learning explore int…",
+   "evidence": "anatomy learning anatomylearning com anatomy learning by dr r blanc…",
    "approve": null
   },
   {
@@ -5438,7 +5438,7 @@
   },
   {
    "id": "atlas.hks.harvard.edu",
-   "name": "Atlas",
+   "name": "The Atlas of Economic Complexity",
    "url": "https://atlas.hks.harvard.edu",
    "from": "courses",
    "from_title": "Online Courses",
@@ -5446,7 +5446,7 @@
    "suggest_title": "Economics",
    "score": 4,
    "runner_up": 0,
-   "evidence": "atlas atlas hks harvard edu the atlas of economic complexity atlas of economic complexity visualize global tr…",
+   "evidence": "the atlas of economic complexity atlas hks harvard edu the atlas of economic comp…",
    "approve": null
   },
   {
@@ -6282,6 +6282,19 @@
    "approve": null
   },
   {
+   "id": "github.com/dujltqzv/some-many-books",
+   "name": "Some-Many-Books",
+   "url": "https://github.com/Dujltqzv/Some-Many-Books",
+   "from": "pdf",
+   "from_title": "PDF Tools",
+   "suggest": "engineering",
+   "suggest_title": "Engineering & Electronics",
+   "score": 9,
+   "runner_up": 6,
+   "evidence": "…ldraw x7 indesign cs6 pdf php pdf pdf pdf ai pdf 20 pdf pro engineer 5 0 pdf r pdf flash cs6 pdf pdf 2016 autodesk inventor pdf…",
+   "approve": null
+  },
+  {
    "id": "radioshackcatalogs.com",
    "name": "Radioshackcat…",
    "url": "https://www.radioshackcatalogs.com",
@@ -6309,7 +6322,7 @@
   },
   {
    "id": "learntocloud.guide",
-   "name": "Learntocloud",
+   "name": "Learn to Cloud",
    "url": "https://learntocloud.guide",
    "from": "courses",
    "from_title": "Online Courses",
@@ -6317,7 +6330,7 @@
    "suggest_title": "Engineering & Electronics",
    "score": 4,
    "runner_up": 0,
-   "evidence": "learntocloud learntocloud guide learn to cloud free cloud engineering curriculum information is now abundant understanding is not…",
+   "evidence": "learn to cloud learntocloud guide learn to cloud free cloud engineering curriculum information is now abundant understanding is not…",
    "approve": null
   },
   {
@@ -7115,7 +7128,7 @@
   },
   {
    "id": "learnwitholiver.com",
-   "name": "Learnwitholiver",
+   "name": "LearnWithOliver",
    "url": "https://www.learnwitholiver.com",
    "from": "courses",
    "from_title": "Online Courses",
@@ -7439,19 +7452,6 @@
    "approve": null
   },
   {
-   "id": "freelearninglist.org",
-   "name": "Freelearninglist",
-   "url": "https://freelearninglist.org",
-   "from": "courses",
-   "from_title": "Online Courses",
-   "suggest": "free-books",
-   "suggest_title": "Free Books",
-   "score": 3,
-   "runner_up": 1,
-   "evidence": "…and neatly categorized includes you tube channels podcasts e books courses and more provided as a free service by the school o…",
-   "approve": null
-  },
-  {
    "id": "freeplrdownloads.com",
    "name": "Freeplrdownloads",
    "url": "https://freeplrdownloads.com",
@@ -7657,6 +7657,19 @@
    "score": 3,
    "runner_up": 0,
    "evidence": "…lo autor g nero y origen descubre tu pr xima lectura en sky novels",
+   "approve": null
+  },
+  {
+   "id": "freelearninglist.org",
+   "name": "The Free Learning List",
+   "url": "https://freelearninglist.org",
+   "from": "courses",
+   "from_title": "Online Courses",
+   "suggest": "free-books",
+   "suggest_title": "Free Books",
+   "score": 3,
+   "runner_up": 1,
+   "evidence": "…and neatly categorized includes you tube channels podcasts e books courses and more provided as a free service by the school o…",
    "approve": null
   },
   {
@@ -9741,7 +9754,7 @@
   },
   {
    "id": "letslearnhangul.com",
-   "name": "Letslearnhangul",
+   "name": "Let’s Learn Hangul!",
    "url": "http://letslearnhangul.com",
    "from": "courses",
    "from_title": "Online Courses",
@@ -13745,7 +13758,7 @@
   },
   {
    "id": "learnablemeta.com",
-   "name": "Learnablemeta",
+   "name": "Learnable Meta",
    "url": "https://learnablemeta.com",
    "from": "courses",
    "from_title": "Online Courses",
@@ -13753,7 +13766,7 @@
    "suggest_title": "Geography",
    "score": 4,
    "runner_up": 0,
-   "evidence": "…arnable meta new way to learn geo guessing new way to learn geoguessr",
+   "evidence": "…arnable meta new way to learn geo guessing new way to learn geoguessr new way to learn geoguessr browse maps get started your bro…",
    "approve": null
   },
   {
@@ -15097,7 +15110,7 @@
   },
   {
    "id": "signlearner.com",
-   "name": "Signlearner",
+   "name": "Sign Learner",
    "url": "https://signlearner.com",
    "from": "courses",
    "from_title": "Online Courses",
@@ -15105,7 +15118,7 @@
    "suggest_title": "Language Learning",
    "score": 4,
    "runner_up": 0,
-   "evidence": "signlearner signlearner com sign learner learn sign language as you browse the internet browse the internet and sign lan…",
+   "evidence": "sign learner signlearner com sign learner learn sign language as you browse the internet browse the internet and sign lan…",
    "approve": null
   },
   {
@@ -15262,19 +15275,6 @@
    "score": 3,
    "runner_up": 0,
    "evidence": "…n partner improve your english speaking skills make friends language exchange",
-   "approve": null
-  },
-  {
-   "id": "frenchtutorial.com",
-   "name": "Frenchtutorial",
-   "url": "http://www.frenchtutorial.com",
-   "from": "courses",
-   "from_title": "Online Courses",
-   "suggest": "language-learning",
-   "suggest_title": "Language Learning",
-   "score": 3,
-   "runner_up": 0,
-   "evidence": "frenchtutorial frenchtutorial com the french tutorial learn french for free the french tutorial the french tutorial is a chari…",
    "approve": null
   },
   {
@@ -15717,6 +15717,19 @@
    "score": 3,
    "runner_up": 0,
    "evidence": "studyspanish studyspanish com if you want to learn to speak spanish you ve come to the right place",
+   "approve": null
+  },
+  {
+   "id": "frenchtutorial.com",
+   "name": "The French Tutorial",
+   "url": "http://www.frenchtutorial.com",
+   "from": "courses",
+   "from_title": "Online Courses",
+   "suggest": "language-learning",
+   "suggest_title": "Language Learning",
+   "score": 3,
+   "runner_up": 0,
+   "evidence": "the french tutorial frenchtutorial com the french tutorial learn french for free the french tutorial the french tutorial is a chari…",
    "approve": null
   },
   {
@@ -16240,8 +16253,21 @@
    "approve": null
   },
   {
+   "id": "edumedia.com",
+   "name": "EduMedia",
+   "url": "https://www.edumedia.com",
+   "from": "courses",
+   "from_title": "Online Courses",
+   "suggest": "mathematics",
+   "suggest_title": "Mathematics Tools",
+   "score": 5,
+   "runner_up": 1,
+   "evidence": "edu media edumedia com interactive science and math simulations for stem edu media edu media teach science with…",
+   "approve": null
+  },
+  {
    "id": "edu-games.org",
-   "name": "Edu Games",
+   "name": "edu-games.org",
    "url": "https://www.edu-games.org",
    "from": "courses",
    "from_title": "Online Courses",
@@ -16250,19 +16276,6 @@
    "score": 5,
    "runner_up": 4,
    "evidence": "…intable worksheets for kids teachers can instantly generate math word esl and classroom ready activities edu games made easy…",
-   "approve": null
-  },
-  {
-   "id": "edumedia.com",
-   "name": "Edumedia",
-   "url": "https://www.edumedia.com",
-   "from": "courses",
-   "from_title": "Online Courses",
-   "suggest": "mathematics",
-   "suggest_title": "Mathematics Tools",
-   "score": 5,
-   "runner_up": 1,
-   "evidence": "edumedia edumedia com interactive science and math simulations for stem edu media edu media teach science with…",
    "approve": null
   },
   {
@@ -16371,7 +16384,7 @@
   },
   {
    "id": "hscmathsbytopic.firsteducation.com.au",
-   "name": "Hscmathsbytopic",
+   "name": "HSC Maths By Topic",
    "url": "https://hscmathsbytopic.firsteducation.com.au",
    "from": "courses",
    "from_title": "Online Courses",
@@ -16379,7 +16392,7 @@
    "suggest_title": "Mathematics Tools",
    "score": 3,
    "runner_up": 0,
-   "evidence": "hscmathsbytopic hscmathsbytopic firsteducation com au hsc maths by topic web site created using create react app",
+   "evidence": "hsc maths by topic hscmathsbytopic firsteducation com au hsc maths by…",
    "approve": null
   },
   {
@@ -17541,7 +17554,7 @@
   },
   {
    "id": "languagelearning.site",
-   "name": "Languagelearning",
+   "name": "Language Learning",
    "url": "https://languagelearning.site",
    "from": "courses",
    "from_title": "Online Courses",
@@ -18073,6 +18086,19 @@
    "approve": null
   },
   {
+   "id": "oyc.yale.edu",
+   "name": "Yale Courses",
+   "url": "https://oyc.yale.edu/",
+   "from": "courses",
+   "from_title": "Online Courses",
+   "suggest": "philosophy",
+   "suggest_title": "Philosophy",
+   "score": 4,
+   "runner_up": 0,
+   "evidence": "…u welcome open yale courses image introduction to political philosophy with steven b",
+   "approve": null
+  },
+  {
    "id": "apps.gnome.org",
    "name": "Apps",
    "url": "https://apps.gnome.org",
@@ -18477,7 +18503,7 @@
   },
   {
    "id": "tutorialkart.com",
-   "name": "Tutorialkart",
+   "name": "TutorialKart",
    "url": "https://www.tutorialkart.com",
    "from": "courses",
    "from_title": "Online Courses",
@@ -18516,7 +18542,7 @@
   },
   {
    "id": "learn.shayhowe.com",
-   "name": "Learn",
+   "name": "Learn to Code HTML & CSS",
    "url": "https://learn.shayhowe.com",
    "from": "courses",
    "from_title": "Online Courses",
@@ -18524,7 +18550,7 @@
    "suggest_title": "Programming",
    "score": 5,
    "runner_up": 0,
-   "evidence": "learn learn shayhowe com learn to code html css beginner advanced learn to code html css learn to…",
+   "evidence": "learn to code html css learn shayhowe com learn to code html css beginner…",
    "approve": null
   },
   {
@@ -18555,7 +18581,7 @@
   },
   {
    "id": "python.org",
-   "name": "Python",
+   "name": "Python.org",
    "url": "https://www.python.org/",
    "from": "courses",
    "from_title": "Online Courses",
@@ -18568,7 +18594,7 @@
   },
   {
    "id": "qb64tutorial.com",
-   "name": "Qb64Tutorial",
+   "name": "QB64 Tutorial",
    "url": "https://www.qb64tutorial.com",
    "from": "courses",
    "from_title": "Online Courses",
@@ -19035,6 +19061,19 @@
    "approve": null
   },
   {
+   "id": "learncssgrid.com",
+   "name": "Learn CSS Grid",
+   "url": "https://learncssgrid.com",
+   "from": "courses",
+   "from_title": "Online Courses",
+   "suggest": "programming",
+   "suggest_title": "Programming",
+   "score": 3,
+   "runner_up": 0,
+   "evidence": "learn css grid learncssgrid com learn css grid a guide to learning cs…",
+   "approve": null
+  },
+  {
    "id": "learnbyexample.github.io",
    "name": "LearnByExample",
    "url": "https://learnbyexample.github.io/",
@@ -19045,19 +19084,6 @@
    "score": 3,
    "runner_up": 0,
    "evidence": "…rnbyexample github io hello here are some awesome deals for programming books and courses during the 2026 festive season yeah yeah…",
-   "approve": null
-  },
-  {
-   "id": "learncssgrid.com",
-   "name": "Learncssgrid",
-   "url": "https://learncssgrid.com",
-   "from": "courses",
-   "from_title": "Online Courses",
-   "suggest": "programming",
-   "suggest_title": "Programming",
-   "score": 3,
-   "runner_up": 0,
-   "evidence": "learncssgrid learncssgrid com learn css grid a guide to learning css grid jonathan suh learn css gr…",
    "approve": null
   },
   {
@@ -19192,7 +19218,7 @@
   },
   {
    "id": "projectlearn.io",
-   "name": "Projectlearn",
+   "name": "ProjectLearn",
    "url": "https://projectlearn.io",
    "from": "courses",
    "from_title": "Online Courses",
@@ -19200,7 +19226,7 @@
    "suggest_title": "Programming",
    "score": 3,
    "runner_up": 0,
-   "evidence": "projectlearn projectlearn io project learn learn to code by creating projects project learn io a project based learn…",
+   "evidence": "project learn projectlearn io project learn learn to code by creating projects project learn io a project based learn…",
    "approve": null
   },
   {
@@ -21310,6 +21336,19 @@
    "approve": null
   },
   {
+   "id": "openalternative.co/alternatives/hootsuite",
+   "name": "Alternatives to Hootsuite",
+   "url": "https://openalternative.co/alternatives/hootsuite",
+   "from": "design",
+   "from_title": "Design Tools",
+   "suggest": "software-alternatives",
+   "suggest_title": "Software Alternatives",
+   "score": 9,
+   "runner_up": 0,
+   "evidence": "alternatives to hootsuite openalternative co alternatives hootsuite discove…",
+   "approve": null
+  },
+  {
    "id": "openalternative.co/advertise",
    "name": "Advertise",
    "url": "https://openalternative.co/advertise",
@@ -22545,19 +22584,6 @@
    "approve": null
   },
   {
-   "id": "tempsmail.org/free-edu-mail",
-   "name": "Free Edu Mail",
-   "url": "https://tempsmail.org/free-edu-mail",
-   "from": "courses",
-   "from_title": "Online Courses",
-   "suggest": "temp-email",
-   "suggest_title": "Temporary Email",
-   "score": 5,
-   "runner_up": 0,
-   "evidence": "…l org free edu mail free edu mail temporary unlimited usage temp mail az free edu mail generator free edu mail generator with jus…",
-   "approve": null
-  },
-  {
    "id": "48hr.email",
    "name": "48 Hour Email",
    "url": "https://48hr.email",
@@ -22949,7 +22975,7 @@
   },
   {
    "id": "allfreedumps.com",
-   "name": "Allfreedumps",
+   "name": "All Free Dumps",
    "url": "https://www.allfreedumps.com",
    "from": "courses",
    "from_title": "Online Courses",
@@ -23923,6 +23949,19 @@
    "approve": null
   },
   {
+   "id": "translatedlabs.com",
+   "name": "TranslatedLabs",
+   "url": "https://translatedlabs.com/",
+   "from": "utilities",
+   "from_title": "Everyday Web Utilities",
+   "suggest": "translation",
+   "suggest_title": "Translation Tools",
+   "score": 3,
+   "runner_up": 0,
+   "evidence": "…ness we are industry experts who deliver consistent quality translations translated provides professional language solutions for you…",
+   "approve": null
+  },
+  {
    "id": "unglue.it",
    "name": "Unglue",
    "url": "https://unglue.it",
@@ -23980,8 +24019,8 @@
    "url": "https://jliljebl.github.io/flowblade/",
    "from": "utilities",
    "from_title": "Everyday Web Utilities",
-   "suggest": "video",
-   "suggest_title": "Video Converters",
+   "suggest": "video-editors",
+   "suggest_title": "Video Editors",
    "score": 3,
    "runner_up": 0,
    "evidence": "…bl github io flowblade flowblade is a multitrack non linear video editor released under gpl3 license from beginners to masters flowb…",
@@ -23993,8 +24032,8 @@
    "url": "https://openalternative.co/opencut",
    "from": "free-stuff",
    "from_title": "Free Resource Directories",
-   "suggest": "video",
-   "suggest_title": "Video Converters",
+   "suggest": "video-editors",
+   "suggest_title": "Video Editors",
    "score": 3,
    "runner_up": 3,
    "evidence": "…pencut openalternative co opencut browser based open source video editor built for privacy no installs no account required works on…",
@@ -24006,8 +24045,8 @@
    "url": "https://www.pitivi.org",
    "from": "utilities",
    "from_title": "Everyday Web Utilities",
-   "suggest": "video",
-   "suggest_title": "Video Converters",
+   "suggest": "video-editors",
+   "suggest_title": "Video Editors",
    "score": 3,
    "runner_up": 0,
    "evidence": "pitivi pitivi org pitivi is a free video editor with a beautiful and intuitive user interface a clean codeb…",

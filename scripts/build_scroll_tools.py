@@ -9,6 +9,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_blurbs import KNOWN_BLURBS, SHORT_CAT
+from catalog_branches import assign_branches
 from catalog_categories import MIN_NEW_CATEGORY_SIZE, NEW_SLUGS, NEW_TITLES, display_title
 from catalog_filters import UTILITY_ACTIONS, is_junk_utility, is_removed
 from catalog_subjects import TITLES as SUBJECT_TITLES
@@ -53,7 +54,9 @@ CATEGORY_BLURBS = {
     "programming-ai": "AI coding assistants, completions, and dev-focused AI tools.",
     "pdf": "PDF viewing, editing, conversion, chat, and document utilities.",
     "image": "Edit, compress, and convert images, PNG, JPG, WebP, GIF, and more.",
-    "video": "Video converters, compressors, editors, and download helpers.",
+    "video": "Convert, compress, and trim video files online.",
+    "video-editors": "Edit, cut, and export videos on your computer or in the browser.",
+    "video-tools": "YouTube helpers, video upscalers, players, and other video utilities.",
     "audio": "Audio converters, editors, and sound utilities.",
     "gif-converters": "Make and convert GIFs from images or video online.",
     "utilities": "Handy everyday utilities: converters, helpers, and small tools.",
@@ -272,7 +275,6 @@ KNOWN_AI_DOMAINS = {
     "elicit.com",
     "scite.ai",
     "researchrabbit.ai",
-    "uncensored.chat",
     "uncensored.ai",
     "eye2.ai",
     "cluely.com",
@@ -294,6 +296,23 @@ KNOWN_AI_DOMAINS = {
     "emergent.sh",
     "app.emergent.sh",
 }
+
+
+# TinyWow link text is "<tool> <section> <description>", e.g.
+# "MOV to AVI Video Tools Convert MOV to AVI" or "Trim Video Select a start and stop".
+TINYWOW_SECTION_RE = re.compile(r"\s+(?:(?:Pdf|Video|Image|Other) Tools|AI Write)\s+\S.*$")
+TINYWOW_BLURB_RE = re.compile(
+    r"^(.+?)\s+(?:Convert|Upload|Select|Lessen|Merge|Split|Free)\b.*$"
+)
+# 10015.io link text is the tool name glued to its description: "PDF CompressorReduce PDF..."
+IO15_NAME_RE = re.compile(r"^(.+?(?:Compressor|Merger|Splitter|Converter))(?=[A-Z])")
+
+
+def tinywow_name(name: str) -> str:
+    short = TINYWOW_SECTION_RE.sub("", name)
+    if short == name:
+        short = TINYWOW_BLURB_RE.sub(r"\1", name)
+    return short or name
 
 
 def is_bad_name(name: str) -> bool:
@@ -934,19 +953,27 @@ def has_known_blurb(key: str, domain: str) -> bool:
     return key in KNOWN_BLURBS or (d in KNOWN_BLURBS and d not in SHARED_HOST_DOMAINS)
 
 
-def looks_generated_name(name: str, domain: str) -> bool:
-    """Importer names built from the domain ("Ktimusic" for ktimusic.blogspot.com)."""
+def domain_brand(domain: str) -> str:
     parts = (domain or "").lower().split(".")
     if len(parts) >= 3 and parts[0] in {"app", "en", "web", "m", "my"}:
         parts = parts[1:]
-    brand = re.sub(r"[^a-z0-9]", "", parts[0] if parts else "")
-    squashed = re.sub(r"[^a-z0-9]", "", (name or "").lower())
-    return bool(brand) and squashed == brand
+    return re.sub(r"[^a-z0-9]", "", parts[0] if parts else "")
+
+
+def squash(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (name or "").lower())
+
+
+def looks_generated_name(name: str, domain: str) -> bool:
+    """Importer names built from the domain ("Ktimusic" for ktimusic.blogspot.com)."""
+    brand = domain_brand(domain)
+    return bool(brand) and squash(name) == brand
 
 
 def main():
     html = HTML_PATH.read_text(encoding="utf-8")
     tools = []
+    real_blurbs: set[str] = set()
     seen: set[str] = set()
     kind_counts: dict[str, int] = {}
     external = load_external_blurbs()
@@ -1003,7 +1030,13 @@ def main():
                 tool_slug = override["s"]
                 tool_title = slug_titles.get(tool_slug) or override.get("c") or tool_slug
 
+            # Shorten after classification: the long link text is what the
+            # category rules match on ("Split CSV ... PDF files").
             display_name = clean_name
+            if domain == "tinywow.com":
+                display_name = tinywow_name(display_name)
+            elif domain == "10015.io":
+                display_name = IO15_NAME_RE.sub(r"\1", display_name)
             blurb = None
             if tool_slug == "utilities":
                 display_name, blurb = utility_label_and_blurb(
@@ -1012,12 +1045,24 @@ def main():
 
             enriched = enrichment.get(key) or {}
             real_name = (enriched.get("name") or "").strip()
+            # Site names can belong to a parent brand (cs50.harvard.edu reports "edX")
             if real_name and (
-                tool_slug == "utilities" or looks_generated_name(clean_name, domain)
+                tool_slug == "utilities"
+                or (
+                    looks_generated_name(clean_name, domain)
+                    and domain_brand(domain) in squash(real_name)
+                )
             ):
                 display_name = real_name
             if enriched.get("x") and not has_known_blurb(key, domain):
                 blurb = brief(enriched["x"], 140)
+                real_blurbs.add(key)
+            elif blurb is None and (
+                has_known_blurb(key, domain)
+                or key in external
+                or (domain in external and domain not in SHARED_HOST_DOMAINS)
+            ):
+                real_blurbs.add(key)
             # "Microsoft Visio" alone reads like the paid app itself
             if domain == "openalternative.co" and re.match(
                 r"^/alternatives/[^/]+/?$", urlparse(href).path
@@ -1066,6 +1111,8 @@ def main():
     print(f"Enrichment entries: {len(enrichment)}")
 
     assign_category_ranks(tools)
+    for slug, per in assign_branches(tools, real_blurbs).items():
+        print(f"Branches in {slug}: {len(per)} ({sum(per.values())} tools)")
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(tools, separators=(",", ":")), encoding="utf-8")

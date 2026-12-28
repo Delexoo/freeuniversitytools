@@ -49,6 +49,12 @@ TITLES: dict[str, str] = {
     "pdf": "PDF Tools",
     "image": "Image Tools",
     "video": "Video Converters",
+    "video-editors": "Video Editors",
+    "video-tools": "Video Tools",
+    "subtitles": "Subtitles",
+    "design": "Design Tools",
+    "code-editors": "Online Code Editors",
+    "3d": "3D",
     "audio": "Audio Converters",
     "browser-games": "Browser Games",
     "free-games": "Free Games",
@@ -130,6 +136,17 @@ PLACEMENTS: dict[str, str] = {
     "satdbfor.me": "sat-prep",
     "satarchive.com": "sat-prep",
     "discourse.32bit.cafe/t/resources-list-for-the-personal-web": "programming",
+    "sledujteto.cz": "free-movies",
+    "ww.sledujfilmy.io": "free-movies",
+    "sledujserialy.io": "free-movies",
+    "deseneledublate.com": "free-movies",
+    "puffer.stanford.edu": "free-movies",
+    "temp-mail.org": "temp-email",
+    "edumailfree.com": "temp-email",
+    "tempsmail.org/free-edu-mail": "temp-email",
+    "getedumail.com": "temp-email",
+    "imail.edu.vn": "temp-email",
+    "vanishinbox.com/temp-edu-email": "temp-email",
     "collegeboard.org": "test-prep",
     "magoosh.com": "test-prep",
     "240tutoring.com": "test-prep",
@@ -153,6 +170,34 @@ PLACEMENTS: dict[str, str] = {
     "apps.apple.com/app/id337472899": "health-fitness",
     "spreadthesign.com": "language-learning",
     "diffordsguide.com": "cooking",
+    "capcut.com": "video-editors",
+    # Browser editors that arrived with the scraped video list
+    "editor.graphite.rs": "design",
+    "svgedit.netlify.app": "design",
+    "editor.method.ac": "design",
+    "piskelapp.com": "design",
+    "jspaint.app": "design",
+    "godsvg.com": "design",
+    "yqnn.github.io/svg-path-editor": "design",
+    "glyphrstudio.com": "design",
+    "tughloks.github.io/beziermotion": "design",
+    "dither.fuego.im": "design",
+    "darkly.art": "design",
+    "voidmesh.xyz": "design",
+    "studio.zoxilsi.cc": "design",
+    "avnac.design": "design",
+    "openhero.art": "design",
+    "mini2-photo-editor.netlify.app": "image",
+    "screenshot-studio.com": "image",
+    "audiomass.co": "audio",
+    "web.blockbench.net": "3d",
+    "dartpad.dev": "code-editors",
+    "editor.godotengine.org": "code-editors",
+    "asm-editor.specy.app": "code-editors",
+    "tokeko.specy.app": "code-editors",
+    "editor.tailieubkhn.com": "code-editors",
+    "asciidocalive.draftview.app": "code-editors",
+    "openconfig.mikescave.us": "code-editors",
 }
 
 _LANG = (
@@ -278,8 +323,9 @@ RULES: list[tuple[str, re.Pattern[str], set[str]]] = [
         r"\b((image|photo|jpg|jpeg|png|webp|heic|svg) (to|convert\w*|compress\w*|resiz\w*|"
         r"crop\w*|editor|upscal\w*)|background remov\w*|remove background|upscal(e|er))\b"),
         {"utilities"}),
+    ("video-editors", re.compile(r"\b(video ?editors?|edit videos?)\b"), {"utilities"}),
     ("video", re.compile(
-        r"\b((video|mp4|mov|avi|mkv|webm) (to|convert\w*|compress\w*|trim\w*|cutter|editor)|"
+        r"\b((video|mp4|mov|avi|mkv|webm) (to|convert\w*|compress\w*|trim\w*|cutter)|"
         r"youtube (download\w*|to mp\d))\b"), {"utilities"}),
     ("audio", re.compile(
         r"\b((audio|mp3|wav|flac|ogg|m4a) (to|convert\w*|cutter|trim\w*|join\w*|editor)|"
@@ -306,6 +352,61 @@ EXCLUDE: dict[str, re.Pattern[str]] = {
     "free-movies": re.compile(r"\b(movie parser|darkroom)\b"),
     "free-games": re.compile(r"\bgame ?(dev\w*|sounds?|audio|engines?|industry|mods?)\b"),
 }
+
+
+# Video Converters keeps conversion tools only; everything else that came in
+# with the scraped video pages is re-homed below, or falls back to Video Tools.
+_VFMT = r"mp4|mov|avi|mkv|webm|wmv|flv|3gp|m4v|mpe?g|gif|webp|videos?"
+_AFMT = r"mp3|wav|aac|flac|ogg|m4a|m4r|wma|opus|aiff"
+VIDEO_CONVERTER = re.compile(
+    rf"\b(({_VFMT}) (to|convert\w*|compress\w*|cutter|trim\w*|crop\w*|resiz\w*|flip\w*|"
+    r"rotat\w*|merg\w*|join\w*|revers\w*|mute|loop\w*)|"
+    rf"(compress|convert|crop|flip|resize|rotate|trim|cut|merge|mute|reverse) ({_VFMT})|"
+    r"converters?|\w*compress\w*|transcod\w*|remux\w*|ffmpeg\w*|handbrake|mkv ?extract|"
+    r"freeconvert|cloudconvert|online convert|convertio|zamzar|123apps|ezgif|clideo)\b")
+PURE_AUDIO = re.compile(rf"({_AFMT}) to ({_AFMT})\b")
+VIDEO_MOVES: list[tuple[str, re.Pattern[str]]] = [
+    ("video-editors", re.compile(
+        r"\b(video ?edit\w*|edit videos?|shotcut|openshot|kapwing|flexclip|davinci\w*|vsdc|"
+        r"videosoftdev|opencut|omniclip|openreel|freecut|clipchamp|capcut|kdenlive|avidemux|"
+        r"losslesscut|veed)\b")),
+    ("subtitles", re.compile(
+        r"\b(subtitles?|subtitle ?edit|subliminal|srt|subs|\w*subsync|aegisub|asstosrt\w*|"
+        r"fansub\w*|pytranscriber)\b")),
+    ("live-sports", re.compile(
+        r"\b(sports?\w*|\w*sportek|vipleague|motorsports?\w*|moto\w*|racinglap|rerace|"
+        r"football\w*|futbol\w*|f1|nba|nfl|ufc|mma|strims\w*|pitsport|tap4sport|daddylive\w*|"
+        r"fctv\w*|ahdaf|\w*replays?|hoofoot|matchora)\b")),
+    ("free-movies", re.compile(
+        r"\b(\w*flix\w*|cine\w*|movies?|films?|watch\w*|\w*series\d*|\w*tv(db|app|maze)?|"
+        r"stream\w*|strm\w*|torrents?|magnet\w*|torlink|rarbg\w*|psarips|stremio\w*|trakt|"
+        r"the numbers|criterion|release (group|type)|vidbox|pressplay\w*|play4u|piracy|"
+        r"hd\w*|\w*hd|\w*hub4u|4khdhub|onionplay|movy|comvie|filmo|aloso|ev01|meowly|"
+        r"milkbox|1waves|dvdeez|imdb\w*|imfdb|\w*boxd|afi|nuvio\w*|\w*arr|nefarious)\b")),
+]
+
+
+def _video_home(text: str, url: str, domain: str) -> str | None:
+    """Where a tool on the Video Converters shelf belongs; None keeps it there."""
+    p = urlparse(url or "")
+    full = (domain or "").lower().removeprefix("www.") + p.path.lower()
+    if full.startswith("tinywow.com/") or VIDEO_CONVERTER.search(text):
+        return "audio" if PURE_AUDIO.match(text) else None
+    for home, pattern in VIDEO_MOVES:
+        if pattern.search(text):
+            return home
+    return "video-tools"
+
+
+def _rule_target(slug: str, text: str) -> str | None:
+    for rule_slug, pattern, sources in RULES:
+        if slug not in sources or not pattern.search(text):
+            continue
+        skip = EXCLUDE.get(rule_slug)
+        if skip and skip.search(text):
+            continue
+        return rule_slug
+    return None
 
 
 def _text(name: str, url: str, domain: str) -> str:
@@ -335,21 +436,13 @@ def subject_for(slug: str, name: str, url: str, domain: str) -> tuple[str, str] 
     """Return (slug, title) when a tool belongs somewhere more specific.
 
     Hand placements apply on every shelf; keyword rules only re-home tools
-    that sit on a broad shelf.
+    that sit on a broad shelf, plus non-converters on the video shelf.
     """
     target = _placement(url, domain)
-    if not target and slug not in BROAD:
-        return None
-    if not target:
-        text = _text(name, url, domain)
-        for rule_slug, pattern, sources in RULES:
-            if slug not in sources or not pattern.search(text):
-                continue
-            skip = EXCLUDE.get(rule_slug)
-            if skip and skip.search(text):
-                continue
-            target = rule_slug
-            break
+    if not target and slug == "video":
+        target = _video_home(_text(name, url, domain), url, domain)
+    elif not target and slug in BROAD:
+        target = _rule_target(slug, _text(name, url, domain))
     if not target or target == slug:
         return None
     return target, TITLES[target]

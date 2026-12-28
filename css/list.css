@@ -54,6 +54,13 @@ body.list-nav-away .header.header--pills {
   padding: 24px 0 96px;
 }
 
+@media (min-width: 700px) {
+  #listMain {
+    position: relative;
+    left: -56px;
+  }
+}
+
 .list-status {
   margin: 48px 0 0;
   color: #a1a1aa;
@@ -144,7 +151,7 @@ body.list-nav-away .header.header--pills {
   transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.list-cat.is-open .list-panel {
+.list-group.is-open > .list-panel {
   grid-template-rows: 1fr;
 }
 
@@ -291,6 +298,91 @@ body.list-nav-away .header.header--pills {
   color: #52525b;
 }
 
+.list-branches {
+  margin: 0 0 10px;
+}
+
+.list-branch-title {
+  margin: 0;
+  font-size: inherit;
+}
+
+.list-branch {
+  scroll-margin-top: calc(var(--header-h, 64px) + 12px);
+}
+
+.list-branch-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: 0;
+  padding: 3px 0 3px calc(var(--list-axis) - 44px);
+  border: 0;
+  background: transparent;
+  color: #71717a;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out;
+}
+
+.list-branch-head:hover,
+.list-branch.is-open > .list-branch-title .list-branch-head {
+  color: #000000;
+}
+
+.list-branch-head:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.list-branch-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-branch-count {
+  flex: 0 0 auto;
+  color: #b4b4bb;
+  font-size: 11.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.list-branch-head svg {
+  display: block;
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  color: #c4c4c9;
+  transition: transform 0.45s ease, color 0.2s ease;
+}
+
+.list-branch-head:hover svg,
+.list-branch.is-open > .list-branch-title .list-branch-head svg {
+  color: #71717a;
+}
+
+.list-branch-head[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.list-branch .list-tools {
+  padding-left: calc(var(--list-axis) - 18px);
+}
+
+.list-branch .list-actions {
+  margin-left: calc(var(--list-axis) - 15px);
+}
+
 .list-action:focus-visible {
   outline: 2px solid #111111;
   outline-offset: 2px;
@@ -300,6 +392,8 @@ body.list-nav-away .header.header--pills {
 @media (prefers-reduced-motion: reduce) {
   .list-cat-head,
   .list-cat-head svg,
+  .list-branch-head,
+  .list-branch-head svg,
   .list-panel,
   .list-tool-name,
   .page-list-body .header.header--pills {

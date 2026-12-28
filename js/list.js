@@ -59,9 +59,51 @@
     return sources;
   }
 
+  // After Add Watermark: the tools the directory calls out, then the other
+  // TinyWow PDF pages, then the 10015.io PDF tools. Everything else keeps
+  // the alphabetical order from the sort above.
+  const PDF_AFTER_WATERMARK = [
+    "tinywow.com/pdf/compress",
+    "tinywow.com/pdf/create",
+    "tinywow.com/pdf/crop",
+    "tinywow.com/pdf/from-azw3",
+    "tinywow.com/pdf/annotate",
+  ];
+
+  function pdfKey(tool) {
+    return String((tool && (tool.id || tool.u)) || "")
+      .toLowerCase()
+      .replace(/^https?:\/\//, "")
+      .replace(/^www\./, "")
+      .replace(/\/$/, "");
+  }
+
+  function orderPdf(list) {
+    const at = list.findIndex((tool) => pdfKey(tool) === "tinywow.com/pdf/watermark");
+    if (at < 0) return;
+    const pinned = [];
+    for (let i = 0; i < PDF_AFTER_WATERMARK.length; i++) {
+      const hit = list.find((tool) => pdfKey(tool) === PDF_AFTER_WATERMARK[i]);
+      if (hit) pinned.push(hit);
+    }
+    const tiny = [];
+    const io15 = [];
+    const rest = [];
+    for (let i = 0; i < list.length; i++) {
+      if (i <= at) continue;
+      const tool = list[i];
+      if (pinned.indexOf(tool) >= 0) continue;
+      const key = pdfKey(tool);
+      if (key.indexOf("tinywow.com/pdf/") === 0 || key.indexOf("tinywow.com/converter/") === 0) tiny.push(tool);
+      else if (key.indexOf("10015.io/tools/") === 0) io15.push(tool);
+      else rest.push(tool);
+    }
+    list.splice(at + 1, list.length, ...pinned, ...tiny, ...io15, ...rest);
+  }
+
   function rankedFor(cat) {
     if (ranked.has(cat.slug)) return ranked.get(cat.slug);
-    const list = groups.get(cat.slug) || [];
+    const list = (groups.get(cat.slug) || []).filter((tool) => !tool.b);
     const top = [];
     const tips = Array.isArray(cat.top3) ? cat.top3 : [];
     for (let i = 0; i < tips.length && top.length < FEATURED; i++) {
@@ -78,6 +120,41 @@
     const ordered = top.concat(rest);
     ranked.set(cat.slug, ordered);
     return ordered;
+  }
+
+  function branchList(cat, branch) {
+    const key = cat.slug + "/" + branch;
+    if (ranked.has(key)) return ranked.get(key);
+    const list = (groups.get(cat.slug) || []).filter((tool) => tool.b === branch);
+    ranked.set(key, list);
+    return list;
+  }
+
+  function catOf(group) {
+    const item = group.closest(".list-cat");
+    return item ? categories[Number(item.dataset.index)] : null;
+  }
+
+  function listOf(group) {
+    const cat = catOf(group);
+    if (!cat) return [];
+    return group.dataset.branch ? branchList(cat, group.dataset.branch) : rankedFor(cat);
+  }
+
+  function groupName(group) {
+    const cat = catOf(group);
+    if (!cat) return "";
+    if (!group.dataset.branch) return cat.name || cat.slug;
+    const branch = (cat.branches || []).find((b) => b.slug === group.dataset.branch);
+    return branch ? branch.name : group.dataset.branch;
+  }
+
+  function own(group, selector) {
+    return group.querySelector(":scope > .list-panel > .list-panel-inner > " + selector);
+  }
+
+  function shownCount(group) {
+    return own(group, ".list-tools").querySelectorAll(":scope > li:not(.list-tool-leave)").length;
   }
 
   function toolMarkup(tool) {
@@ -106,11 +183,9 @@
 
   const warmed = new Set();
 
-  function warmIcons(item, from, count) {
-    if (!toolsReady || !item) return;
-    const cat = categories[Number(item.dataset.index)];
-    if (!cat) return;
-    const list = rankedFor(cat).slice(from, from + count);
+  function warmIcons(group, from, count) {
+    if (!toolsReady || !group) return;
+    const list = listOf(group).slice(from, from + count);
     for (let i = 0; i < list.length; i++) {
       const src = iconSources(list[i])[0];
       if (!src || warmed.has(src)) continue;
@@ -121,9 +196,9 @@
     }
   }
 
-  function warmNext(item) {
-    const shown = item.querySelectorAll(".list-tools > li:not(.list-tool-leave)").length;
-    const run = () => warmIcons(item, shown, STEP);
+  function warmNext(group) {
+    const shown = shownCount(group);
+    const run = () => warmIcons(group, shown, STEP);
     if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 1200 });
     else window.setTimeout(run, 300);
   }
@@ -131,17 +206,16 @@
   function warmFromEvent(event) {
     const target = event.target;
     if (!target || !target.closest) return;
-    const head = target.closest(".list-cat-head");
+    const head = target.closest(".list-cat-head, .list-branch-head");
     if (head) {
-      const item = head.closest(".list-cat");
-      if (item && !item.classList.contains("is-open")) warmIcons(item, 0, INITIAL);
+      const group = head.closest(".list-group");
+      if (group && !group.classList.contains("is-open")) warmIcons(group, 0, INITIAL);
       return;
     }
     const more = target.closest('.list-action[data-action="more"]');
     if (more) {
-      const item = more.closest(".list-cat");
-      const shown = item.querySelectorAll(".list-tools > li:not(.list-tool-leave)").length;
-      warmIcons(item, shown, STEP);
+      const group = more.closest(".list-group");
+      warmIcons(group, shownCount(group), STEP);
     }
   }
 
@@ -224,11 +298,10 @@
     tools.dataset.leaveTimer = String(window.setTimeout(() => finishLeave(tools), duration + 20));
   }
 
-  function showTools(item, count) {
-    const cat = categories[Number(item.dataset.index)];
-    if (!cat) return;
-    const list = rankedFor(cat);
-    const tools = item.querySelector(".list-tools");
+  function showTools(group, count) {
+    if (!catOf(group)) return;
+    const list = listOf(group);
+    const tools = own(group, ".list-tools");
     finishLeave(tools);
     const from = tools.children.length;
     const end = Math.max(0, Math.min(list.length, count));
@@ -247,22 +320,23 @@
       }
       tools.appendChild(frag);
       bindIcons(images);
-      warmNext(item);
+      warmNext(group);
     } else {
       hideTools(tools, end);
     }
-    syncActions(item, cat, end, list.length);
+    syncActions(group, end, list.length);
   }
 
-  function syncActions(item, cat, shown, total) {
-    const name = cat.name || cat.slug;
-    const more = item.querySelector('[data-action="more"]');
-    const less = item.querySelector('[data-action="less"]');
+  function syncActions(group, shown, total) {
+    const name = groupName(group);
+    const actions = own(group, ".list-actions");
+    const more = actions.querySelector('[data-action="more"]');
+    const less = actions.querySelector('[data-action="less"]');
     more.hidden = shown >= total;
     less.hidden = shown <= INITIAL;
     more.setAttribute("aria-label", "See " + Math.min(STEP, total - shown) + " more in " + name);
     less.setAttribute("aria-label", "See fewer in " + name);
-    item.querySelector(".list-actions").hidden = more.hidden && less.hidden;
+    actions.hidden = more.hidden && less.hidden;
   }
 
   function fewer(shown) {
@@ -289,27 +363,77 @@
     );
   }
 
-  function setOpen(item, open) {
-    const head = item.querySelector(".list-cat-head");
-    const panel = item.querySelector(".list-panel");
+  function setOpen(group, open) {
+    const head = group.querySelector(":scope > .list-group-title > button");
+    const panel = group.querySelector(":scope > .list-panel");
     head.setAttribute("aria-expanded", open ? "true" : "false");
-    item.classList.toggle("is-open", open);
-    window.clearTimeout(Number(item.dataset.resetTimer || 0));
+    group.classList.toggle("is-open", open);
+    window.clearTimeout(Number(group.dataset.resetTimer || 0));
     if (open) {
       panel.removeAttribute("inert");
       panel.removeAttribute("aria-hidden");
-      if (toolsReady && !item.querySelector(".list-tools").children.length) showTools(item, INITIAL);
+      if (toolsReady && !own(group, ".list-tools").children.length) showTools(group, INITIAL);
       return;
     }
     panel.setAttribute("inert", "");
     panel.setAttribute("aria-hidden", "true");
-    item.dataset.resetTimer = String(
+    group.dataset.resetTimer = String(
       window.setTimeout(() => {
-        if (item.classList.contains("is-open")) return;
-        const tools = item.querySelector(".list-tools");
+        if (group.classList.contains("is-open")) return;
+        const tools = own(group, ".list-tools");
         finishLeave(tools);
         tools.innerHTML = "";
+        const branches = group.querySelectorAll(".list-branch.is-open");
+        for (let i = 0; i < branches.length; i++) setOpen(branches[i], false);
       }, reduceMotion() ? 0 : 420)
+    );
+  }
+
+  const CHEVRON =
+    '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">' +
+    '<path d="M3.2 5.8 8 10.6l4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+    "</svg>";
+
+  function panelMarkup(id, extra) {
+    return (
+      '<div class="list-panel" id="' +
+      esc(id) +
+      '" inert aria-hidden="true">' +
+      '<div class="list-panel-inner">' +
+      '<ul class="list-tools"></ul>' +
+      '<div class="list-actions" hidden>' +
+      actionButton("more", "See more", "M8 3v10M3 8h10") +
+      actionButton("less", "See less", "M3 8h10") +
+      "</div>" +
+      (extra || "") +
+      "</div>" +
+      "</div>"
+    );
+  }
+
+  function branchMarkup(cat, branch) {
+    const key = cat.slug + "/" + branch.slug;
+    return (
+      '<section class="list-branch list-group" id="' +
+      esc(key) +
+      '" data-branch="' +
+      esc(branch.slug) +
+      '">' +
+      '<h3 class="list-branch-title list-group-title">' +
+      '<button type="button" class="list-branch-head" aria-expanded="false" aria-controls="' +
+      esc("list-" + key) +
+      '">' +
+      '<span class="list-branch-name">' +
+      esc(branch.name) +
+      "</span>" +
+      '<span class="list-branch-count">' +
+      esc(branch.count) +
+      "</span>" +
+      CHEVRON +
+      "</button>" +
+      "</h3>" +
+      panelMarkup("list-" + key) +
+      "</section>"
     );
   }
 
@@ -317,36 +441,27 @@
     const parts = new Array(categories.length);
     for (let i = 0; i < categories.length; i++) {
       const cat = categories[i];
-      const id = "list-" + cat.slug;
+      const branches = Array.isArray(cat.branches) ? cat.branches : [];
+      const nested = branches.length
+        ? '<div class="list-branches">' + branches.map((b) => branchMarkup(cat, b)).join("") + "</div>"
+        : "";
       parts[i] =
-        '<section class="list-cat" id="' +
+        '<section class="list-cat list-group" id="' +
         esc(cat.slug) +
         '" data-index="' +
         i +
         '">' +
-        '<h2 class="list-cat-title">' +
+        '<h2 class="list-cat-title list-group-title">' +
         '<button type="button" class="list-cat-head" aria-expanded="false" aria-controls="' +
-        esc(id) +
+        esc("list-" + cat.slug) +
         '">' +
         '<span class="list-cat-name">' +
         esc(cat.name || cat.slug) +
         "</span>" +
-        '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">' +
-        '<path d="M3.2 5.8 8 10.6l4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
-        "</svg>" +
+        CHEVRON +
         "</button>" +
         "</h2>" +
-        '<div class="list-panel" id="' +
-        esc(id) +
-        '" inert aria-hidden="true">' +
-        '<div class="list-panel-inner">' +
-        '<ul class="list-tools"></ul>' +
-        '<div class="list-actions" hidden>' +
-        actionButton("more", "See more", "M8 3v10M3 8h10") +
-        actionButton("less", "See less", "M3 8h10") +
-        "</div>" +
-        "</div>" +
-        "</div>" +
+        panelMarkup("list-" + cat.slug, nested) +
         "</section>";
     }
     root.innerHTML = parts.join("");
@@ -355,21 +470,19 @@
   root.addEventListener("click", (event) => {
     const action = event.target.closest(".list-action");
     if (action) {
-      const item = action.closest(".list-cat");
-      const cat = categories[Number(item.dataset.index)];
-      if (!cat) return;
-      const shown = item.querySelectorAll(".list-tools > li:not(.list-tool-leave)").length;
+      const group = action.closest(".list-group");
+      if (!catOf(group)) return;
+      const shown = shownCount(group);
       const kind = action.dataset.action;
-      if (kind === "more") showTools(item, shown + STEP);
-      else if (kind === "less") showTools(item, fewer(shown));
-      const next = item.querySelector('.list-action:not([hidden])');
+      if (kind === "more") showTools(group, shown + STEP);
+      else if (kind === "less") showTools(group, fewer(shown));
+      const next = own(group, ".list-actions").querySelector(".list-action:not([hidden])");
       if (action.hidden && next) next.focus();
       return;
     }
-    const head = event.target.closest(".list-cat-head");
+    const head = event.target.closest(".list-cat-head, .list-branch-head");
     if (!head) return;
-    const item = head.closest(".list-cat");
-    setOpen(item, head.getAttribute("aria-expanded") !== "true");
+    setOpen(head.closest(".list-group"), head.getAttribute("aria-expanded") !== "true");
   });
 
   const header = document.getElementById("header");
@@ -406,10 +519,15 @@
   function openFromHash() {
     const slug = decodeURIComponent((location.hash || "").replace(/^#/, ""));
     if (!slug) return;
-    const item = document.getElementById(slug);
-    if (!item || !item.classList.contains("list-cat")) return;
-    setOpen(item, true);
-    item.scrollIntoView({ block: "start" });
+    const group = document.getElementById(slug);
+    if (!group || !group.classList.contains("list-group")) return;
+    const item = group.closest(".list-cat");
+    setOpen(group, true);
+    group.scrollIntoView({ block: "start" });
+    if (item !== group) {
+      setOpen(item, true);
+      window.setTimeout(() => group.scrollIntoView({ block: "start" }), reduceMotion() ? 0 : 460);
+    }
   }
 
   async function load() {
@@ -434,13 +552,14 @@
         }
         list.push(tool);
       }
-      groups.forEach((list) => {
+      groups.forEach((list, slug) => {
         list.sort((a, b) => {
           const ar = typeof a.r === "number" ? a.r : 100000;
           const br = typeof b.r === "number" ? b.r : 100000;
           if (ar !== br) return ar - br;
           return String(a.n || "").localeCompare(String(b.n || ""));
         });
+        if (slug === "pdf") orderPdf(list);
       });
       toolsReady = true;
       const sections = root.querySelectorAll(".list-cat");
@@ -448,7 +567,7 @@
         const cat = categories[Number(sections[i].dataset.index)];
         if (!cat || !groups.has(cat.slug)) sections[i].hidden = true;
       }
-      const open = root.querySelectorAll(".list-cat.is-open");
+      const open = root.querySelectorAll(".list-group.is-open");
       for (let i = 0; i < open.length; i++) showTools(open[i], INITIAL);
       openFromHash();
     } catch (err) {

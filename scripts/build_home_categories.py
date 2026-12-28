@@ -1,7 +1,11 @@
 """Build lightweight category index for the home search page."""
 import json
+import sys
 from collections import OrderedDict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from catalog_branches import branch_index
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = json.loads((ROOT / "data" / "scroll-tools.json").read_text(encoding="utf-8"))
@@ -15,6 +19,8 @@ PRIORITY = [
     "free-books",
     "pdf",
     "video",
+    "video-editors",
+    "video-tools",
     "gif-converters",
     "compressors",
     "vpn",
@@ -213,8 +219,12 @@ PRIORITY = [
 def main() -> None:
     cats = OrderedDict()
     top_by_cat: dict[str, list[dict]] = {}
+    branch_counts: dict[str, dict[str, int]] = {}
     for t in TOOLS:
         slug = t.get("s") or "utilities"
+        if t.get("b"):
+            per = branch_counts.setdefault(slug, {})
+            per[t["b"]] = per.get(t["b"], 0) + 1
         if slug not in cats:
             cats[slug] = {
                 "slug": slug,
@@ -248,6 +258,9 @@ def main() -> None:
             }
             for t in ranked[:3]
         ]
+
+    for slug, per in branch_counts.items():
+        cats[slug]["branches"] = branch_index(slug, per)
 
     ordered = []
     seen = set()

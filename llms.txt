@@ -14,16 +14,18 @@ The home page is the catalog, grouped by category. The optional category map is 
 
 ## Categories
 
-- [Must Try!](https://freeuniversitytools.com/#must-try): 7 tools
-- [Online Courses](https://freeuniversitytools.com/#courses): 675 tools
-- [Free Movies](https://freeuniversitytools.com/#free-movies): 1266 tools
-- [Free Books](https://freeuniversitytools.com/#free-books): 465 tools
-- [PDF Tools](https://freeuniversitytools.com/#pdf): 166 tools
-- [Video Converters](https://freeuniversitytools.com/#video): 264 tools
+- [Must Try!](https://freeuniversitytools.com/#must-try): 6 tools
+- [Online Courses](https://freeuniversitytools.com/#courses): 665 tools
+- [Free Movies](https://freeuniversitytools.com/#free-movies): 1338 tools
+- [Free Books](https://freeuniversitytools.com/#free-books): 476 tools
+- [PDF Tools](https://freeuniversitytools.com/#pdf): 112 tools
+- [Video Converters](https://freeuniversitytools.com/#video): 55 tools
+- [Video Editors](https://freeuniversitytools.com/#video-editors): 14 tools
+- [Video Tools](https://freeuniversitytools.com/#video-tools): 63 tools
 - [GIF Converters](https://freeuniversitytools.com/#gif-converters): 10 tools
 - [Compressors](https://freeuniversitytools.com/#compressors): 1 tools
 - [VPN](https://freeuniversitytools.com/#vpn): 5 tools
-- [Note-Taking Apps](https://freeuniversitytools.com/#notepad): 33 tools
+- [Note-Taking Apps](https://freeuniversitytools.com/#notepad): 36 tools
 - [Todo List](https://freeuniversitytools.com/#todo-list): 7 tools
 - [Cloud Storage](https://freeuniversitytools.com/#cloud): 9 tools
 - [Music Streaming & Downloads](https://freeuniversitytools.com/#music): 289 tools
@@ -32,12 +34,12 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [Homework Help](https://freeuniversitytools.com/#homework-help): 7 tools
 - [SAT Prep](https://freeuniversitytools.com/#sat-prep): 9 tools
 - [Test Prep](https://freeuniversitytools.com/#test-prep): 27 tools
-- [Textbooks](https://freeuniversitytools.com/#textbooks): 4 tools
-- [Image Tools](https://freeuniversitytools.com/#image): 67 tools
-- [Audio Converters](https://freeuniversitytools.com/#audio): 95 tools
+- [Textbooks](https://freeuniversitytools.com/#textbooks): 5 tools
+- [Image Tools](https://freeuniversitytools.com/#image): 70 tools
+- [Audio Converters](https://freeuniversitytools.com/#audio): 103 tools
 - [Writing](https://freeuniversitytools.com/#writing): 190 tools
 - [Citations](https://freeuniversitytools.com/#citations): 3 tools
-- [Translation Tools](https://freeuniversitytools.com/#translation): 27 tools
+- [Translation Tools](https://freeuniversitytools.com/#translation): 29 tools
 - [Mathematics Tools](https://freeuniversitytools.com/#mathematics): 69 tools
 - [Biology & Anatomy](https://freeuniversitytools.com/#biology): 11 tools
 - [Chemistry](https://freeuniversitytools.com/#chemistry): 30 tools
@@ -52,54 +54,54 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [Art & Museums](https://freeuniversitytools.com/#art-museums): 18 tools
 - [Music Learning](https://freeuniversitytools.com/#music-learning): 14 tools
 - [Research Tools](https://freeuniversitytools.com/#research): 18 tools
-- [Productivity](https://freeuniversitytools.com/#productivity): 5 tools
-- [Presentation Tools](https://freeuniversitytools.com/#presentation): 10 tools
-- [Spreadsheets](https://freeuniversitytools.com/#spreadsheets): 10 tools
-- [Resume](https://freeuniversitytools.com/#resume): 12 tools
-- [File Sharing](https://freeuniversitytools.com/#file-sharing): 154 tools
+- [Productivity](https://freeuniversitytools.com/#productivity): 6 tools
+- [Presentation Tools](https://freeuniversitytools.com/#presentation): 11 tools
+- [Spreadsheets](https://freeuniversitytools.com/#spreadsheets): 11 tools
+- [Resume](https://freeuniversitytools.com/#resume): 17 tools
+- [File Sharing](https://freeuniversitytools.com/#file-sharing): 155 tools
 - [Screen Recording](https://freeuniversitytools.com/#screen-recording): 9 tools
-- [All-in-One Online Tools](https://freeuniversitytools.com/#all-in-one-tools): 11 tools
-- [Everyday Web Utilities](https://freeuniversitytools.com/#utilities): 6855 tools
+- [All-in-One Online Tools](https://freeuniversitytools.com/#all-in-one-tools): 12 tools
+- [Everyday Web Utilities](https://freeuniversitytools.com/#utilities): 6861 tools
 - [Calculators](https://freeuniversitytools.com/#calculators): 9 tools
 - [Unit Converters](https://freeuniversitytools.com/#unit-converters): 2 tools
 - [Timers & Clocks](https://freeuniversitytools.com/#timers): 8 tools
 - [Random Pickers](https://freeuniversitytools.com/#random-pickers): 5 tools
 - [QR Codes](https://freeuniversitytools.com/#qr-codes): 8 tools
-- [Temporary Email](https://freeuniversitytools.com/#temp-email): 25 tools
+- [Temporary Email](https://freeuniversitytools.com/#temp-email): 31 tools
 - [Link Shorteners](https://freeuniversitytools.com/#link-shorteners): 9 tools
-- [Email Tools](https://freeuniversitytools.com/#email): 70 tools
+- [Email Tools](https://freeuniversitytools.com/#email): 69 tools
 - [Scholarships](https://freeuniversitytools.com/#scholarships): 5 tools
 - [Student Discounts](https://freeuniversitytools.com/#student-discounts): 5 tools
 - [Focus](https://freeuniversitytools.com/#focus): 6 tools
 - [Calendars](https://freeuniversitytools.com/#calendars): 3 tools
 - [Diagrams](https://freeuniversitytools.com/#diagrams): 15 tools
 - [Mind Mapping](https://freeuniversitytools.com/#mind-mapping): 5 tools
-- [Markdown Editors](https://freeuniversitytools.com/#markdown-tools): 4 tools
+- [Markdown Editors](https://freeuniversitytools.com/#markdown-tools): 5 tools
 - [Language Learning](https://freeuniversitytools.com/#language-learning): 41 tools
 - [English](https://freeuniversitytools.com/#english): 14 tools
 - [Typing Practice](https://freeuniversitytools.com/#typing-practice): 6 tools
 - [Budgeting](https://freeuniversitytools.com/#budgeting): 3 tools
-- [AI Chatbots & Assistants](https://freeuniversitytools.com/#ai): 819 tools
+- [AI Chatbots & Assistants](https://freeuniversitytools.com/#ai): 827 tools
 - [Generative AI](https://freeuniversitytools.com/#generative-ai): 34 tools
 - [AI Image Generators](https://freeuniversitytools.com/#ai-image-generators): 5 tools
-- [Local AI Models](https://freeuniversitytools.com/#local-ai): 10 tools
+- [Local AI Models](https://freeuniversitytools.com/#local-ai): 11 tools
 - [AI Voice](https://freeuniversitytools.com/#ai-voice): 8 tools
 - [AI Video Generators](https://freeuniversitytools.com/#ai-video): 8 tools
 - [AI Browser](https://freeuniversitytools.com/#ai-browser): 7 tools
 - [AI Agents](https://freeuniversitytools.com/#ai-agents): 2 tools
 - [AI Flows](https://freeuniversitytools.com/#ai-flows): 4 tools
 - [Science](https://freeuniversitytools.com/#science): 4 tools
-- [Programming](https://freeuniversitytools.com/#programming): 273 tools
+- [Programming](https://freeuniversitytools.com/#programming): 267 tools
 - [Programming AI Tools](https://freeuniversitytools.com/#programming-ai): 15 tools
-- [Online Code Editors](https://freeuniversitytools.com/#code-editors): 46 tools
+- [Online Code Editors](https://freeuniversitytools.com/#code-editors): 53 tools
 - [Self-Hosted Apps](https://freeuniversitytools.com/#self-hosted): 3 tools
 - [CSS](https://freeuniversitytools.com/#css): 5 tools
-- [Design Tools](https://freeuniversitytools.com/#design): 452 tools
+- [Design Tools](https://freeuniversitytools.com/#design): 471 tools
 - [Drawing](https://freeuniversitytools.com/#drawing): 50 tools
-- [Digital Art](https://freeuniversitytools.com/#digital-art): 2 tools
+- [Digital Art](https://freeuniversitytools.com/#digital-art): 3 tools
 - [Logo Makers](https://freeuniversitytools.com/#logo-makers): 4 tools
 - [Branding](https://freeuniversitytools.com/#branding): 1 tools
-- [Fonts](https://freeuniversitytools.com/#fonts): 13 tools
+- [Fonts](https://freeuniversitytools.com/#fonts): 15 tools
 - [Typography](https://freeuniversitytools.com/#typography): 2 tools
 - [Icons](https://freeuniversitytools.com/#icons): 4 tools
 - [Illustrations](https://freeuniversitytools.com/#illustrations): 2 tools
@@ -108,8 +110,8 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [Gradients](https://freeuniversitytools.com/#gradients): 3 tools
 - [CSS Generators](https://freeuniversitytools.com/#css-generators): 15 tools
 - [Security](https://freeuniversitytools.com/#security): 48 tools
-- [Privacy Tools](https://freeuniversitytools.com/#privacy-tools): 362 tools
-- [Cybersecurity Learning](https://freeuniversitytools.com/#cybersecurity): 118 tools
+- [Privacy Tools](https://freeuniversitytools.com/#privacy-tools): 363 tools
+- [Cybersecurity Learning](https://freeuniversitytools.com/#cybersecurity): 120 tools
 - [Time Tracking](https://freeuniversitytools.com/#time-tracking): 2 tools
 - [Bookmarks](https://freeuniversitytools.com/#bookmarks): 2 tools
 - [RSS](https://freeuniversitytools.com/#rss): 3 tools
@@ -137,7 +139,7 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [Source Code Repos](https://freeuniversitytools.com/#source-code-repos): 14 tools
 - [Git Tools](https://freeuniversitytools.com/#git-tools): 3 tools
 - [Regex](https://freeuniversitytools.com/#regex): 5 tools
-- [Dev Tools](https://freeuniversitytools.com/#dev-tools): 75 tools
+- [Dev Tools](https://freeuniversitytools.com/#dev-tools): 69 tools
 - [Encoding & Decoding](https://freeuniversitytools.com/#encode): 3 tools
 - [Hash Tools](https://freeuniversitytools.com/#hash-tools): 2 tools
 - [Diff Tools](https://freeuniversitytools.com/#diff-tools): 1 tools
@@ -146,7 +148,7 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [Cheat Sheets](https://freeuniversitytools.com/#cheat-sheets): 5 tools
 - [Dev Docs](https://freeuniversitytools.com/#dev-docs): 1 tools
 - [Accessibility Tools](https://freeuniversitytools.com/#accessibility): 5 tools
-- [3D](https://freeuniversitytools.com/#3d): 10 tools
+- [3D](https://freeuniversitytools.com/#3d): 11 tools
 - [Animation](https://freeuniversitytools.com/#animation): 3 tools
 - [Maps](https://freeuniversitytools.com/#maps): 26 tools
 - [GIS](https://freeuniversitytools.com/#gis): 1 tools
@@ -154,11 +156,11 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [Network Tools](https://freeuniversitytools.com/#network-tools): 2 tools
 - [CMS](https://freeuniversitytools.com/#cms): 15 tools
 - [Website Builders](https://freeuniversitytools.com/#website-builders): 4 tools
-- [Social Media Tools](https://freeuniversitytools.com/#social-media): 99 tools
-- [Creator Tools](https://freeuniversitytools.com/#creator-tools): 9 tools
+- [Social Media Tools](https://freeuniversitytools.com/#social-media): 100 tools
+- [Creator Tools](https://freeuniversitytools.com/#creator-tools): 8 tools
 - [Browser Games](https://freeuniversitytools.com/#browser-games): 412 tools
-- [Subtitles](https://freeuniversitytools.com/#subtitles): 8 tools
-- [Finance](https://freeuniversitytools.com/#finance): 5 tools
+- [Subtitles](https://freeuniversitytools.com/#subtitles): 16 tools
+- [Finance](https://freeuniversitytools.com/#finance): 6 tools
 - [Wellness](https://freeuniversitytools.com/#wellness): 4 tools
 - [Health & Fitness](https://freeuniversitytools.com/#health-fitness): 23 tools
 - [Automation Tools](https://freeuniversitytools.com/#automation): 3 tools
@@ -170,7 +172,7 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [Wikis & Encyclopedias](https://freeuniversitytools.com/#wikis-encyclopedias): 3 tools
 - [Text-to-Speech Readers](https://freeuniversitytools.com/#immersive-reader): 8 tools
 - [Live Streaming](https://freeuniversitytools.com/#live-streaming): 11 tools
-- [Free Resource Directories](https://freeuniversitytools.com/#free-stuff): 2482 tools
+- [Free Resource Directories](https://freeuniversitytools.com/#free-stuff): 2483 tools
 - [Stock Photos](https://freeuniversitytools.com/#stock-photos): 3 tools
 - [Stock Video](https://freeuniversitytools.com/#stock-video): 5 tools
 - [Placeholders](https://freeuniversitytools.com/#placeholders): 4 tools
@@ -193,12 +195,12 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [APIs, Data & ML](https://freeuniversitytools.com/#api-data-ml): 143 tools
 - [Free Games](https://freeuniversitytools.com/#free-games): 138 tools
 - [Torrenting](https://freeuniversitytools.com/#torrenting): 122 tools
-- [Linux & macOS Tools](https://freeuniversitytools.com/#linux-macos-tools): 111 tools
+- [Linux & macOS Tools](https://freeuniversitytools.com/#linux-macos-tools): 112 tools
 - [Anime & Manga](https://freeuniversitytools.com/#anime-manga): 93 tools
 - [OSINT: Social Network Search](https://freeuniversitytools.com/#osint-social-networks): 88 tools
 - [Team Collaboration](https://freeuniversitytools.com/#team-collaboration): 78 tools
 - [Cloud Providers](https://freeuniversitytools.com/#cloud-providers): 75 tools
-- [OSINT: Search Engines](https://freeuniversitytools.com/#osint-search-engines): 70 tools
+- [OSINT: Search Engines](https://freeuniversitytools.com/#osint-search-engines): 71 tools
 - [Emulators & Retro Games](https://freeuniversitytools.com/#emulators): 62 tools
 - [OSINT: IP Address Search](https://freeuniversitytools.com/#osint-ip-mac-address): 60 tools
 - [Issue Tracking](https://freeuniversitytools.com/#issue-tracking): 59 tools
@@ -207,6 +209,7 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [Storage & Media](https://freeuniversitytools.com/#storage-media): 48 tools
 - [OSINT: Public Records Search](https://freeuniversitytools.com/#osint-public-records): 44 tools
 - [Chess](https://freeuniversitytools.com/#chess): 41 tools
+- [Live Sports](https://freeuniversitytools.com/#live-sports): 38 tools
 - [Analytics](https://freeuniversitytools.com/#analytics): 36 tools
 - [Security & PKI](https://freeuniversitytools.com/#security-pki): 34 tools
 - [Internet Radio](https://freeuniversitytools.com/#radio): 33 tools
@@ -227,9 +230,9 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [Code Quality](https://freeuniversitytools.com/#code-quality): 23 tools
 - [OSINT: People Search](https://freeuniversitytools.com/#osint-people-search-engines): 23 tools
 - [DNS](https://freeuniversitytools.com/#dns): 22 tools
+- [Downloading](https://freeuniversitytools.com/#downloading): 22 tools
 - [OSINT: Vehicle Search](https://freeuniversitytools.com/#osint-vehicle-search): 22 tools
 - [CI/CD](https://freeuniversitytools.com/#ci-cd): 20 tools
-- [Downloading](https://freeuniversitytools.com/#downloading): 20 tools
 - [Messaging & Notification APIs](https://freeuniversitytools.com/#messaging): 20 tools
 - [OSINT: Dark Web Search](https://freeuniversitytools.com/#osint-dark-web): 20 tools
 - [BaaS](https://freeuniversitytools.com/#baas): 19 tools
@@ -251,7 +254,6 @@ The home page is the catalog, grouped by category. The optional category map is 
 - [OSINT: Evidence Collection](https://freeuniversitytools.com/#osint-documentation-evidence-capture): 11 tools
 - [Low-Code Platforms](https://freeuniversitytools.com/#low-code): 10 tools
 - [Session Recording](https://freeuniversitytools.com/#session-recording): 10 tools
-- [Live Sports](https://freeuniversitytools.com/#live-sports): 9 tools
 - [Color Tools](https://freeuniversitytools.com/#color-tools): 8 tools
 - [Feature Flags](https://freeuniversitytools.com/#feature-flags): 8 tools
 - [Log Management](https://freeuniversitytools.com/#log-management): 8 tools

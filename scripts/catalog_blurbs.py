@@ -16,7 +16,6 @@ KNOWN_BLURBS = {
     "discourse.32bit.cafe/t/resources-list-for-the-personal-web/49": (
         "Curated list of HTML, CSS, and hosting resources for building your own website"
     ),
-    "uncensored.chat": "Unfiltered AI chat with fewer content limits",
     "uncensored.ai": "Unfiltered AI chat with fewer content limits",
     "cluely.com": "Live AI helper that can see your screen and meetings",
     "freebuff.com": "Curated free tools and student-friendly resources",
@@ -105,7 +104,9 @@ SHORT_CAT = {
     "local-ai": "local AI models",
     "file-sharing": "file sharing",
     "music": "music streaming or download",
-    "video": "video tools",
+    "video": "video conversion",
+    "video-editors": "video editing",
+    "video-tools": "video tools",
     "vpn": "VPN and private browsing",
     "privacy-tools": "privacy protection",
     "cloud": "cloud storage and sync",

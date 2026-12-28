@@ -68,14 +68,18 @@ JUNK_TEXT_RE = re.compile(
     r"are you a robot|enable javascript|javascript is (disabled|required)|just a moment|"
     r"ddos protection|checking your browser|attention required|access denied|captcha|"
     r"please (turn on|enable) (javascript|cookies)|your browser is (out of date|not supported)|"
-    r"page not found|domain (is )?for sale|this site can.t be reached)",
+    r"page not found|domain (is )?for sale|this site can.t be reached|client challenge|"
+    r"a required part of this site couldn.t load|browser verification|confirm you are human|"
+    r"complete the security check|error 403|403 forbidden|anubis could not load|"
+    r"temporary service interruption)",
     re.I,
 )
 TITLE_SPLIT_RE = re.compile(r"\s+[|\-–—·:•»]\s+|\s*[|·•»]\s*")
 BAD_NAME_RE = re.compile(
     r"^(home|homepage|welcome|index|untitled|loading|main page|just a moment|"
     r"checking your browser|attention required|access denied|"
-    r"404|page not found|sign in|log in|github)\b",
+    r"404|page not found|sign in|log in|github|client challenge|browser verification|"
+    r"let.s confirm|error \d{3}|forbidden)\b",
     re.I,
 )
 

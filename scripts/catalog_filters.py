@@ -12,6 +12,10 @@ REMOVED_URLS: frozenset[str] = frozenset(
         "2012books.lardbucket.org",
         "schmitztimo.wordpress.com/2026/04/07/a-brief-cantonese-manual",
         "abookofcreatures.com",
+        "boards.4chan.org/co/catalog",
+        "albalearning.com",
+        "uncensored.chat",
+        "jmcrafter26.github.io",
     }
 )
 
@@ -23,7 +27,11 @@ def removed_key(url: str) -> str:
 
 
 def is_removed(url: str) -> bool:
-    return removed_key(url) in REMOVED_URLS
+    key = removed_key(url)
+    if key in REMOVED_URLS:
+        return True
+    # A bare host in the denylist drops every page on that site.
+    return key.split("/", 1)[0] in REMOVED_URLS
 
 
 def is_junk_utility(name: str, url: str, domain: str) -> bool:

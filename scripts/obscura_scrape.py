@@ -449,7 +449,8 @@ def main() -> None:
                 prev = cache.get(str(row["id"])) or {}
                 if row.get("dead"):
                     row["fail_streak"] = (prev.get("fail_streak") or (1 if prev.get("dead") else 0)) + 1
-                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+                # Page text can contain lone surrogates, which UTF-8 cannot store.
+                f.write(json.dumps(row, ensure_ascii=True) + "\n")
                 cache[str(row["id"])] = row
         ok_n += sum(1 for r in rows if r.get("ok"))
         fail_n += sum(1 for r in rows if not r.get("ok"))
