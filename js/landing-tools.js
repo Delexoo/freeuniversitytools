@@ -952,6 +952,7 @@
       const section = sections[i];
       if (section.hidden) continue;
       const rect = section.getBoundingClientRect();
+      if (section.dataset.filled === "1") continue;
       if (rect.bottom >= -CATALOG_LOOKAHEAD && rect.top <= limit) renderSection(section);
     }
   }
