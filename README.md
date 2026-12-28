@@ -9,7 +9,7 @@
 [![Website](https://img.shields.io/badge/website-freeuniversitytools.com-0a6b5c?style=for-the-badge)](https://freeuniversitytools.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-18181b?style=for-the-badge)](LICENSE)
 
-[Home](https://freeuniversitytools.com/) · [Legacy](https://freeuniversitytools.com/legacy.html) · [Issues](https://freeuniversitytools.com/issues/) · [Legal](https://freeuniversitytools.com/legal/)
+[Home](https://freeuniversitytools.com/) · [List](https://freeuniversitytools.com/list/) · [Legacy](https://freeuniversitytools.com/legacy.html) · [Issues](https://freeuniversitytools.com/issues/) · [Legal](https://freeuniversitytools.com/legal/)
 
 </div>
 
@@ -40,6 +40,7 @@
 | Page | Description |
 | --- | --- |
 | [Home](https://freeuniversitytools.com/) | Catalog of free tools, grouped by category |
+| [List](https://freeuniversitytools.com/list/) | Every category as a simple list, five tools at a time |
 | [Legacy](https://freeuniversitytools.com/legacy.html) | Optional category map and search |
 | [Issues](https://freeuniversitytools.com/issues/) | Report problems or suggest tools (routes to GitHub) |
 | [Legal](https://freeuniversitytools.com/legal/) | Terms of use, privacy policy, and donations |

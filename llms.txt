@@ -7,6 +7,7 @@ The home page is the catalog, grouped by category. The optional category map is 
 ## Pages
 
 - [Home](https://freeuniversitytools.com/): A collection over 20,000+ free tools for students, so they can find useful free tools in one place
+- [List](https://freeuniversitytools.com/list/): Every category as a simple list; open one to see its tools five at a time
 - [Legacy](https://freeuniversitytools.com/legacy.html): Optional map of categories and tools
 - [Issues](https://freeuniversitytools.com/issues/): Report problems and suggest tools
 - [Legal](https://freeuniversitytools.com/legal/): Terms of use, privacy policy, and donations

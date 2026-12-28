@@ -21,6 +21,16 @@ body.page-landing-body {
   }
 }
 
+body.page-landing-body.page-menu-open,
+body.page-landing-body.page-menu-closing {
+  overflow: visible;
+  overflow-x: clip;
+}
+
+html.page-landing:has(> body.page-menu-open) {
+  overflow: hidden;
+}
+
 html.page-landing::-webkit-scrollbar,
 body.page-landing-body::-webkit-scrollbar {
   display: none;
