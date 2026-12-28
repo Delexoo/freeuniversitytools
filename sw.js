@@ -1,5 +1,6 @@
 /* Minimal service worker, required for installable PWA */
-const CACHE = "fut-shell-v199";
+const CACHE = "fut-shell-v204";
+const ICON_CACHE = "fut-icons-v1";
 const SHELL = [
   "./",
   "./index.html",
@@ -23,7 +24,9 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(
+        keys.filter((k) => k !== CACHE && k !== ICON_CACHE).map((k) => caches.delete(k))
+      )
     ).then(() => self.clients.claim())
   );
 });
@@ -36,10 +39,9 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   const path = url.pathname;
-  // Cache-first for compressed tool icons (immutable enough; bump CACHE to refresh)
-  const iconAsset =
-    path.includes("/doc/tool-icons/") ||
-    /\.(webp|png|jpg|jpeg|gif|ico|svg)$/i.test(path);
+  // Tool icons outlive shell bumps; bump ICON_CACHE to refresh them
+  const toolIcon = path.includes("/doc/tool-icons/");
+  const iconAsset = toolIcon || /\.(webp|png|jpg|jpeg|gif|ico|svg)$/i.test(path);
 
   // Network-first for shell + graph assets so updates are not stuck on stale SW cache
   const networkFirst =
@@ -75,13 +77,14 @@ self.addEventListener("fetch", (event) => {
     path.endsWith("/home-categories.json");
 
   if (iconAsset && !networkFirst) {
+    const store = toolIcon ? ICON_CACHE : CACHE;
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;
         return fetch(req).then((res) => {
           if (res.ok) {
             const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(req, copy));
+            caches.open(store).then((cache) => cache.put(req, copy));
           }
           return res;
         });

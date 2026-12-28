@@ -218,7 +218,7 @@
     if (/github\.com\//i.test(pageUrl)) {
       try {
         const owner = new URL(pageUrl).pathname.split("/").filter(Boolean)[0];
-        if (owner) sources.push("https://github.com/" + owner + ".png?size=128");
+        if (owner) sources.push("https://avatars.githubusercontent.com/" + encodeURIComponent(owner) + "?s=128");
       } catch (_) {
         /* ignore bad urls */
       }
@@ -286,7 +286,7 @@
     return matched;
   }
 
-  function appMarkup(tool) {
+  function appMarkup(tool, eager) {
     const letter = esc(String(tool.n || "?").trim().charAt(0) || "?");
     const sources = iconSources(tool);
     const localIcon = Boolean(sources[0] && sources[0].indexOf("/doc/tool-icons/") === 0);
@@ -295,7 +295,9 @@
         (localIcon ? "" : " is-fallback") +
         '" src="' +
         esc(sources[0]) +
-        '" alt="" width="72" height="72" loading="lazy" decoding="async" data-letter="' +
+        '" alt="" width="72" height="72"' +
+        (eager ? "" : ' loading="lazy"') +
+        ' decoding="async" data-letter="' +
         letter +
         '"' +
         (sources.length > 1
@@ -477,8 +479,10 @@
     const drop = section.querySelector("[data-drop]");
     if (!apps || !drop) return;
     clearAppsMotion(apps);
+    const revealAt = Number(section.dataset.revealFrom);
+    const eagerFrom = Number.isFinite(revealAt) ? revealAt : shown;
     const parts = new Array(shown);
-    for (let i = 0; i < shown; i++) parts[i] = appMarkup(list[i]);
+    for (let i = 0; i < shown; i++) parts[i] = appMarkup(list[i], i >= eagerFrom);
     apps.innerHTML = parts.join("");
     bindIcons(apps);
 
@@ -883,6 +887,33 @@
     syncPastHero();
     if (hash && window.scrollY > 24) setPageNavAway(true);
   }
+
+  const warmed = new Set();
+
+  function warmFromEvent(event) {
+    const target = event.target;
+    if (!target || !target.closest) return;
+    const control = target.closest("[data-extend], [data-drop]");
+    if (!control) return;
+    const section = control.closest(".landing-cat");
+    const cat = section && categories[Number(section.dataset.index)];
+    if (!cat) return;
+    const list = listFor(cat);
+    const shown = shownCount(section, list.length);
+    const next = list.slice(shown, shown + BATCH);
+    for (let i = 0; i < next.length; i++) {
+      const src = iconSources(next[i])[0];
+      if (!src || warmed.has(src)) continue;
+      warmed.add(src);
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+    }
+  }
+
+  toolsRoot.addEventListener("pointerover", warmFromEvent);
+  toolsRoot.addEventListener("focusin", warmFromEvent);
+  toolsRoot.addEventListener("touchstart", warmFromEvent, { passive: true });
 
   toolsRoot.addEventListener("click", (event) => {
     const extend = event.target.closest("[data-extend]");

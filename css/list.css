@@ -232,6 +232,22 @@ body.list-nav-away .header.header--pills {
   }
 }
 
+.list-tool-leave {
+  pointer-events: none;
+  animation: list-tool-out 0.32s ease both;
+}
+
+@keyframes list-tool-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
 .list-actions {
   display: flex;
   flex-wrap: wrap;
@@ -290,7 +306,8 @@ body.list-nav-away .header.header--pills {
     transition: none;
   }
 
-  .list-tool-enter {
+  .list-tool-enter,
+  .list-tool-leave {
     animation: none;
   }
 }

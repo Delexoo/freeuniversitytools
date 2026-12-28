@@ -5,7 +5,10 @@
   const statusEl = document.getElementById("listStatus");
   if (!root) return;
 
-  const STEP = 5;
+  const INITIAL = 5;
+  const STEP = 15;
+  const LEAVE_MS = 320;
+  const LEAVE_STAGGER = 30;
   const FEATURED = 3;
   const groups = new Map();
   const ranked = new Map();
@@ -43,7 +46,7 @@
     if (/github\.com\//i.test(pageUrl)) {
       try {
         const owner = new URL(pageUrl).pathname.split("/").filter(Boolean)[0];
-        if (owner) sources.push("https://github.com/" + owner + ".png?size=64");
+        if (owner) sources.push("https://avatars.githubusercontent.com/" + encodeURIComponent(owner) + "?s=64");
       } catch (_) {
         /* ignore bad urls */
       }
@@ -83,7 +86,7 @@
     const icon = sources.length
       ? '<img class="list-tool-icon" src="' +
         esc(sources[0]) +
-        '" alt="" width="24" height="24" loading="lazy" decoding="async" data-letter="' +
+        '" alt="" width="24" height="24" decoding="async" data-letter="' +
         letter +
         '"' +
         (sources.length > 1 ? ' data-fallbacks="' + esc(sources.slice(1).join(" ")) + '"' : "") +
@@ -100,6 +103,51 @@
       "</span></a></li>"
     );
   }
+
+  const warmed = new Set();
+
+  function warmIcons(item, from, count) {
+    if (!toolsReady || !item) return;
+    const cat = categories[Number(item.dataset.index)];
+    if (!cat) return;
+    const list = rankedFor(cat).slice(from, from + count);
+    for (let i = 0; i < list.length; i++) {
+      const src = iconSources(list[i])[0];
+      if (!src || warmed.has(src)) continue;
+      warmed.add(src);
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+    }
+  }
+
+  function warmNext(item) {
+    const shown = item.querySelectorAll(".list-tools > li:not(.list-tool-leave)").length;
+    const run = () => warmIcons(item, shown, STEP);
+    if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 1200 });
+    else window.setTimeout(run, 300);
+  }
+
+  function warmFromEvent(event) {
+    const target = event.target;
+    if (!target || !target.closest) return;
+    const head = target.closest(".list-cat-head");
+    if (head) {
+      const item = head.closest(".list-cat");
+      if (item && !item.classList.contains("is-open")) warmIcons(item, 0, INITIAL);
+      return;
+    }
+    const more = target.closest('.list-action[data-action="more"]');
+    if (more) {
+      const item = more.closest(".list-cat");
+      const shown = item.querySelectorAll(".list-tools > li:not(.list-tool-leave)").length;
+      warmIcons(item, shown, STEP);
+    }
+  }
+
+  root.addEventListener("pointerover", warmFromEvent);
+  root.addEventListener("focusin", warmFromEvent);
+  root.addEventListener("touchstart", warmFromEvent, { passive: true });
 
   function showIconLetter(img) {
     const letter = document.createElement("span");
@@ -142,11 +190,46 @@
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
+  function finishLeave(tools) {
+    window.clearTimeout(Number(tools.dataset.leaveTimer || 0));
+    delete tools.dataset.leaveTimer;
+    const leaving = tools.querySelectorAll(".list-tool-leave");
+    for (let i = 0; i < leaving.length; i++) leaving[i].remove();
+    tools.style.height = "";
+    tools.style.overflow = "";
+    tools.style.transition = "";
+  }
+
+  function hideTools(tools, end) {
+    const leaving = Array.from(tools.children).slice(end);
+    if (!leaving.length) return;
+    if (reduceMotion()) {
+      for (let i = 0; i < leaving.length; i++) leaving[i].remove();
+      return;
+    }
+    const top = tools.getBoundingClientRect().top;
+    const startHeight = tools.offsetHeight;
+    const endHeight = Math.max(0, leaving[0].getBoundingClientRect().top - top);
+    const last = leaving.length - 1;
+    for (let i = 0; i <= last; i++) {
+      leaving[i].classList.add("list-tool-leave");
+      leaving[i].style.animationDelay = (last - i) * LEAVE_STAGGER + "ms";
+    }
+    const duration = last * LEAVE_STAGGER + LEAVE_MS;
+    tools.style.height = startHeight + "px";
+    tools.style.overflow = "hidden";
+    void tools.offsetHeight;
+    tools.style.transition = "height " + duration + "ms cubic-bezier(0.4, 0, 0.2, 1)";
+    tools.style.height = endHeight + "px";
+    tools.dataset.leaveTimer = String(window.setTimeout(() => finishLeave(tools), duration + 20));
+  }
+
   function showTools(item, count) {
     const cat = categories[Number(item.dataset.index)];
     if (!cat) return;
     const list = rankedFor(cat);
     const tools = item.querySelector(".list-tools");
+    finishLeave(tools);
     const from = tools.children.length;
     const end = Math.max(0, Math.min(list.length, count));
     if (end > from) {
@@ -156,7 +239,7 @@
       const added = Array.from(holder.children);
       const frag = document.createDocumentFragment();
       for (let i = 0; i < added.length; i++) {
-        if (from > 0 && i < 10 && !reduceMotion()) {
+        if (from > 0 && i < STEP && !reduceMotion()) {
           added[i].classList.add("list-tool-enter");
           added[i].style.animationDelay = i * 45 + "ms";
         }
@@ -164,8 +247,9 @@
       }
       tools.appendChild(frag);
       bindIcons(images);
+      warmNext(item);
     } else {
-      while (tools.children.length > end) tools.lastElementChild.remove();
+      hideTools(tools, end);
     }
     syncActions(item, cat, end, list.length);
   }
@@ -174,14 +258,16 @@
     const name = cat.name || cat.slug;
     const more = item.querySelector('[data-action="more"]');
     const less = item.querySelector('[data-action="less"]');
-    const all = item.querySelector('[data-action="all"]');
     more.hidden = shown >= total;
-    less.hidden = shown <= STEP;
-    all.hidden = total - shown <= STEP;
-    more.setAttribute("aria-label", "See 5 more in " + name);
-    less.setAttribute("aria-label", "See 5 fewer in " + name);
-    all.setAttribute("aria-label", "Open all " + total + " tools in " + name);
-    item.querySelector(".list-actions").hidden = more.hidden && less.hidden && all.hidden;
+    less.hidden = shown <= INITIAL;
+    more.setAttribute("aria-label", "See " + Math.min(STEP, total - shown) + " more in " + name);
+    less.setAttribute("aria-label", "See fewer in " + name);
+    item.querySelector(".list-actions").hidden = more.hidden && less.hidden;
+  }
+
+  function fewer(shown) {
+    if (shown <= INITIAL) return INITIAL;
+    return INITIAL + Math.floor((shown - INITIAL - 1) / STEP) * STEP;
   }
 
   function actionButton(action, label, path) {
@@ -212,7 +298,7 @@
     if (open) {
       panel.removeAttribute("inert");
       panel.removeAttribute("aria-hidden");
-      if (toolsReady && !item.querySelector(".list-tools").children.length) showTools(item, STEP);
+      if (toolsReady && !item.querySelector(".list-tools").children.length) showTools(item, INITIAL);
       return;
     }
     panel.setAttribute("inert", "");
@@ -220,7 +306,9 @@
     item.dataset.resetTimer = String(
       window.setTimeout(() => {
         if (item.classList.contains("is-open")) return;
-        item.querySelector(".list-tools").innerHTML = "";
+        const tools = item.querySelector(".list-tools");
+        finishLeave(tools);
+        tools.innerHTML = "";
       }, reduceMotion() ? 0 : 420)
     );
   }
@@ -256,7 +344,6 @@
         '<div class="list-actions" hidden>' +
         actionButton("more", "See more", "M8 3v10M3 8h10") +
         actionButton("less", "See less", "M3 8h10") +
-        actionButton("all", "Open all", "M4 3.5 8 7.5l4-4M4 8.5l4 4 4-4") +
         "</div>" +
         "</div>" +
         "</div>" +
@@ -271,11 +358,10 @@
       const item = action.closest(".list-cat");
       const cat = categories[Number(item.dataset.index)];
       if (!cat) return;
-      const shown = item.querySelector(".list-tools").children.length;
+      const shown = item.querySelectorAll(".list-tools > li:not(.list-tool-leave)").length;
       const kind = action.dataset.action;
       if (kind === "more") showTools(item, shown + STEP);
-      else if (kind === "less") showTools(item, Math.max(STEP, shown - STEP));
-      else if (kind === "all") showTools(item, rankedFor(cat).length);
+      else if (kind === "less") showTools(item, fewer(shown));
       const next = item.querySelector('.list-action:not([hidden])');
       if (action.hidden && next) next.focus();
       return;
@@ -363,7 +449,7 @@
         if (!cat || !groups.has(cat.slug)) sections[i].hidden = true;
       }
       const open = root.querySelectorAll(".list-cat.is-open");
-      for (let i = 0; i < open.length; i++) showTools(open[i], STEP);
+      for (let i = 0; i < open.length; i++) showTools(open[i], INITIAL);
       openFromHash();
     } catch (err) {
       if (statusEl) {

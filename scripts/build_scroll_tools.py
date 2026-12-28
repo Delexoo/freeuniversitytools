@@ -9,6 +9,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_blurbs import KNOWN_BLURBS, SHORT_CAT
 from catalog_filters import UTILITY_ACTIONS, is_junk_utility
+from catalog_subjects import subject_for
 from catalog_top3 import CATEGORY_TOP3
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -931,9 +932,14 @@ def main():
             elif force_kind == "extension" and kind == "website":
                 kind = "extension"
 
+            tool_slug, tool_title = subject_for(canon_slug, clean_name, href, domain) or (
+                canon_slug,
+                canon_title,
+            )
+
             display_name = clean_name
             blurb = None
-            if canon_slug == "utilities":
+            if tool_slug == "utilities":
                 display_name, blurb = utility_label_and_blurb(
                     clean_name, domain, href, kind
                 )
@@ -948,14 +954,14 @@ def main():
                     "f": fallback or f"https://icon.horse/icon/{domain}",
                     "p": pricing or "free",
                     "t": kind,
-                    "c": canon_title,
-                    "s": canon_slug,
+                    "c": tool_title,
+                    "s": tool_slug,
                     "d": domain,
                     "x": blurb
                     or make_blurb(
                         clean_name,
-                        canon_slug,
-                        canon_title,
+                        tool_slug,
+                        tool_title,
                         pricing or "free",
                         href,
                         domain,
