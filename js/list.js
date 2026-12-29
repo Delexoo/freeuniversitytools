@@ -14,6 +14,9 @@
   const ranked = new Map();
   let categories = [];
   let toolsReady = false;
+  const SEARCH_OPEN = 8;
+  const found = new Map();
+  let query = "";
 
   function esc(value) {
     return String(value == null ? "" : value)
@@ -138,7 +141,9 @@
   function listOf(group) {
     const cat = catOf(group);
     if (!cat) return [];
-    return group.dataset.branch ? branchList(cat, group.dataset.branch) : rankedFor(cat);
+    const branch = group.dataset.branch;
+    if (query) return found.get(branch ? cat.slug + "/" + branch : cat.slug) || [];
+    return branch ? branchList(cat, branch) : rankedFor(cat);
   }
 
   function groupName(group) {
@@ -530,6 +535,283 @@
     }
   }
 
+  const searchForm = document.getElementById("listSearchForm");
+  const searchInput = document.getElementById("listSearch");
+  const searchClear = document.getElementById("listSearchClear");
+  const toolKeys = new WeakMap();
+  let searchTimer = 0;
+  let openedBefore = [];
+
+  function norm(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function slugWords(slug) {
+    return norm(String(slug || "").replace(/-/g, " "));
+  }
+
+  function keysOf(tool) {
+    let keys = toolKeys.get(tool);
+    if (!keys) {
+      keys = { n: norm(tool.n), d: norm(tool.d) };
+      toolKeys.set(tool, keys);
+    }
+    return keys;
+  }
+
+  function hasAll(text, terms) {
+    for (let i = 0; i < terms.length; i++) {
+      if (text.indexOf(terms[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function toolMatches(tool, terms, context) {
+    const keys = keysOf(tool);
+    let direct = false;
+    for (let i = 0; i < terms.length; i++) {
+      const term = terms[i];
+      if (keys.n.indexOf(term) !== -1 || keys.d.indexOf(term) !== -1) direct = true;
+      else if (context.indexOf(term) === -1) return false;
+    }
+    return direct;
+  }
+
+  function matchRank(tool) {
+    const keys = keysOf(tool);
+    if (keys.n === query || keys.d === query) return 0;
+    if (keys.n.indexOf(query) === 0) return 1;
+    if (keys.n.indexOf(query) !== -1) return 2;
+    if (keys.d.indexOf(query) !== -1) return 3;
+    return 4;
+  }
+
+  function filterGroup(list, terms, context, whole) {
+    if (whole) {
+      let best = 3;
+      for (let i = 0; i < list.length && best > 0; i++) {
+        const rank = matchRank(list[i]);
+        if (rank < best) best = rank;
+      }
+      return { list: list, best: best };
+    }
+    const matched = [];
+    let best = 5;
+    for (let i = 0; i < list.length; i++) {
+      if (toolMatches(list[i], terms, context)) matched.push(list[i]);
+    }
+    matched.sort((a, b) => matchRank(a) - matchRank(b));
+    if (matched.length) best = matchRank(matched[0]);
+    return { list: matched, best: best };
+  }
+
+  function resetGroup(group) {
+    window.clearTimeout(Number(group.dataset.resetTimer || 0));
+    delete group.dataset.resetTimer;
+    group.querySelector(":scope > .list-group-title > button").setAttribute("aria-expanded", "false");
+    group.classList.remove("is-open");
+    const panel = group.querySelector(":scope > .list-panel");
+    panel.setAttribute("inert", "");
+    panel.setAttribute("aria-hidden", "true");
+    const tools = own(group, ".list-tools");
+    finishLeave(tools);
+    if (tools.firstChild) tools.innerHTML = "";
+    own(group, ".list-actions").hidden = true;
+  }
+
+  function placeInOrder(parent, items) {
+    const frag = document.createDocumentFragment();
+    let moved = false;
+    for (let i = 0; i < items.length; i++) {
+      if (parent.children[i] !== items[i]) {
+        moved = true;
+        break;
+      }
+    }
+    if (!moved) return;
+    for (let i = 0; i < items.length; i++) frag.appendChild(items[i]);
+    parent.appendChild(frag);
+  }
+
+  function groupRank(name, best) {
+    if (name === query || best === 0) return 0;
+    if (name.indexOf(query) === 0 || best === 1) return 1;
+    return 2;
+  }
+
+  function searchCategory(section, cat, terms) {
+    const name = norm(cat.name || cat.slug);
+    const context = name + " " + slugWords(cat.slug);
+    const whole = hasAll(context, terms);
+    const direct = filterGroup(rankedFor(cat), terms, context, whole);
+    found.set(cat.slug, direct.list);
+    let total = direct.list.length;
+    let best = direct.list.length ? direct.best : 5;
+    const holder = own(section, ".list-branches");
+    const hits = [];
+    const rest = [];
+    const branches = Array.isArray(cat.branches) ? cat.branches : [];
+    for (let i = 0; i < branches.length; i++) {
+      const branch = branches[i];
+      const key = cat.slug + "/" + branch.slug;
+      const el = document.getElementById(key);
+      if (!el) continue;
+      const branchName = norm(branch.name);
+      const branchContext = context + " " + branchName + " " + slugWords(branch.slug);
+      const branchWhole = whole || hasAll(branchContext, terms);
+      const result = filterGroup(branchList(cat, branch.slug), terms, branchContext, branchWhole);
+      found.set(key, result.list);
+      el.hidden = !result.list.length;
+      if (!result.list.length) {
+        rest.push(el);
+        continue;
+      }
+      el.querySelector(".list-branch-count").textContent = String(result.list.length);
+      total += result.list.length;
+      if (result.best < best) best = result.best;
+      hits.push({ el: el, rank: whole ? 0 : groupRank(branchName, result.best), index: i });
+    }
+    hits.sort((a, b) => a.rank - b.rank || a.index - b.index);
+    const shown = hits.map((hit) => hit.el);
+    if (holder) placeInOrder(holder, shown.concat(rest));
+    return {
+      el: section,
+      total: total,
+      whole: whole,
+      direct: direct.list.length,
+      branches: hits,
+      rank: groupRank(name, best),
+      index: Number(section.dataset.index),
+    };
+  }
+
+  function restoreCategory(section, cat) {
+    const holder = own(section, ".list-branches");
+    if (!holder) return;
+    const branches = Array.isArray(cat.branches) ? cat.branches : [];
+    const ordered = [];
+    for (let i = 0; i < branches.length; i++) {
+      const el = document.getElementById(cat.slug + "/" + branches[i].slug);
+      if (!el) continue;
+      el.hidden = false;
+      el.querySelector(".list-branch-count").textContent = String(branches[i].count);
+      ordered.push(el);
+    }
+    placeInOrder(holder, ordered);
+  }
+
+  function applySearch() {
+    if (!toolsReady || !searchInput) return;
+    const raw = searchInput.value.trim();
+    const next = norm(raw);
+    if (next === query) return;
+    const all = Array.from(root.querySelectorAll(".list-group"));
+    if (!query) {
+      openedBefore = Array.from(
+        root.querySelectorAll(".list-cat.is-open, .list-cat.is-open .list-branch.is-open")
+      );
+    }
+    query = next;
+    found.clear();
+    root.classList.add("is-instant");
+    for (let i = 0; i < all.length; i++) resetGroup(all[i]);
+
+    const sections = Array.from(root.children).sort(
+      (a, b) => Number(a.dataset.index) - Number(b.dataset.index)
+    );
+
+    if (!query) {
+      for (let i = 0; i < sections.length; i++) {
+        const cat = categories[Number(sections[i].dataset.index)];
+        sections[i].hidden = !groups.has(cat.slug);
+        restoreCategory(sections[i], cat);
+      }
+      placeInOrder(root, sections);
+      for (let i = 0; i < openedBefore.length; i++) setOpen(openedBefore[i], true);
+      openedBefore = [];
+      if (statusEl) {
+        statusEl.hidden = true;
+        statusEl.classList.remove("list-status--empty");
+      }
+    } else {
+      const terms = query.split(" ");
+      const hits = [];
+      const rest = [];
+      for (let i = 0; i < sections.length; i++) {
+        const section = sections[i];
+        const cat = categories[Number(section.dataset.index)];
+        const hit = groups.has(cat.slug) ? searchCategory(section, cat, terms) : null;
+        section.hidden = !hit || !hit.total;
+        if (section.hidden) rest.push(section);
+        else hits.push(hit);
+      }
+      hits.sort((a, b) => a.rank - b.rank || a.index - b.index);
+      placeInOrder(root, hits.map((hit) => hit.el).concat(rest));
+
+      let budget = SEARCH_OPEN;
+      for (let i = 0; i < hits.length && budget > 0; i++) {
+        const hit = hits[i];
+        setOpen(hit.el, true);
+        budget--;
+        if (hit.whole && hit.direct) continue;
+        const limit = hit.direct || hit.whole ? 1 : 2;
+        for (let j = 0; j < hit.branches.length && j < limit && budget > 0; j++) {
+          setOpen(hit.branches[j].el, true);
+          budget--;
+        }
+      }
+
+      if (statusEl) {
+        statusEl.hidden = hits.length > 0;
+        statusEl.classList.toggle("list-status--empty", !hits.length);
+        statusEl.textContent = hits.length ? "" : 'No tools match "' + raw + '"';
+      }
+    }
+
+    void root.offsetHeight;
+    window.requestAnimationFrame(() => root.classList.remove("is-instant"));
+  }
+
+  function syncSearch() {
+    if (searchClear) searchClear.hidden = !searchInput.value;
+  }
+
+  function clearSearch() {
+    window.clearTimeout(searchTimer);
+    searchInput.value = "";
+    syncSearch();
+    applySearch();
+    searchInput.focus();
+  }
+
+  if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      window.clearTimeout(searchTimer);
+      applySearch();
+      if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) searchInput.blur();
+    });
+    searchInput.addEventListener("input", () => {
+      syncSearch();
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(applySearch, 100);
+    });
+    searchForm.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !searchInput.value) return;
+      event.preventDefault();
+      event.stopPropagation();
+      clearSearch();
+    });
+    if (searchClear) {
+      searchClear.addEventListener("mousedown", (event) => event.preventDefault());
+      searchClear.addEventListener("click", clearSearch);
+    }
+    syncSearch();
+  }
+
   async function load() {
     try {
       const catRes = await fetch("/data/home-categories.json");
@@ -569,7 +851,8 @@
       }
       const open = root.querySelectorAll(".list-group.is-open");
       for (let i = 0; i < open.length; i++) showTools(open[i], INITIAL);
-      openFromHash();
+      if (searchInput && searchInput.value.trim()) applySearch();
+      else openFromHash();
     } catch (err) {
       if (statusEl) {
         statusEl.hidden = false;
