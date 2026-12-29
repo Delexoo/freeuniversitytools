@@ -544,7 +544,10 @@
 
   function norm(value) {
     return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -553,29 +556,129 @@
     return norm(String(slug || "").replace(/-/g, " "));
   }
 
+  function wordsOf(text) {
+    return text ? text.split(" ") : [];
+  }
+
+  function stem(word) {
+    if (word.length < 4) return word;
+    if (word.length > 4 && word.slice(-3) === "ies") return word.slice(0, -3) + "y";
+    if (word.length > 5 && word.slice(-3) === "ing") return undouble(word.slice(0, -3));
+    if (word.length > 4 && word.slice(-2) === "ed") return undouble(word.slice(0, -2));
+    if (word.length > 4 && word.slice(-2) === "es" && word.slice(-3) !== "ses") return word.slice(0, -2);
+    if (word.length > 3 && word.slice(-1) === "s" && word.slice(-2) !== "ss") return word.slice(0, -1);
+    return word;
+  }
+
+  function undouble(word) {
+    const last = word.charAt(word.length - 1);
+    if (word.length >= 4 && last === word.charAt(word.length - 2) && "aeiou".indexOf(last) === -1) {
+      return word.slice(0, -1);
+    }
+    return word;
+  }
+
+  function editDistance(a, b, limit) {
+    const al = a.length;
+    const bl = b.length;
+    if (Math.abs(al - bl) > limit) return limit + 1;
+    let prev = new Array(bl + 1);
+    for (let j = 0; j <= bl; j++) prev[j] = j;
+    for (let i = 1; i <= al; i++) {
+      const cur = new Array(bl + 1);
+      cur[0] = i;
+      let rowMin = cur[0];
+      const ca = a.charCodeAt(i - 1);
+      for (let j = 1; j <= bl; j++) {
+        const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+        let v = prev[j] + 1;
+        const del = cur[j - 1] + 1;
+        if (del < v) v = del;
+        const sub = prev[j - 1] + cost;
+        if (sub < v) v = sub;
+        cur[j] = v;
+        if (v < rowMin) rowMin = v;
+      }
+      if (rowMin > limit) return limit + 1;
+      prev = cur;
+    }
+    return prev[bl];
+  }
+
   function keysOf(tool) {
     let keys = toolKeys.get(tool);
     if (!keys) {
-      keys = { n: norm(tool.n), d: norm(tool.d) };
+      const n = norm(tool.n);
+      const d = norm(tool.d);
+      keys = { n: n, d: d, words: wordsOf(n + " " + d) };
       toolKeys.set(tool, keys);
     }
     return keys;
   }
 
+  // 0 exact word, 1 shared stem or prefix, 2 close spelling, -1 no match.
+  // "rounded" reaches "round" because the shorter word is the start of the longer one.
+  function wordScore(term, word) {
+    if (!term || !word) return -1;
+    if (term === word) return 0;
+    const ts = stem(term);
+    const ws = stem(word);
+    if (ts === ws) return 1;
+    const short = ts.length <= ws.length ? ts : ws;
+    const long = ts.length <= ws.length ? ws : ts;
+    if (short.length >= 4 && long.indexOf(short) === 0) return 1;
+    const len = Math.max(term.length, word.length);
+    if (len < 4 || term.charAt(0) !== word.charAt(0)) return -1;
+    const limit = len >= 8 ? 2 : 1;
+    if (editDistance(term, word, limit) <= limit) return 2;
+    if (ts !== term || ws !== word) {
+      const stemLen = Math.max(ts.length, ws.length);
+      if (stemLen >= 4 && ts.charAt(0) === ws.charAt(0)) {
+        const stemLimit = stemLen >= 8 ? 2 : 1;
+        if (editDistance(ts, ws, stemLimit) <= stemLimit) return 2;
+      }
+    }
+    return -1;
+  }
+
+  function bestWordScore(term, words) {
+    let best = -1;
+    for (let i = 0; i < words.length; i++) {
+      const score = wordScore(term, words[i]);
+      if (score === 0) return 0;
+      if (score > best) best = score;
+    }
+    return best;
+  }
+
+  function textHasTerm(text, words, term) {
+    if (text.indexOf(term) !== -1) return true;
+    return bestWordScore(term, words) !== -1;
+  }
+
   function hasAll(text, terms) {
+    const words = wordsOf(text);
     for (let i = 0; i < terms.length; i++) {
-      if (text.indexOf(terms[i]) === -1) return false;
+      if (!textHasTerm(text, words, terms[i])) return false;
     }
     return true;
   }
 
   function toolMatches(tool, terms, context) {
     const keys = keysOf(tool);
+    const contextWords = wordsOf(context);
     let direct = false;
     for (let i = 0; i < terms.length; i++) {
       const term = terms[i];
-      if (keys.n.indexOf(term) !== -1 || keys.d.indexOf(term) !== -1) direct = true;
-      else if (context.indexOf(term) === -1) return false;
+      if (
+        keys.n.indexOf(term) !== -1 ||
+        keys.d.indexOf(term) !== -1 ||
+        bestWordScore(term, keys.words) !== -1
+      ) {
+        direct = true;
+      } else if (!textHasTerm(context, contextWords, term)) {
+        return false;
+      }
     }
     return direct;
   }
@@ -585,8 +688,22 @@
     if (keys.n === query || keys.d === query) return 0;
     if (keys.n.indexOf(query) === 0) return 1;
     if (keys.n.indexOf(query) !== -1) return 2;
-    if (keys.d.indexOf(query) !== -1) return 3;
-    return 4;
+    const terms = query.split(" ");
+    let worst = 0;
+    let similar = terms.length > 0;
+    for (let i = 0; i < terms.length; i++) {
+      const score = bestWordScore(terms[i], keys.words);
+      if (score < 0) {
+        similar = false;
+        break;
+      }
+      if (score > worst) worst = score;
+    }
+    if (similar && worst === 0 && terms.length === 1) return 1;
+    if (similar && worst <= 1) return 3;
+    if (keys.d.indexOf(query) !== -1) return 4;
+    if (similar && worst === 2) return 4;
+    return 5;
   }
 
   function filterGroup(list, terms, context, whole) {
@@ -636,10 +753,27 @@
     parent.appendChild(frag);
   }
 
+  function nameScore(name) {
+    const words = wordsOf(name);
+    const terms = query.split(" ");
+    let worst = 0;
+    for (let i = 0; i < terms.length; i++) {
+      let score = bestWordScore(terms[i], words);
+      if (score < 0 && name.indexOf(terms[i]) !== -1) score = 0;
+      if (score < 0) return -1;
+      if (score > worst) worst = score;
+    }
+    return terms.length ? worst : -1;
+  }
+
   function groupRank(name, best) {
     if (name === query || best === 0) return 0;
-    if (name.indexOf(query) === 0 || best === 1) return 1;
-    return 2;
+    const named = nameScore(name);
+    if (named === 0 || name.indexOf(query) === 0 || best === 1) return 1;
+    if (named === 1) return 2;
+    if (best <= 2) return 3;
+    if (named === 2) return 4;
+    return 5 + Math.max(0, best);
   }
 
   function searchCategory(section, cat, terms) {
